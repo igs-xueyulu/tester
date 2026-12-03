@@ -1,0 +1,3 @@
+# scripts/phone.py 需要的套件
+pillow
+av

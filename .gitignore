@@ -1,0 +1,14 @@
+# 證據檔與遊戲檔案一律不進 repo
+evidence/
+*.mp4
+*.apk
+*.xapk
+*.apks
+*.so
+# 本機執行環境
+__pycache__/
+*.pyc
+py/
+rt/
+platform-tools/
+.venv/

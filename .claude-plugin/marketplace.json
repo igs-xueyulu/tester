@@ -1,0 +1,13 @@
+{
+  "name": "game-design-skills",
+  "owner": { "name": "Game Design Team" },
+  "metadata": { "description": "遊戲機制檢測與實玩量測的 Claude Code 技能包" },
+  "plugins": [
+    {
+      "name": "game-mechanic-advisor",
+      "source": "./plugins/game-mechanic-advisor",
+      "description": "遊戲機制檢測（52 個已驗證機制、動態與音效規格）＋雙代理 Android 實玩量測流程與工具",
+      "version": "1.0.0"
+    }
+  ]
+}
