@@ -6,7 +6,7 @@
 
 **製作單位**　【建議】下文以「格寬」指一個可互動格的實際寬度，以「螢幕寬」指扣除安全區後的介面寬度。無格子的玩法改用被命中物件或卡牌短邊。透明度 0～1；普通透明混合用於實體碎片、字與遮罩，加色混合只用於小面積光點。所有飄字與飛行分身預設穿透點擊；可操作面與演出共用同一份已確認的結果。
 
-**章節導覽**　[A 操作回饋](#group-a) · [B 錯誤、失敗與挫折管理](#group-b) · [C 進度、節奏與儀式感](#group-c) · [D 排行與社交](#group-d) · [E 留存](#group-e) · [F 商業化](#group-f) · [G 營運與調校](#group-g) · [建議新增](#extra-patterns) · [Royal Match（RM1～RM19）](#part-3-royal-match) · [修訂紀錄](#review-log)
+**章節導覽**　[A 操作回饋](#group-a) · [B 錯誤、失敗與挫折管理](#group-b) · [C 進度、節奏與儀式感](#group-c) · [D 排行與社交](#group-d) · [E 留存](#group-e) · [F 商業化](#group-f) · [G 營運與調校](#group-g) · [建議新增](#extra-patterns) · [Royal Match（RM1～RM19）](#part-3-royal-match) · [Amaze Go（AG1～AG11）](#part-4-amazego) · [修訂紀錄](#review-log)
 
 研究依據可從[合併報告](../evidence/Meowdoku測試/最終報告.md)、[GPT 逐段影片索引](../evidence/Meowdoku測試/run_gpt/videos/videos.md)與[Gemini 逐段影片索引](../evidence/Meowdoku測試/run_gemini/videos/videos.md)進入。影片、截圖及拆包文字索引均附連結。若結論取決於欄位賦值、比較運算子或執行順序，以下另列同版原始 APK 腳本的行號；查核方式見檔尾修訂紀錄。
 
@@ -1740,6 +1740,230 @@ RM1～RM17 的 14 個指定項目在 GPT fx_spec.md 都有實測資料（RM18、
 
 ---
 
+<a id="part-4-amazego"></a>
+
+## 第四部分　Amaze Go 點箭益智的操作、失誤與局外演出分鏡（AG1～AG11）
+
+**來源**　【實測】Amaze Go: Arrows Puzzle Escape 1.1.3（Android，Flutter）。2026 年 12 月 3 日由兩個代理在兩台模擬器各玩主線第 1～30 關，另玩每日挑戰與 Rush。畫面 540 × 1200，左上為原點。
+- 逐項原文：[GPT · fx_spec.md](../evidence/AmazeGo檢測/run_gpt/fx_spec.md)（30 項）、[Neon · fx_spec.md](../evidence/AmazeGo檢測/run_gemini/fx_spec.md)（FX-01～FX-10）。
+- 影片：Neon 第 5 段以後多為穩定 17 ms 一格；GPT 前段有幾段中位間隔超過 30 ms，毫秒數較粗。
+- 兩邊不一致時，由主持人用 `fxsheet` 或像素量測重新定案，核對圖放在 [host_verify](../evidence/AmazeGo檢測/host_verify/)，以「核對 · 檔名」標示。
+
+**限制**　模擬器沒有遊戲音軌，也沒有震動。音效只能引 APK 音檔名與量到的長度（`tap` 87 ms、`swipe` 282 ms、`clash` 400 ms、`combo` 500 ms、`hint` 800 ms、`win` 1,455 ms、`lose` 862 ms、`ui_tap` 90 ms）；這些只證明檔案存在，不證明播放時點。
+
+**讀法**　同第三部分：來源欄只寫【實測】【APK】【核對】；為了移植補的值另起一列，時間欄寫【建議】。
+
+### AG1 點箭滑出：轉橘、擴散圈、沿折線蛇行出界
+
+**觸發**　點一支去路暢通的箭。【實測】
+**倫理等級**　🟢 一般。
+**分鏡時間軸**　0 ms＝箭轉橘的那一格。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 0 | 盤面、HUD | 箭、擴散圈、剩餘箭數 | 整支箭（箭頭與箭身）同一格轉亮橘；點擊處出現淡米色圓，約 365 ms 由小擴大並淡掉；HUD 剩餘箭數開始往下捲（舊字往下退、新字從上方進，只有變動的位數捲），約 120 ms 換完 | 【實測】[Neon · 24_L09_long_arrows.mp4](../evidence/AmazeGo檢測/run_gemini/videos/24_L09_long_arrows.mp4) |
+| 0～約 120 | 盤面 | 箭頭 | 起步很慢，頭端位移不到 1 格 | 【核對】[fx01_fly_long_sheet.png](../evidence/AmazeGo檢測/run_gemini/shots/fx01_fly_long_sheet.png)（6.017→6.134 s） |
+| 120～結束 | 盤面 | 箭頭帶箭身 | 頭端沿朝向加速出界；身體沿原折線依序經過每個轉角（像火車過彎），最後拉直離開。線寬與顏色不變 | 【實測】同上 |
+| 結束 | 盤面 | — | 2 格短箭約 365～398 ms 離屏；10 格（4 折）約 517～550 ms；29 格（8 折）約 550～602 ms。長度增加 14 倍，時間只增加約 1.5 倍 | 【實測】Neon；長箭【核對】約 600 ms |
+| 多支 | 盤面 | 數支箭 | 連點時各自起飛、可同時在飛，不排隊 | 【實測】[Neon · 17_L06_9combo_clear.mp4](../evidence/AmazeGo檢測/run_gemini/videos/17_L06_9combo_clear.mp4)、[GPT · L04Run.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L04Run.mp4) |
+| 【建議】 | 盤面 | 移動物 | 飛行時間＝clamp(350 + 10 × 格數, 350, 600) ms，easeInCubic；身體沿原路徑跟隨，不要整條剛體平移 | 【建議】 |
+
+**音效／震動**　【APK】`tap.wav` 87 ms＋`swipe.wav` 282 ms；`selectionClick`／`lightImpact` 為候選。
+**讓位規則**　【實測】飛行中可以繼續點其他箭；HUD 計數在點擊瞬間就減，不等箭出界。
+**常見做壞的樣子**　【建議】① 長箭用固定速度，30 格要飛兩三秒，玩家只能等。② 整條剛體平移，看不出是沿哪條路走。③ 等箭出界才扣計數，連點時數字跟不上。
+**可對照的既有卡**　A1。
+
+### AG2 撞擊：前衝回彈、紅痕、紅暈與裂心
+
+**觸發**　點一支去路被擋的箭。【實測】
+**倫理等級**　🟢 一般。
+**分鏡時間軸**　0 ms＝主動箭首見變紅並前衝的那一格（GPT 第 11 關 2.368 s）。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 0～98 | 盤面、HUD | 主動箭、右側心 | 主動箭轉紅、沿朝向前衝，+67～98 ms 貼住擋路箭尾端；同時右側那顆心由紅亮成粉白 | 【實測】[GPT · L11Clash.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L11Clash.mp4) |
+| +116 | 盤面、HUD | 擋路箭、心 | 兩者分開；擋路箭閃紅；心回鮮紅 | 【實測】同上 |
+| +116～317 | 盤面 | 主動箭 | 沿原線回彈，越接近原位越慢；+317 ms 回原位（相對原位約 26 px，Neon 量到約 30 px） | 【實測】同上；Neon [13_L05_clash_gameover.mp4](../evidence/AmazeGo檢測/run_gemini/videos/13_L05_clash_gameover.mp4) |
+| +148～518 | HUD | 心 | +148 ms 中縫出現，+183～216 ms 裂成左右兩片向外下方散開，+518 ms 只剩暗灰心槽 | 【實測】GPT fx_spec 第 17 項 |
+| 約 +116～600 | 盤面 | 紅暈 | 四邊紅暈由邊緣往中央變淡，可辨約 484 ms；HUD 在紅暈之上 | 【實測】GPT fx_spec 第 16 項 |
+| 之後 | 盤面 | 主動箭 | **一直保持紅色**，續命後仍在；擋路箭約 0.6 秒內回深色 | 【實測】[GPT · L11Refill.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L11Refill.mp4)；【核對】[host_verify/clash_full.png](../evidence/AmazeGo檢測/host_verify/clash_full.png)（2.933 s 已回深色） |
+| 重撞 | 盤面 | 同一支紅箭 | 前衝、回彈、紅暈照播，**心數不變** | 【實測】L11Clash.mp4 |
+| 【建議】 | 盤面、HUD | — | 前衝 80～100 ms easeOutQuad，回彈 200 ms easeOutBack（過衝 ≤5%）；扣心在回彈中段（約 +150 ms）開始，讓玩家先看到「撞到什麼」再看到「扣了什麼」 | 【建議】 |
+
+**震屏**　【實測】HUD 外框與無關的箭都沒有位移，全畫面不震。
+**音效／震動**　【APK】`clash.wav` 400 ms；`heavyImpact` 為候選。
+**常見做壞的樣子**　【建議】① 撞擊時整個畫面震，把玩家的視線從撞擊點拉走。② 心數先扣、箭才動，玩家不知道是哪一手扣的。③ 錯誤只閃一下就消失（見 catalog X17）。
+**可對照的既有卡**　B1、A4、X17。
+
+### AG3 連擊膠囊與進度軌
+
+**觸發**　連續成功點箭。【實測】
+**倫理等級**　🟢 一般。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 0～70 | HUD 下緣 | 橘色閃電膠囊 | 第 2 次成功時，膠囊從淡、小變清楚，顯示 ×2 | 【實測】[GPT · L03Chain.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L03Chain.mp4) |
+| 每次升級 | HUD 下緣 | 膠囊 | 原位換數字：先縮到約 0.78 倍、彈到約 1.18 倍，再回 1.0（約 150 ms）。到 ×9 都是同一個顏色 | 【實測】Neon [17_L06_9combo_clear.mp4](../evidence/AmazeGo檢測/run_gemini/videos/17_L06_9combo_clear.mp4) |
+| 每次成功 | HUD | 進度軌 | 軌道上的橘箭往右推一個節點，帶橘色亮點與細射線，約 200 ms 內淡掉；最後到達旗幟時旗幟旁出現橘環 | 【實測】GPT fx_spec 第 05 項 |
+| 撞擊 | HUD | 膠囊 | 舊倍數變淡消失（GPT 見過 ×25 被撞斷） | 【實測】[GPT · L23Run.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L23Run.mp4) |
+| 停手 | HUD | 膠囊 | 最後一次成功後約 1.73 秒開始淡出，淡出約 216 ms | 【實測】同上 |
+| 【建議】 | HUD | 膠囊 | 升級彈跳 120～160 ms；×5、×10 這類整數可加一次光暈，其他維持同色，避免連擊時畫面變花 | 【建議】 |
+
+**圖層**　【實測】膠囊貼在 HUD 下緣，不蓋盤面操作區。
+**音效**　【APK】`combo.wav` 500 ms。
+**可對照的既有卡**　A2。
+
+### AG4 鑰匙箭與閘門
+
+**觸發**　點一支箭尾套著金環的箭（鑰匙箭）。【實測】
+**倫理等級**　🟢 一般。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 0 | 盤面 | 鑰匙箭、閘門 | 同一格：金環消失、箭轉橘，遠處的灰色閘門（白橫線）換成淡灰空框。沒有鑰匙飛過去、沒有粒子 | 【實測】[GPT · L12Gate.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L12Gate.mp4)；Neon [39_L12_gold_gate_open.mp4](../evidence/AmazeGo檢測/run_gemini/videos/39_L12_gold_gate_open.mp4) |
+| 0～136 | 盤面 | 鑰匙箭 | 仍在原位 | 【實測】GPT |
+| +150～401 | 盤面 | 鑰匙箭 | 開始滑出，+401 ms 完全離開 | 【實測】GPT |
+| +185～284 | HUD 下 | 單次教學條 | 「Clear the gold arrow to open the gates.」淡出（Neon 量約 233 ms） | 【實測】兩邊 |
+| 多閘 | 盤面 | 2～3 道閘 | 第 25 關一把鑰匙開兩道閘，同一格同時變空框；每日挑戰一把開三道 | 【實測】GPT `report.md` 第 20、54 行 |
+| 【建議】 | 盤面 | 閘門 | 保留「同一格就開」的即時性，另加 150～200 ms 的金色描邊閃一下，或從鑰匙到閘門畫一條 200 ms 的淡金線，讓遠處的閘門被看見 | 【建議】 |
+
+**常見做壞的樣子**　【建議】① 閘門遠在畫面外，開了玩家也不知道。② 等鑰匙箭飛完才開閘，玩家以為沒效。
+**可對照的既有卡**　A1（一個操作帶出遠端變化）、C6（新元素單次教學）。
+
+### AG5 過關：格點波紋 → 結算 → 彩帶 → 回首頁
+
+**觸發**　最後一支箭被點中。【實測】
+**倫理等級**　🟢 一般。
+**分鏡時間軸**　0 ms＝最後一支箭轉橘（Neon 第 3 關，17 ms 錄影）。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| +28～176 | 盤面 | 格點 | 中央格點亮橘，向外擴散；末箭同時在飛 | 【實測】[Neon · 11_L03_combo_clear.mp4](../evidence/AmazeGo檢測/run_gemini/videos/11_L03_combo_clear.mp4)；GPT [L02Win.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L02Win.mp4) |
+| +202～394 | HUD | 黑色 HUD、工具列 | 原位淡出（約 192 ms） | 【實測】Neon；[fx05_win_phase1_sheet.png](../evidence/AmazeGo檢測/run_gemini/shots/fx05_win_phase1_sheet.png) |
+| +443～481 | 盤面 | 最後一支箭 | 離開畫面 | 【實測】Neon |
+| +643～1,360 | 結算 | 鼓勵詞、三個資料膠囊 | 鼓勵詞淡入；耗時、剩心、箭數三個膠囊的數字往上累加（最長約 717 ms） | 【實測】Neon；GPT 讀到 0:44→1:10→1:32→2:08 |
+| +808～約 2,800 | 結算之上 | 彩帶 | 兩側下角往中央上方噴短條紙片（黑、橘、金、綠、紅），翻轉後落下，越過文字；GPT 單格數到約 65 片、Neon 約 80 片 | 【實測】兩邊 |
+| +3,016 | 結算 | 文字與膠囊 | 淡出，接約 440 ms 空白 | 【實測】Neon |
+| +3,860 | 首頁 | 首頁 | 淡入回首頁 | 【實測】Neon |
+| +4,177～4,419 | 首頁 | 關號 | 整組數字在固定字窗往下翻成新關號（GPT 量 16→17 約 317 ms 穩定） | 【實測】Neon；GPT [L16Run.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L16Run.mp4) |
+| +4,760 | 首頁 | Play | 可以按 | 【實測】Neon |
+| 插頁 | 全螢幕 | 廣告 | 有插頁的關，約 +3,750 ms 改切插頁 | 【實測】Neon |
+| 【建議】 | — | — | 從最後一手到可按下一關控制在 3～5 秒；彩帶 1.5～2 秒、60～80 片，雙側對噴；結算數字滾動 ≤700 ms | 【建議】 |
+
+**音效**　【APK】`win.wav` 1,455 ms；`ConfettiOverlay`。
+**常見做壞的樣子**　【建議】① 末箭還沒出界就切結算，玩家沒看到最後一手。② 彩帶蓋住結算數字整整 2 秒。③ 回首頁後關號直接換字，看不出「進到下一關」。
+**可對照的既有卡**　A3、C4。
+
+### AG6 提示鈕充能與目標脈動
+
+**觸發**　① 開局或成功點箭後，充能條重新開始；② 充能滿時按 Hint。【實測】
+**倫理等級**　🟢 一般。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 0～10,000 | 工具列 | Hint 鈕 | 灰底；左側棕橘細條由左往右等速填滿 10.0 秒 | 【實測】[Neon · 09_L03_enter_idle.mp4](../evidence/AmazeGo檢測/run_gemini/videos/09_L03_enter_idle.mp4) |
+| 10,000 | 工具列 | Hint 鈕 | 一格切成亮橘外框、橘燈泡與次數底色，`Hint` 字仍是白色（不淡入）；接著一道淡白光橫掃按鈕 | 【實測】同上；[fx06_hint_ready_sheet.png](../evidence/AmazeGo檢測/run_gemini/shots/fx06_hint_ready_sheet.png)；【核對】[hint_reset.png](../evidence/AmazeGo檢測/host_verify/hint_reset.png) |
+| 點箭 | 工具列 | Hint 鈕 | 成功點箭的同一格，鈕回灰、細條歸零重算 | 【核對】[hint_reset.png](../evidence/AmazeGo檢測/host_verify/hint_reset.png)（0.897 s 亮橘 → 0.997 s 灰） |
+| 按 Hint | 盤面、工具列 | 目標箭、次數 | 次數 −1；一支現在可走的箭轉亮橘、加粗、帶柔光暈，約 680 ms 一週期脈動，直到被點 | 【實測】[Neon · 10_L03_hint.mp4](../evidence/AmazeGo檢測/run_gemini/videos/10_L03_hint.mp4)；GPT [L02HintIdle.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L02HintIdle.mp4) |
+| 用完 | 工具列 | Hint 鈕 | 5 次免費用完後改成影片圖示；之後充能滿變成實心橘底、黑色攝影機與黑字，並有淺橘光橫掃 | 【實測】GPT [L18Fit.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L18Fit.mp4)、[L23Run.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L23Run.mp4)（13.983 s 灰 → 14.016 s 亮橘） |
+| 停手 | 盤面 | — | GPT 關內停手約 18 秒、Neon 約 16 秒都沒有自動指路 | 【實測】GPT [L10Idle.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L10Idle.mp4)；Neon [09_L03_enter_idle.mp4](../evidence/AmazeGo檢測/run_gemini/videos/09_L03_enter_idle.mp4)（1.5～17.5 s） |
+| 【建議】 | 工具列 | Hint 鈕 | 充能滿時加一次 150 ms 的 1.0→1.06→1.0 彈跳，讓卡住的玩家注意到；脈動 600～800 ms 一週期 | 【建議】 |
+
+**音效**　【APK】`hint.wav` 800 ms。
+**可對照的既有卡**　B5、X18。
+
+### AG7 失敗面板與補命飛心
+
+**觸發**　心數歸零。【實測】
+**倫理等級**　🟢 一般（三個選項同時可按，沒有倒數）。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 剩 1 心時 | HUD | 第 1 顆心 | 只有這顆心外圈有柔和紅色圓形脈動光暈（直徑約 32 px）；沒有常駐全螢幕紅邊、沒有警告字，不干擾密集盤面 | 【實測】[Neon · 13_L05_clash_gameover.mp4](../evidence/AmazeGo檢測/run_gemini/videos/13_L05_clash_gameover.mp4)；GPT 也記錄剩 1 心沒有文字覆蓋盤面 |
+| 0 | 彈窗 | Continue? 白卡、暗幕 | 同一格出現；底盤約暗六成。白卡上已有已清箭數（例如 1/17）、Add More Lives、Skip this level、Restart | 【實測】[GPT · L11Lose.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L11Lose.mp4) |
+| +50～385 | 彈窗 | 三顆心 | 由左到右在各自位置由小長大（Neon 量每顆相隔約 118 ms） | 【實測】兩邊 |
+| 背景 | 盤面 | 最後一顆心 | 仍在暗幕後碎裂；紅暈短暫透出 | 【實測】GPT |
+| 補命 0 | 彈窗→HUD | 三顆飛行心 | 看完廣告回來，三顆心離開白卡 | 【實測】[GPT · L11Refill.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L11Refill.mp4) |
+| +30～514 | 彈窗之上 | 飛行心 | 沿左上斜線飛向 HUD，先快後慢；三顆間距由約 63 px 縮到 32 px；+431 ms 接近 HUD 開始淡，+514 ms 消失 | 【實測】同上 |
+| +596、694、795 | HUD | 三個心槽 | 由左到右每隔約 100 ms 依序亮起 | 【實測】同上 |
+| 【建議】 | — | — | 飛行 400～500 ms easeOutCubic；三顆錯開 0～40 ms 起飛；抵達後心槽依序亮起，每顆間隔 80～120 ms | 【建議】 |
+
+**讓位規則**　【實測】補命後回到同一盤，已清的箭與紅痕都保留。
+**音效**　【APK】`lose.wav` 862 ms。
+**可對照的既有卡**　B1、B3、F2。
+
+### AG8 進關鏡頭、HUD 揭露與取景鈕
+
+**觸發**　① 首頁按 Play；② 大盤按取景鈕；③ 每日挑戰按 Play。【實測】
+**倫理等級**　🟢 一般。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 0～282 | 全畫面 | 首頁、盤面 | 首頁交叉淡出；縮小（約 0.65 倍）的盤面與底部工具列淡入 | 【實測】[Neon · 35_L11_hard_enter.mp4](../evidence/AmazeGo檢測/run_gemini/videos/35_L11_hard_enter.mp4) |
+| +282～1,520 | 盤面 | 盤面 | 平滑放大到正常大小（約 1.24 秒） | 【實測】同上 |
+| +1,541～1,858 | HUD | 黑色 HUD | 由上方下滑約 10～14 px 並淡入；心槽先是空的 | 【實測】同上 |
+| +1,942～2,342 | HUD | 三顆心 | 由左到右依序亮起，每顆相隔約 116 ms | 【實測】同上 |
+| 取景 0 | 盤面 | 盤面 | 大盤（左右箭線伸出畫面）一格就縮到完整可見；之後尺寸不變。第 18 關盤高 695→463 px。HUD 與工具列不動 | 【核對】[fit_neon.png](../evidence/AmazeGo檢測/host_verify/fit_neon.png)；GPT [L18Fit.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L18Fit.mp4) |
+| 每日挑戰 | 盤面、HUD | 盤面 | 月曆淡走 → +118 ms 全盤出現 → +712～1,664 ms 以中心放大約 2 倍（先慢、中快、後慢）→ +1,747 ms 起 HUD 淡入 → +2,255 ms 三心可辨 | 【實測】[GPT · ChallengePlay.mp4](../evidence/AmazeGo檢測/run_gpt/videos/ChallengePlay.mp4) |
+| 【建議】 | 盤面 | 取景 | 取景加 150～250 ms easeOutCubic 的縮放，否則玩家會以為換了一盤；進關放大 1.0～1.3 秒，期間計時已開始的話要等 HUD 出現才計時 | 【建議】 |
+
+**Neon 原文更正**　Neon 寫取景是「先縮到 0.75 倍，再用 830 ms 放大」；主持人逐格量測箭線範圍，切換後每格都是 x86～453、y425～887，沒有後續放大，採 GPT 的「一格瞬切」。
+**可對照的既有卡**　X19、C2。
+
+### AG9 每日挑戰完成：日期留勾、綠圓飛進月進度
+
+**觸發**　每日挑戰過關，關掉插頁回到月曆。【實測】
+**倫理等級**　🟢 一般。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 0 | 月曆 | 日期綠圓 | 複製一個綠圓，開始和原日期錯開 | 【實測】[GPT · DailyReturn.mp4](../evidence/AmazeGo檢測/run_gpt/videos/DailyReturn.mp4) |
+| +168 | 月曆 | 日期 | 原日期露出白勾，之後一直保留 | 【實測】同上 |
+| +317～784 | 月曆之上 | 飛行綠圓（約 45 px） | 從日期 (270,414) 飛向月進度條 (93,310)，先陡後平，接近終點減速；越過星期列 | 【實測】同上 |
+| +784 | 月進度條 | 飛行綠圓 | 併入月條開頭並淡去，數字仍是 0 | 【實測】同上 |
+| +935 | 月進度條 | 數字 | 0→1（先到才加） | 【實測】同上 |
+| 【建議】 | — | — | 飛行 450～550 ms，弧線 easeInOutCubic；抵達後再加數字，間隔 100～150 ms | 【建議】 |
+
+**可對照的既有卡**　E2、A1（先到再加）。
+
+### AG10 Rush：扣秒、換盤、低時間警示
+
+**觸發**　Rush 模式中撞錯、清盤或時間快到。【實測】
+**倫理等級**　🟢 一般。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 撞錯 0 | HUD | 倒數 | 同一格少 4 秒（0:18→0:14、0:13→0:09、0:09→0:05）；被撞的箭照樣變紅 | 【核對】[rush_neon58_hud.png](../evidence/AmazeGo檢測/host_verify/rush_neon58_hud.png)，[Neon · 58_rush_board1_clear.mp4](../evidence/AmazeGo檢測/run_gemini/videos/58_rush_board1_clear.mp4) 1.35～2.50 s |
+| 低時間 | HUD | 時間字、進度條 | 0:13 仍是白字橘條；扣到 0:09 的那一格同時變成紅字紅條。門檻推測約 10 秒，0:10 那一格沒有錄到 | 【核對】同上（2.05 s → 2.10 s） |
+| 每支箭 | HUD | 分數 | 數字整組上翻；單支約 +1，連擊中約 +2 | 【核對】[rush_gpt_clear1.png](../evidence/AmazeGo檢測/host_verify/rush_gpt_clear1.png) |
+| 清盤 0～約 500 | 盤面 | — | 最後一支箭出界後空盤約半秒，沒有彩帶或結算 | 【實測】[GPT · RushClear1.mp4](../evidence/AmazeGo檢測/run_gpt/videos/RushClear1.mp4) |
+| 清盤約 +534 | 盤面、HUD | 新盤、Boards、倒數 | 新盤出現，Boards +1，倒數 +3 秒（1:21→1:24） | 【實測】同上 |
+| 清盤約 +584～683 | HUD | 分數 | 整組上翻 +15（24→39） | 【實測】同上；【核對】 |
+| 時間到 | 彈窗 | Time's up! 白卡 | Score／Boards／Best；+30 seconds 看廣告鈕；Close | 【實測】[GPT · RushResult.mp4](../evidence/AmazeGo檢測/run_gpt/videos/RushResult.mp4) |
+| 【建議】 | HUD | 扣秒 | 扣秒時在倒數旁浮一個「−4」紅字（300～400 ms 上浮淡出），比只跳數字更容易看懂 | 【建議】 |
+
+**Neon 原文更正**　Neon 寫每次扣 5 秒；主持人以 50 ms 間距抽格，三次都是 −4 秒。
+**可對照的既有卡**　X16。
+
+### AG11 局外：獎章頁、評分白卡、首頁背景
+
+**觸發**　Perfect Play 門檻、評分邀請、首頁閒置。【實測】
+**倫理等級**　🟢 一般；評分邀請見 F4。
+
+| 時間 (ms) | 圖層 | 元素 | 動作 | 來源 |
+|---|---|---|---|---|
+| 獎章 0～283 | 全螢幕 | Perfect Play 獎章頁 | 普通結算與彩帶結束（或插頁關掉）後，暖白全螢幕頁原位淡入：六角徽章、粗描邊數字（10、25）、New Unlock!、說明、Continue；沒有第二次彩帶 | 【實測】[GPT · L10Run.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L10Run.mp4)、[L26AdClose.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L26AdClose.mp4)（約 251 ms） |
+| 獎章退場 | 全螢幕 | 獎章頁→首頁 | 按 Continue 後約 283～285 ms 原位淡成首頁 | 【實測】[GPT · L26Perfect.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L26Perfect.mp4) |
+| 評分進場 | 彈窗 | 白卡、遮罩 | 約 130 ms 淡入；五顆星同時在位 | 【實測】GPT fx_spec 第 12 項（第 25 關） |
+| 評分退場 | 彈窗 | 白卡、遮罩 | 按 Close 約 100～150 ms 原位淡出 | 【實測】[GPT · L07Rate.mp4](../evidence/AmazeGo檢測/run_gpt/videos/L07Rate.mp4)；Neon 約 150 ms |
+| 常駐 | 首頁背景 | 淡色裝飾箭 | 緩慢往上漂（GPT 量約 29 px/s，Neon 約 8～10 px/s），被白卡遮住 | 【實測】兩邊 |
+| 常駐 | 設定頁 | 去廣告卡 | 約 1.8 秒一週期的 30° 白色掃光（掃 600 ms、停 1.2 秒） | 【實測】Neon [34_settings_view.mp4](../evidence/AmazeGo檢測/run_gemini/videos/34_settings_view.mp4) |
+| 【建議】 | — | — | 局外頁面用 150～300 ms 原位淡入淡出，不加位移；獎章類全螢幕頁的主按鈕在淡入完成時就可按 | 【建議】 |
+
+**可對照的既有卡**　C3、F4、F5。
+
+---
+
 <a id="review-log"></a>
 
 ## 修訂紀錄
@@ -1798,3 +2022,7 @@ RM1～RM17 的 14 個指定項目在 GPT fx_spec.md 都有實測資料（RM18、
 **2026-12-03 Gemini 4 Neon 審查**　Neon 唯讀審查第三部分後，主持人逐條核對並修正：① RM14 與 RM19 的底欄切頁時長，以 fxsheet 重抽 `TeamGuide.mp4`：約 +335 ms 剩約 20 px、約 +600 ms 完全停穩，兩處改為同一組數字與同一套移植建議，圖層統一為「頁面」；② RM19 幫忙金幣改為懸停約 0.7～0.9 秒、加速飛行約 0.4～0.45 秒（主持人抽格）；③ 時間欄與內容不符三處（RM19 卡內 0～250、RM19 下拉回彈、RM12 +2,780～5,680）；④ RM7 綠勾縮回後約 500 ms（距末箱扣完約 700 ms）才壓暗；RM11 標價改 1～3 星；⑤ 證據標記：RM19「未能驗證」、RM17 倫理、RM4／RM5 強度分級、RM2 音效識別字的推測語氣；⑥ RM5 標題改六種、RM18 元件數改 13 種、錨點 `review-log` 移回本節並新增第三部分導覽；⑦ RM8～RM17 的「可對照的既有卡」補上 X7～X12；⑧ 新增【建議】：RM5 合成落點與組合範圍通用規則、RM9 略過的狀態機、RM18 多比例與安全區。
 
 **2026-12-03 清單依序進場**　RM19 末尾新增「清單／名冊依序進場」補充：以使用者提供的 30 fps 錄影重測團隊資訊頁（等資料約 267 ms、每塊滑入約 267 ms 不淡入、逐列錯開 33 ms、第一屏約 470 ms 到位、關閉無退場），並整理成直式與橫式都能用的可移植規格、降級、做壞清單與檢測徵兆；audit-checklist A 組加一題。移植實例是玩星派對公會成員頁。
+
+**2026-12-03 Amaze Go 擴充**　新增第四部分 AG1～AG11（點箭滑出、撞擊紅痕與裂心、連擊膠囊、鑰匙與閘門、過關全程、提示充能、失敗與補命飛心、進關鏡頭與取景、每日挑戰入帳飛行、Rush 扣秒與換盤、局外獎章與評分卡）。數字取自 GPT 與 Neon 的 fx_spec；主持人以 `fxsheet` 與像素量測核對了 AG1 長箭飛行、AG2 撞擊與紅痕、AG6 提示歸零、AG8 取景瞬切、AG10 Rush 扣秒與換盤，並更正 Neon 原文兩處（取景過渡、Rush 扣 5 秒）。
+
+**2026-12-03 Gemini 4 Neon 審查**　依 Neon 審查並經主持人核對：AG1 剩餘箭數改為往下捲；AG2 紅暈出處改為 GPT fx_spec 第 16 項、擋路箭回色改引 `clash_full.png`；AG4 多閘出處改為 GPT report；AG5 HUD 淡出改為 +202～394 ms，另列末箭離屏 +443～481 ms；AG6 充能滿時字仍白色並有掃光、免費用完後的樣式、Neon 停手約 16 秒；AG7 補剩 1 心的局部心跳光暈；AG10 低時間警示改為白字→紅字、門檻未直接錄到。

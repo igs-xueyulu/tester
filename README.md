@@ -7,7 +7,7 @@
 | `game-mechanic-advisor` | 檢測一款遊戲或企劃，從 52 個已驗證的表現與留存機制裡挑出該補的項目，給出做法、參數起始值，以及能直接交給美術、動畫、音效、程式的 UI/UX 規格。也包含「雙代理 × Android 模擬器 × 逐格量測」的實玩檢測流程與工具。 |
 | `ask-agents` | 從 Claude Code 呼叫外部代理：Codex CLI（GPT）與 Antigravity CLI（Gemini），做第二意見審查或交辦實玩工作。 |
 
-機制來源：Meowdoku 1.27.0 的 200 關實測與 APK 拆解、Royal Match 前 30 關與公會功能實測。
+機制來源：Meowdoku 1.27.0 的 200 關實測與 APK 拆解、Royal Match 前 30 關與公會功能實測、Amaze Go 1.1.3 主線 30 關＋每日挑戰＋Rush 的雙代理實測。
 
 ## 安裝
 
