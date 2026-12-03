@@ -12,9 +12,9 @@
 ## 安裝
 
 ### 方法 A：當成外掛安裝（推薦，之後可以跟著更新）
-在 Claude Code 裡執行（把網址換成這個 repo 的位址）：
+在 Claude Code 裡執行：
 ```
-/plugin marketplace add <這個 repo 的 git 網址>
+/plugin marketplace add igs-xueyulu/tester
 /plugin install game-mechanic-advisor@game-design-skills
 ```
 更新：`/plugin marketplace update game-design-skills`。
