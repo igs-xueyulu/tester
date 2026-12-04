@@ -12,3 +12,10 @@ py/
 rt/
 platform-tools/
 .venv/
+node_modules/
+# H5 實玩：登入狀態、帳密檔、控制行程紀錄一律不進 repo
+state/
+storage_*.json
+accounts*.md
+ctl_*.log
+ctl_*.pid

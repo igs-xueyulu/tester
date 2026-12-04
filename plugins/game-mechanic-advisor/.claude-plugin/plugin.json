@@ -1,7 +1,7 @@
 {
   "name": "game-mechanic-advisor",
-  "version": "1.0.0",
-  "description": "遊戲機制檢測（52 個已驗證機制、動態與音效規格）＋雙代理 Android 實玩量測流程與工具",
+  "version": "1.1.0",
+  "description": "遊戲機制檢測（56 個已驗證機制、動態與音效規格）＋雙代理 Android／H5 網頁實玩量測流程與工具",
   "author": { "name": "Game Design Team" },
-  "keywords": ["game-design", "playtest", "juice", "retention", "android"]
+  "keywords": ["game-design", "playtest", "juice", "retention", "android", "h5"]
 }
