@@ -7,7 +7,7 @@ Amaze Go: Arrows Puzzle Escape（版本 1.1.3，Flutter）是「點箭讓它沿�
 兩邊另外都玩了每日挑戰與 Rush 限時模式。遊戲有 Play 授權檢查，兩台都由使用者從 Play 商店安裝。
 
 完整資料：
-- GPT 報告：`evidence/AmazeGo檢測/run_gpt/report.md`（第五、六節是失敗續命與局外系統，第八節逐條驗證 APK 推論）
+- GPT 報告：`AmazeGo檢測\run_gpt\report.md`（第五、六節是失敗續命與局外系統，第八節逐條驗證 APK 推論）
 - GPT 特效逐項規格（30 項）：`run_gpt\fx_spec.md`
 - Neon 報告與特效規格（FX-01～FX-10）：`run_gemini\report.md`、`run_gemini\fx_spec.md`
 - 影片：`run_gpt\videos\`、`run_gemini\videos\`（兩邊的索引都在各自的 `videos\videos.md`）

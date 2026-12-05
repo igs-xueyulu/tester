@@ -2,29 +2,29 @@
 
 本規格供企劃決定何時出聲、音效師設計素材、動畫師標記接觸幀、程式接上事件。例子以 Meowdoku 1.27.0 為準。查單一機制時，可對照同編號的[分鏡](motion-fx-spec.md)；要找素材，用第三部分的 99 檔清冊。
 
-[按鈕與 UI](#ui-controls) · [背景音樂](#music) · [99 檔清冊](#audio-assets) · [37 個機制](#mechanism-cues) · [X1–X6 擴充](#extra-audio) · [混音與觸覺](#mix-haptics) · [交付與驗收](#delivery) · [逐條修訂紀錄](#audio-review-log)
+[按鈕與 UI](#ui-controls) · [背景音樂](#music) · [99 檔清冊](#audio-assets) · [37 個機制](#mechanism-cues) · [X1–X6 擴充](#extra-audio) · [混音與觸覺](#mix-haptics) · [交付與驗收](#delivery) · [Sort Streak 音效](#ss-audio) · [逐條修訂紀錄](#audio-review-log)
 
-**證據讀法**　【實測】只記現有影片或截圖看得到的狀態。兩組模擬器均未輸出可供核聽的聲音或可驗證的震動，錄到的秒數是畫面取樣點。【APK】來自資產、設定或解出的識別字與常數，呼叫次序、實際增益及特定分組若無足夠證據，均列未確認。【APK 量測】取自主持人解碼的[量表](audio_measure.md)。【推估】是依檔名、頻譜或能量包絡推想的聽感。【建議】是移植可先實作、須在真機驗收的值。來源標記管該句或該列；相同事件出現在多節時只播放一次。研究條件見[合併報告](../evidence/Meowdoku測試/最終報告.md)。
+**證據讀法**　【實測】只記現有影片或截圖看得到的狀態。兩組模擬器均未輸出可供核聽的聲音或可驗證的震動，錄到的秒數是畫面取樣點。【APK】來自資產、設定或解出的識別字與常數，呼叫次序、實際增益及特定分組若無足夠證據，均列未確認。【APK 量測】取自主持人解碼的[量表](audio-measure.md)。【推定】是依檔名、頻譜或能量包絡推想的聽感。【建議】是移植可先實作、須在真機驗收的值。來源標記管該句或該列；相同事件出現在多節時只播放一次。研究條件見[合併報告](Meowdoku測試/最終報告.md)。
 
 <a id="ui-controls"></a>
 
 ## 第一部分　按鈕與 UI 元件互動
 
-**共用手勢與狀態。**【APK】部分按鈕在 `button_down` 認領一次 `BTN_CLICK`，有按住／放開的守衛；道具鈕與輪播箭頭使用中心支點的按壓元件。按下縮至 0.90 倍約 67 ms，放開至 1.03 倍約 167 ms，再於 200 ms 回 1.00；使用 cubic out，新按壓取消既有補間。勝利頁 NextBtn 使用帶標籤的 GenericButton，按住／放開分別播至 PressAndHold／自該標記續播；[勝利頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt)原包第 377–378 行把共用按壓綁給 BankBtn 和 ReplayBtn。NextBtn 使用的[勝利頁場景](../evidence/Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-4891e342f41e082f8bd73ae65293d36f-game_win_page.scn.txt)含帶標籤的按鈕元件。其他按鈕實際比例、陰影位移及命中尺寸未確認。[視窗](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/base/ui_base_window.gdc.txt)、[共用按壓](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/ui_helper.gdc.txt)、[道具鈕](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/tool_button.gdc.txt)、[輪播](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/other/rank_tier_carousel.gdc.txt)、[標籤鈕](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/widget/btn_with_tag.gdc.txt)
+**共用手勢與狀態。**【APK】部分按鈕在 `button_down` 認領一次 `BTN_CLICK`，有按住／放開的守衛；道具鈕與輪播箭頭使用中心支點的按壓元件。按下縮至 0.90 倍約 67 ms，放開至 1.03 倍約 167 ms，再於 200 ms 回 1.00；使用 cubic out，新按壓取消既有補間。勝利頁 NextBtn 使用帶標籤的 GenericButton，按住／放開分別播至 PressAndHold／自該標記續播；[勝利頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt)原包第 377–378 行把共用按壓綁給 BankBtn 和 ReplayBtn。NextBtn 使用的[勝利頁場景](Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-4891e342f41e082f8bd73ae65293d36f-game_win_page.scn.txt)含帶標籤的按鈕元件。其他按鈕實際比例、陰影位移及命中尺寸未確認。[視窗](Meowdoku測試/analysis/text/assets/scripts/module/ui/base/ui_base_window.gdc.txt)、[共用按壓](Meowdoku測試/analysis/text/assets/scripts/module/ui/ui_helper.gdc.txt)、[道具鈕](Meowdoku測試/analysis/text/assets/scripts/module/game/view/tool_button.gdc.txt)、[輪播](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/other/rank_tier_carousel.gdc.txt)、[標籤鈕](Meowdoku測試/analysis/text/assets/scripts/module/ui/widget/btn_with_tag.gdc.txt)
 
 【建議】小型圖示鈕（道具、箭頭）用「共用按壓」，沿用 0.90→1.03→1.00。新作寬幅膠囊鈕（Next、Continue、▶AD、Hard）只縮到 0.96 倍／65 ms，放開用 140 ms cubic out 回原大；寬鈕同樣縮一成會讓兩端和長標籤移動太遠。每個可操作鈕都有待機、按住、放開提交、滑出取消、鍵盤焦點（2 dp 對比外框）、不可用（降飽和＋狀態文字）。按住讓視覺陰影向底邊縮短 2 dp，命中區固定。有效按下可播一次觸鍵音，只有同一指標留在命中區內放開才提交；拖出、取消、切背景都復原。觸控基準至少 48 × 48 dp，按鈕間留 8 dp，整列／整顆可點，裝飾穿透。讀屏或鍵盤啟用也只走一次提交。所有常規 UI 點音與觸感都依各自設定；原作各鈕的實際命中、安全間距及未列明的防連點毫秒數未確認。
 
 | 元件 | 狀態與畫面證據 | 按下、放開、聲音與震動【建議，原作證據另標】 | 命中與防連點【建議】 |
 |---|---|---|---|
-| 1　橘色主鈕 Next／Continue／Got it | 【建議】隱藏→顯示中→可操作→按住→提交。第 31 關 1.2 s 貓入場、1.5 s 標題、1.9 s 鈕漸顯、2.2 s 全亮；實際開始接收輸入的幀未確認。【實測】[run_gpt/videos/Victory31.mp4](../evidence/Meowdoku測試/run_gpt/videos/Victory31.mp4) 1.2–2.2 s。原作此鈕的閒置呼吸與光掃未確認。 | 面板就緒才上色，按住 1→0.96／65 ms、陰影縮短 2 dp，放開 0.96→1／140 ms cubic out；按下 `btn_click_2`，下一關用一次輕觸。若主行動需引導，靜候 4 秒後只掃光一次／650 ms，減少動態時用實色。APK 有 WIN_NEXT_BTN。[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) | 整個膠囊與內文共用命中區。提交即鎖本頁，載入失敗才重開；確認期間顯示「開啟中」。 |
-| 2　次鈕、文字連結、關閉叉 | 【建議】次鈕低一層陰影，文字連結加底線，叉有可辨底板；各有待機、按住、取消、焦點及關閉中。金魚邀請有 Skip to Level；失敗片 4.5 s 廣告鈕全亮、Restart 半透明，5.5 s Restart 全顯。【實測】[run_gpt/videos/GoldenSkip59.mp4](../evidence/Meowdoku測試/run_gpt/videos/GoldenSkip59.mp4) 0–0.52 s；[run_gemini/videos/07b_out_of_fishes_L16.mp4](../evidence/Meowdoku測試/run_gemini/videos/07b_out_of_fishes_L16.mp4) 4.5–5.5 s。 | 文字按住加深，1→0.98／60 ms，放開 100 ms ease out；陰影 0。Skip／叉／Restart 用相同輕點，不加挫敗音；關設定有 SETTING_CLOSE。【APK】[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。🟡 複作原畫面時字可晚約 1 秒淡入；正式設計讓免費重試與看廣告同時清楚、可操作。 | 文字四周擴至基準尺寸，和廣告區不重疊；一次提交後吞掉該指標剩餘事件。APK 可見重試提交與略過忙碌旗標。[失敗頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_fail_page.gdc.txt)、[勝利頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt) |
-| 3　▶AD | 就緒（播放圖示＋AD＋實得「3 魚」）→請求中（保留條件與返回）→展示中→已領／未完成／無廣告（文字解釋、可重試）。原作影片只錄到邀請；未實際觀看激勵廣告。【實測】[run_gemini/videos/07b_out_of_fishes_L16.mp4](../evidence/Meowdoku測試/run_gemini/videos/07b_out_of_fishes_L16.mp4) 4.5–5.5 s。 | 按住 0.96／65 ms，內影縮短，放開 1／140 ms cubic out。有效按下走普通 UI 點音，SDK 接管便停遊戲前景聲；尚未發獎時保持安靜。獎勵成功才播入帳音、一次輕觸。 | 播放標記、數量與按鈕共一區；發起後保存請求 ID，重複回呼只入帳一次；取消或失敗恢復所有原選項。 |
-| 4　道具槽、數量徽章 | 未解鎖顯鎖與 Lv.21／Lv.31，持有顯白色圓鈕與右上紅底白字庫存，首次教學顯 Free，用盡可顯補充／AD，畫面是否仍顯數字 0 未確認；閒置約 10 秒燈泡或定位可有金光。首次教學 Free 為亮綠。第三槽免費試用前後都顯 2；第四槽依分組可為 Undo／Heal 或不顯。【實測】[run_gemini/videos/10_mouse_unlock_L21.mp4](../evidence/Meowdoku測試/run_gemini/videos/10_mouse_unlock_L21.mp4) 1.8、5.5 s、[run_gemini/videos/11_prop_mouse_L21.mp4](../evidence/Meowdoku測試/run_gemini/videos/11_prop_mouse_L21.mp4) 1.4–4.8 s、[run_gpt/videos/UndoAndError31.mp4](../evidence/Meowdoku測試/run_gpt/videos/UndoAndError31.mp4) 3.4–5.9 s、[run_gemini/shots/L04_00_start.png](../evidence/Meowdoku測試/run_gemini/shots/L04_00_start.png)。【APK】Free、AD、99+ 與分組見[道具鈕](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/tool_button.gdc.txt)、[第四道具](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/heal_undo_prop_config.gdc.txt)、[閒置提示](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/prop_highlight_config.gdc.txt)。 | 可用槽採共用按壓；鎖槽按住只描邊、放開顯解鎖條件。閒置光暈不動本體、不出聲。點燈泡開原因卡播 `dlg_open_1`；Apply 排除步用 `use_hint`＋一次輕觸，直接落貓或 Locate 依 A1 播 `mark_cat` 與中等單擊；免費與有庫存用同一聲；取消預覽無扣量音。 | 單槽含角標與 Free 同區，挖孔僅放行該槽；原作鼠教學遮罩淡入 200 ms、淡出 150 ms、500 ms 後才接受點擊。【APK】[鼠教學](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/mouse_tutorial_overlay.gdc.txt)。執行中鎖該槽，免費試用走獨立旗標，庫存提交成功才更新。 |
-| 5　帶 Hard 的下一關鈕 | 一般→Hard 紅框／Super Hard 紫色預告→按住→換頁。Hard 保留文字與關號；框從屬主鈕。第 29 關勝利畫面已預告下一關，Hard50 片首紅框，2.10 s 新盤展開。【實測】[run_gemini/shots/L29_winpage.png](../evidence/Meowdoku測試/run_gemini/shots/L29_winpage.png)、[run_gpt/videos/Hard50.mp4](../evidence/Meowdoku測試/run_gpt/videos/Hard50.mp4) 0–2.10 s。【APK】外框有分組樣式。[難度鈕](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/hard_button_config.gdc.txt) | 1→0.96／65 ms 連標籤一起壓，放開 140 ms ease out；框與鈕陰影只移一次。點音與普通 Next 同級。真正展盤才選 C2 進場聲，紅框閒置不播火焰或警告音；確認可輕觸。 | 標籤穿透，只有 Next 可提交；進場聲由新關 ID 擁有，快速連按或重繪框不重播。 |
-| 6　設定四開關、紅點 | OFF 為米灰色、滑塊在左；ON 為綠色、滑塊在右。【建議】焦點另框。紅點提示尚未檢視。研究設定為 BGM 關、SFX／Voice／震動開。此次檢視離開設定後齒輪紅點消失。【實測】[run_gemini/shots/SETTINGS_02.png](../evidence/Meowdoku測試/run_gemini/shots/SETTINGS_02.png)、[run_gemini/videos/16_popups_settings_profile.mp4](../evidence/Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 3.0、11.0 s。 | 按住滑塊 0.96／55 ms，放開滑至另一端／140 ms ease out；軌道無位移。先套用新值，關音效即靜音，開音效可試播一次按鍵；Voice 開時僅在玩家選試聽時播範例，Vibration 開時輕觸一次、關時取消。APK 有 SETTING_TOGGLE／SETTING_VIBRATION_ON。[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) | 全列含標籤可按；每次指勢只翻轉一次，以最新值寫回。紅點無命中、不發音；已讀和 BGM 是否開啟各自保存。 |
-| 7　彈窗、遮罩、全螢幕、頁籤、輪播箭頭 | 面板關閉→入場→有焦點→退場；頁籤有選取／未選，箭頭在起訖端不可用。設定退場可見底層已變亮；輪播切像仍保留下方榜單。【實測】[run_gpt/videos/HomeDialogs.mp4](../evidence/Meowdoku測試/run_gpt/videos/HomeDialogs.mp4) 1.9–3.8 s、[run_gpt/videos/HomeLeague.mp4](../evidence/Meowdoku測試/run_gpt/videos/HomeLeague.mp4) 1.5–4.6 s、[run_gemini/videos/16_popups_settings_profile.mp4](../evidence/Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 12.5 s。 | 開窗遮罩 0→0.45／160 ms，面板 0.96→1／180 ms cubic out；關窗反向淡 120 ms。開窗用 `dlg_open_1`，關窗只留觸鍵。全頁交叉淡化 180 ms，頁籤底線滑 140 ms、輪播 220 ms 吸附；箭頭採共用按壓，頁籤按住只染色。切頁可輕觸一次；輪播滑動過程安靜，每次吸附到新的有效格僅一聲輕刻度，已在邊界再按保持安靜。【APK】[視窗](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/base/ui_base_window.gdc.txt)、[輪播](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/other/rank_tier_carousel.gdc.txt)、[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。 | 遮罩攔截後景，退場後還焦；頁籤整格可點，左右箭頭各自獨立。切換中的新目標覆蓋舊目標；同頁籤、同一次拖放、列表抵達邊界均不另計點擊。 |
-| 8　首頁排行、日挑、活動伴貓 | 入口可用／鎖定或活動未開／按住／轉場；角色另有飛入、招手、待機、點擊反應。排行顯頒獎台、倒數與寶箱待機；首頁日挑入口下方有倒數，點入當日盤才見日期與正計時碼表；伴貓 1.2 s 飛入、2.4–3.6 s 招手、5.5–6.6 s 點後捧胸。【實測】[run_gemini/videos/14b_home_idle_harvest.mp4](../evidence/Meowdoku測試/run_gemini/videos/14b_home_idle_harvest.mp4)、[run_gemini/videos/15_league_carousel_dc.mp4](../evidence/Meowdoku測試/run_gemini/videos/15_league_carousel_dc.mp4) 13.5–16.5 s。【APK】[排行入口](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_entry_left_cell.gdc.txt)、[伴貓](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_companion_cat.gdc.txt)。 | 入口 1→0.95／70 ms，放開 150 ms ease out，陰影回位；排行／日挑只在接受時輕觸（RANK_ENTRY_CLICK／DAILY_ENTRY_CLICK）。角色按下描亮輪廓，放開後依動作播驚訝或笑聲，觸摸角色無震動。餵食由飼料鈕另行觸發；入口倒數保持安靜。 | 兩入口用各自整塊，伴貓取可見角色矩形並避開前景控制；泡泡不吃觸控。轉頁鎖請求，角色忙時不疊第二個動作音。【APK】[伴貓命中](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/home/view/other/home_companion_click_button.gdc.txt)、[伴貓](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_companion_cat.gdc.txt)、[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。 |
-| 9　局內分數、排行魚計數器 | 待機→收到已提交差額→滾動→末值定格。局內 0→276→576；排行 +12，18→30，名次稍後才改。【實測】[run_gemini/videos/04_prop_hint_L15.mp4](../evidence/Meowdoku測試/run_gemini/videos/04_prop_hint_L15.mp4) 5.5–7.7 s、[run_gemini/videos/02_rank_top1_L14.mp4](../evidence/Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4) 8.6–11.8 s。 | 顯示元件無按下、放開或陰影變化。【APK】原作局內飛星從加分字出場等 800 ms 才起飛，再飛 570 ms。抵達 HUD 時 Score 同步彈至 1.20 倍／100 ms、回 1.00／200 ms，數字預設滾動 350 ms；以加分字為零約 +1,370 ms 抵達、+1,720 ms 滾定。錄影的 5.5／6.6／7.7 s 是抽格點。[飛分補間](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/combo_feedback_view.gdc.txt)、[數字滾動](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/extensions/rolling_number.gdc.txt)。【建議】小螢幕或減少動態可改 1.06 倍或只改數字；排行魚用 `rank_score_count` 片段一次，局內抵達可用輕短高音。第一段首魚抵側槽時由 D2 觸發 RANK_COLLECTOR_FLY；第二段計數器提交末值時，只給一次合批輕觸並讀出總數。 | 整個數字區穿透，沒有點擊防抖；依交易 ID 去重，滾動途中由當前顯示值接向最新總值，不逐個整數播音。 |
+| 1　橘色主鈕 Next／Continue／Got it | 【建議】隱藏→顯示中→可操作→按住→提交。第 31 關 1.2 s 貓入場、1.5 s 標題、1.9 s 鈕漸顯、2.2 s 全亮；實際開始接收輸入的幀未確認。【實測】[run_gpt/videos/Victory31.mp4](Meowdoku測試/run_gpt/videos/Victory31.mp4) 1.2–2.2 s。原作此鈕的閒置呼吸與光掃未確認。 | 面板就緒才上色，按住 1→0.96／65 ms、陰影縮短 2 dp，放開 0.96→1／140 ms cubic out；按下 `btn_click_2`，下一關用一次輕觸。若主行動需引導，靜候 4 秒後只掃光一次／650 ms，減少動態時用實色。APK 有 WIN_NEXT_BTN。[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) | 整個膠囊與內文共用命中區。提交即鎖本頁，載入失敗才重開；確認期間顯示「開啟中」。 |
+| 2　次鈕、文字連結、關閉叉 | 【建議】次鈕低一層陰影，文字連結加底線，叉有可辨底板；各有待機、按住、取消、焦點及關閉中。金魚邀請有 Skip to Level；失敗片 4.5 s 廣告鈕全亮、Restart 半透明，5.5 s Restart 全顯。【實測】[run_gpt/videos/GoldenSkip59.mp4](Meowdoku測試/run_gpt/videos/GoldenSkip59.mp4) 0–0.52 s；[run_gemini/videos/07b_out_of_fishes_L16.mp4](Meowdoku測試/run_gemini/videos/07b_out_of_fishes_L16.mp4) 4.5–5.5 s。 | 文字按住加深，1→0.98／60 ms，放開 100 ms ease out；陰影 0。Skip／叉／Restart 用相同輕點，不加挫敗音；關設定有 SETTING_CLOSE。【APK】[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。🟡 複作原畫面時字可晚約 1 秒淡入；正式設計讓免費重試與看廣告同時清楚、可操作。 | 文字四周擴至基準尺寸，和廣告區不重疊；一次提交後吞掉該指標剩餘事件。APK 可見重試提交與略過忙碌旗標。[失敗頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_fail_page.gdc.txt)、[勝利頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt) |
+| 3　▶AD | 就緒（播放圖示＋AD＋實得「3 魚」）→請求中（保留條件與返回）→展示中→已領／未完成／無廣告（文字解釋、可重試）。原作影片只錄到邀請；未實際觀看激勵廣告。【實測】[run_gemini/videos/07b_out_of_fishes_L16.mp4](Meowdoku測試/run_gemini/videos/07b_out_of_fishes_L16.mp4) 4.5–5.5 s。 | 按住 0.96／65 ms，內影縮短，放開 1／140 ms cubic out。有效按下走普通 UI 點音，SDK 接管便停遊戲前景聲；尚未發獎時保持安靜。獎勵成功才播入帳音、一次輕觸。 | 播放標記、數量與按鈕共一區；發起後保存請求 ID，重複回呼只入帳一次；取消或失敗恢復所有原選項。 |
+| 4　道具槽、數量徽章 | 未解鎖顯鎖與 Lv.21／Lv.31，持有顯白色圓鈕與右上紅底白字庫存，首次教學顯 Free，用盡可顯補充／AD，畫面是否仍顯數字 0 未確認；閒置約 10 秒燈泡或定位可有金光。首次教學 Free 為亮綠。第三槽免費試用前後都顯 2；第四槽依分組可為 Undo／Heal 或不顯。【實測】[run_gemini/videos/10_mouse_unlock_L21.mp4](Meowdoku測試/run_gemini/videos/10_mouse_unlock_L21.mp4) 1.8、5.5 s、[run_gemini/videos/11_prop_mouse_L21.mp4](Meowdoku測試/run_gemini/videos/11_prop_mouse_L21.mp4) 1.4–4.8 s、[run_gpt/videos/UndoAndError31.mp4](Meowdoku測試/run_gpt/videos/UndoAndError31.mp4) 3.4–5.9 s、[run_gemini/shots/L04_00_start.png](Meowdoku測試/run_gemini/shots/L04_00_start.png)。【APK】Free、AD、99+ 與分組見[道具鈕](Meowdoku測試/analysis/text/assets/scripts/module/game/view/tool_button.gdc.txt)、[第四道具](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/heal_undo_prop_config.gdc.txt)、[閒置提示](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/prop_highlight_config.gdc.txt)。 | 可用槽採共用按壓；鎖槽按住只描邊、放開顯解鎖條件。閒置光暈不動本體、不出聲。點燈泡開原因卡播 `dlg_open_1`；Apply 排除步用 `use_hint`＋一次輕觸，直接落貓或 Locate 依 A1 播 `mark_cat` 與中等單擊；免費與有庫存用同一聲；取消預覽無扣量音。 | 單槽含角標與 Free 同區，挖孔僅放行該槽；原作鼠教學遮罩淡入 200 ms、淡出 150 ms、500 ms 後才接受點擊。【APK】[鼠教學](Meowdoku測試/analysis/text/assets/scripts/module/game/view/mouse_tutorial_overlay.gdc.txt)。執行中鎖該槽，免費試用走獨立旗標，庫存提交成功才更新。 |
+| 5　帶 Hard 的下一關鈕 | 一般→Hard 紅框／Super Hard 紫色預告→按住→換頁。Hard 保留文字與關號；框從屬主鈕。第 29 關勝利畫面已預告下一關，Hard50 片首紅框，2.10 s 新盤展開。【實測】[run_gemini/shots/L29_winpage.png](Meowdoku測試/run_gemini/shots/L29_winpage.png)、[run_gpt/videos/Hard50.mp4](Meowdoku測試/run_gpt/videos/Hard50.mp4) 0–2.10 s。【APK】外框有分組樣式。[難度鈕](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/hard_button_config.gdc.txt) | 1→0.96／65 ms 連標籤一起壓，放開 140 ms ease out；框與鈕陰影只移一次。點音與普通 Next 同級。真正展盤才選 C2 進場聲，紅框閒置不播火焰或警告音；確認可輕觸。 | 標籤穿透，只有 Next 可提交；進場聲由新關 ID 擁有，快速連按或重繪框不重播。 |
+| 6　設定四開關、紅點 | OFF 為米灰色、滑塊在左；ON 為綠色、滑塊在右。【建議】焦點另框。紅點提示尚未檢視。研究設定為 BGM 關、SFX／Voice／震動開。此次檢視離開設定後齒輪紅點消失。【實測】[run_gemini/shots/SETTINGS_02.png](Meowdoku測試/run_gemini/shots/SETTINGS_02.png)、[run_gemini/videos/16_popups_settings_profile.mp4](Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 3.0、11.0 s。 | 按住滑塊 0.96／55 ms，放開滑至另一端／140 ms ease out；軌道無位移。先套用新值，關音效即靜音，開音效可試播一次按鍵；Voice 開時僅在玩家選試聽時播範例，Vibration 開時輕觸一次、關時取消。APK 有 SETTING_TOGGLE／SETTING_VIBRATION_ON。[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) | 全列含標籤可按；每次指勢只翻轉一次，以最新值寫回。紅點無命中、不發音；已讀和 BGM 是否開啟各自保存。 |
+| 7　彈窗、遮罩、全螢幕、頁籤、輪播箭頭 | 面板關閉→入場→有焦點→退場；頁籤有選取／未選，箭頭在起訖端不可用。設定退場可見底層已變亮；輪播切像仍保留下方榜單。【實測】[run_gpt/videos/HomeDialogs.mp4](Meowdoku測試/run_gpt/videos/HomeDialogs.mp4) 1.9–3.8 s、[run_gpt/videos/HomeLeague.mp4](Meowdoku測試/run_gpt/videos/HomeLeague.mp4) 1.5–4.6 s、[run_gemini/videos/16_popups_settings_profile.mp4](Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 12.5 s。 | 開窗遮罩 0→0.45／160 ms，面板 0.96→1／180 ms cubic out；關窗反向淡 120 ms。開窗用 `dlg_open_1`，關窗只留觸鍵。全頁交叉淡化 180 ms，頁籤底線滑 140 ms、輪播 220 ms 吸附；箭頭採共用按壓，頁籤按住只染色。切頁可輕觸一次；輪播滑動過程安靜，每次吸附到新的有效格僅一聲輕刻度，已在邊界再按保持安靜。【APK】[視窗](Meowdoku測試/analysis/text/assets/scripts/module/ui/base/ui_base_window.gdc.txt)、[輪播](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/other/rank_tier_carousel.gdc.txt)、[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。 | 遮罩攔截後景，退場後還焦；頁籤整格可點，左右箭頭各自獨立。切換中的新目標覆蓋舊目標；同頁籤、同一次拖放、列表抵達邊界均不另計點擊。 |
+| 8　首頁排行、日挑、活動伴貓 | 入口可用／鎖定或活動未開／按住／轉場；角色另有飛入、招手、待機、點擊反應。排行顯頒獎台、倒數與寶箱待機；首頁日挑入口下方有倒數，點入當日盤才見日期與正計時碼表；伴貓 1.2 s 飛入、2.4–3.6 s 招手、5.5–6.6 s 點後捧胸。【實測】[run_gemini/videos/14b_home_idle_harvest.mp4](Meowdoku測試/run_gemini/videos/14b_home_idle_harvest.mp4)、[run_gemini/videos/15_league_carousel_dc.mp4](Meowdoku測試/run_gemini/videos/15_league_carousel_dc.mp4) 13.5–16.5 s。【APK】[排行入口](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_entry_left_cell.gdc.txt)、[伴貓](Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_companion_cat.gdc.txt)。 | 入口 1→0.95／70 ms，放開 150 ms ease out，陰影回位；排行／日挑只在接受時輕觸（RANK_ENTRY_CLICK／DAILY_ENTRY_CLICK）。角色按下描亮輪廓，放開後依動作播驚訝或笑聲，觸摸角色無震動。餵食由飼料鈕另行觸發；入口倒數保持安靜。 | 兩入口用各自整塊，伴貓取可見角色矩形並避開前景控制；泡泡不吃觸控。轉頁鎖請求，角色忙時不疊第二個動作音。【APK】[伴貓命中](Meowdoku測試/analysis/text/assets/scripts/module/home/view/other/home_companion_click_button.gdc.txt)、[伴貓](Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_companion_cat.gdc.txt)、[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。 |
+| 9　局內分數、排行魚計數器 | 待機→收到已提交差額→滾動→末值定格。局內 0→276→576；排行 +12，18→30，名次稍後才改。【實測】[run_gemini/videos/04_prop_hint_L15.mp4](Meowdoku測試/run_gemini/videos/04_prop_hint_L15.mp4) 5.5–7.7 s、[run_gemini/videos/02_rank_top1_L14.mp4](Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4) 8.6–11.8 s。 | 顯示元件無按下、放開或陰影變化。【APK】原作局內飛星從加分字出場等 800 ms 才起飛，再飛 570 ms。抵達 HUD 時 Score 同步彈至 1.20 倍／100 ms、回 1.00／200 ms，數字預設滾動 350 ms；以加分字為零約 +1,370 ms 抵達、+1,720 ms 滾定。錄影的 5.5／6.6／7.7 s 是抽格點。[飛分補間](Meowdoku測試/analysis/text/assets/scripts/module/game/view/combo_feedback_view.gdc.txt)、[數字滾動](Meowdoku測試/analysis/text/assets/scripts/module/ui/extensions/rolling_number.gdc.txt)。【建議】小螢幕或減少動態可改 1.06 倍或只改數字；排行魚用 `rank_score_count` 片段一次，局內抵達可用輕短高音。第一段首魚抵側槽時由 D2 觸發 RANK_COLLECTOR_FLY；第二段計數器提交末值時，只給一次合批輕觸並讀出總數。 | 整個數字區穿透，沒有點擊防抖；依交易 ID 去重，滾動途中由當前顯示值接向最新總值，不逐個整數播音。 |
 
 <a id="music"></a>
 
@@ -32,29 +32,29 @@
 
 ### 六首曲目與循環
 
-首頁及遊戲基底頁都有 `start_bgm`；`bgm_test` 的 0–16 共 17 組含停用、白噪音、下午茶、冥想、可愛、可愛預設關、下午茶加強等識別字，以 `MUSIC_BY_GROUP` 選路徑及開關狀態。原包 `bgm_test_config.gdc` 第 59–88 行列出選曲：G8 雨聲、G11 壁爐／鋼琴、G13 鋼琴／壁爐、G14 主旋律、G15 主旋律加雨、G16 主旋律加壁爐，對應下表的檔名。六列 state 均為 0（預設關），其餘舊組由同一查詢回落 G8。首頁或棋盤若用同一路徑，聲控重用既有的音樂串流；個別盤型另行指定專曲的條件未見證據。【APK】[音樂分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/bgm_test_config.gdc.txt)、[首頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_page.gdc.txt)、[基底頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)、[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
+首頁及遊戲基底頁都有 `start_bgm`；`bgm_test` 的 0–16 共 17 組含停用、白噪音、下午茶、冥想、可愛、可愛預設關、下午茶加強等識別字，以 `MUSIC_BY_GROUP` 選路徑及開關狀態。原包 `bgm_test_config.gdc` 第 59–88 行列出選曲：G8 雨聲、G11 壁爐／鋼琴、G13 鋼琴／壁爐、G14 主旋律、G15 主旋律加雨、G16 主旋律加壁爐，對應下表的檔名。六列 state 均為 0（預設關），其餘舊組由同一查詢回落 G8。首頁或棋盤若用同一路徑，聲控重用既有的音樂串流；個別盤型另行指定專曲的條件未見證據。【APK】[音樂分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/bgm_test_config.gdc.txt)、[首頁](Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_page.gdc.txt)、[基底頁](Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)、[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
 
 | 曲目（省略 .ogg） | 總長／有聲（秒）【APK 量測】 | 循環點與版本差異 |
 |---|---:|---|
-| [bgm_meowdoku_melody](../evidence/Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_meowdoku_melody.ogg.import.txt) | 74.59／73.84 | 主旋律基準，重心 1,040 Hz。設定循回預設起點，樣本接縫待聽。【APK 量測】【推估】較集中在中低頻。 |
-| [bgm_meowdoku_melody_rain](../evidence/Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_meowdoku_melody_rain.ogg.import.txt) | 74.57／74.57 | 主旋律＋雨聲命名，重心 2,708 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推估】環境層填住樂句的空隙。 |
-| [bgm_meowdoku_melody_fireplace](../evidence/Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_meowdoku_melody_fireplace.ogg.import.txt) | 74.58／74.57 | 主旋律＋壁爐命名，重心 2,770 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推估】高頻細節較主旋律版多。 |
-| [bgm_fireplace_piano](../evidence/Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_fireplace_piano.ogg.import.txt) | 80.01／80.00 | 壁爐／鋼琴版本，重心 3,746 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推估】持續環境紋理較明亮。 |
-| [bgm_piano_fireplace](../evidence/Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_piano_fireplace.ogg.import.txt) | 80.01／79.29 | 同長的另一鋼琴／壁爐版本，重心 702 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推估】較柔暗，兩者的樂器音量比例待聽。 |
-| [bgm_rain](../evidence/Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_rain.ogg.import.txt) | 79.02／79.01 | 雨聲命名，RMS −43.5 dBFS、重心 5,525 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推估】很輕且帶較高頻的環境底。 |
+| [bgm_meowdoku_melody](Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_meowdoku_melody.ogg.import.txt) | 74.59／73.84 | 主旋律基準，重心 1,040 Hz。設定循回預設起點，樣本接縫待聽。【APK 量測】【推定】較集中在中低頻。 |
+| [bgm_meowdoku_melody_rain](Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_meowdoku_melody_rain.ogg.import.txt) | 74.57／74.57 | 主旋律＋雨聲命名，重心 2,708 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推定】環境層填住樂句的空隙。 |
+| [bgm_meowdoku_melody_fireplace](Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_meowdoku_melody_fireplace.ogg.import.txt) | 74.58／74.57 | 主旋律＋壁爐命名，重心 2,770 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推定】高頻細節較主旋律版多。 |
+| [bgm_fireplace_piano](Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_fireplace_piano.ogg.import.txt) | 80.01／80.00 | 壁爐／鋼琴版本，重心 3,746 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推定】持續環境紋理較明亮。 |
+| [bgm_piano_fireplace](Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_piano_fireplace.ogg.import.txt) | 80.01／79.29 | 同長的另一鋼琴／壁爐版本，重心 702 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推定】較柔暗，兩者的樂器音量比例待聽。 |
+| [bgm_rain](Meowdoku測試/analysis/text/assets/assets/audio/bgm/bgm_rain.ogg.import.txt) | 79.02／79.01 | 雨聲命名，RMS −43.5 dBFS、重心 5,525 Hz；設定循回預設起點，樣本接縫待聽。【APK 量測】【推定】很輕且帶較高頻的環境底。 |
 
-【APK】六份 `analysis/text/assets/assets/audio/bgm/*.ogg.import.txt` 列資源轉接。原包六個 AudioStreamOggVorbis 主資源未序列化非零 loop_offset；聲控 `_ensure_bgm_stream` 原行 812–825 會重用同路徑，載入新曲時若串流有 loop 屬性便設為 true。依資源設定從預設位置 0 秒循環，尚未以真機核聽三圈的銜接，也未取得拍號或人工修剪的樣點。[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[量表](audio_measure.md)
+【APK】六份 `analysis/text/assets/assets/audio/bgm/*.ogg.import.txt` 列資源轉接。原包六個 AudioStreamOggVorbis 主資源未序列化非零 loop_offset；聲控 `_ensure_bgm_stream` 原行 812–825 會重用同路徑，載入新曲時若串流有 loop 屬性便設為 true。依資源設定從預設位置 0 秒循環，尚未以真機核聽三圈的銜接，也未取得拍號或人工修剪的樣點。[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[量表](audio-measure.md)
 
-【實測】該組初始音樂關、其餘三項開。齒輪入口的紅點在看過設定後消失，列內的音樂提示另有「玩家是否調整過音樂」判斷。【APK】選曲與開關隨組別；原作產品理由未確認。【建議】深度思考益智／棋類可首局預設關，設定只做一次紅點提醒；主曲開啟時以 −29～−23 LUFS-I 起調。街機捕魚、派對 H5、休閒動作可預設開，以 −22～−18 LUFS-I 起調，語音或關鍵警戒出現時壓低 4–6 dB。兩類皆保存玩家選擇，H5 音樂待有效使用者手勢解鎖才開始。[run_gemini/videos/16_popups_settings_profile.mp4](../evidence/Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 3.0、11.0 s。[音樂紅點](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/red_dot/red_dot_center.gdc.txt)、[音樂分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/bgm_test_config.gdc.txt)
+【實測】該組初始音樂關、其餘三項開。齒輪入口的紅點在看過設定後消失，列內的音樂提示另有「玩家是否調整過音樂」判斷。【APK】選曲與開關隨組別；原作產品理由未確認。【建議】深度思考益智／棋類可首局預設關，設定只做一次紅點提醒；主曲開啟時以 −29～−23 LUFS-I 起調。街機捕魚、派對 H5、休閒動作可預設開，以 −22～−18 LUFS-I 起調，語音或關鍵警戒出現時壓低 4–6 dB。兩類皆保存玩家選擇，H5 音樂待有效使用者手勢解鎖才開始。[run_gemini/videos/16_popups_settings_profile.mp4](Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 3.0、11.0 s。[音樂紅點](Meowdoku測試/analysis/text/assets/scripts/module/ui/red_dot/red_dot_center.gdc.txt)、[音樂分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/bgm_test_config.gdc.txt)
 
 ### 暫停、讓聲與恢復
 
 | 情境 | 原作證據 | 移植混音【建議】 |
 |---|---|---|
-| 廣告接管／關閉 | 【APK】聲控原行 738–747 遇常駐 `BANNER` 直接返回；非橫幅廣告展示／關閉才加入／移除 `BgmPauseReason.AD`。[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[暫停](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/bgm_pause_reason.gdc.txt)、[合併報告](../evidence/Meowdoku測試/最終報告.md) | 全螢幕接管前以 80 ms 淡至靜音後暫停；被接管時直接停。關閉且回前景、音樂仍開、所有暫停原因都解除時，從原游標以 180 ms 淡回。常駐橫幅不反覆改音量。 |
-| 主線／每日挑戰失敗 | 【APK】暫停原因明列 `fail` 與 `daily_fail`，兩類失敗頁使用該機制；失敗曲 `level_fail` 長 5.28 s。【APK 量測】[暫停](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/bgm_pause_reason.gdc.txt)、[失敗頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_fail_page.gdc.txt)、[日挑失敗](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/daily/view/daily_fail_page.gdc.txt)、[量表](audio_measure.md) | 各頁進場取得自己的暫停原因；失敗主音播一次，玩家停留讀字時保持安靜。重試或離頁只釋放自己的原因。 |
-| 勝利曲、演出音 | 【APK】聲控原行 454–463 列 17 種事件：普通及四種特殊展盤、LEVEL_WIN、PASS_ANIM_CAT_WIN_1～3、CHEER／WHISTLE／CHEER_ALT、CHEER 與 CHEER_ALT 各自的 WHISTLE／FESTIVE 實體變體、LANDMARK_BADGE_APPEAR。原行 615–617 依解析後的 actual_kind 掛 `sfx:` 鍵再播音；758–773 於 finished 釋放，其他原因仍有效。事件 WHISTLE 實際對應 drum 檔（原行 350）。[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[暫停](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/bgm_pause_reason.gdc.txt)、[慶祝組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/pass_anim_cat_config.gdc.txt)、[勝利頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt) | 有完整勝利樂句時 100 ms 淡停 BGM，樂句結束或跳過時回收原因；短徽章可只壓 6 dB，回復 250 ms。不同勝利變體選一首主音。 |
-| Voice、短操作音 | 【APK】聲控分別檢查 `is_people_on`、`is_sound_on`。`play_people_voice` 原行 663–673 只檢查語音設定並播放，未見該路徑自動壓樂；原作淡入淡出值未確認。[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt) | 語音開始前或同幀用 50 ms 將 BGM 壓 4–6 dB，末音後留 100 ms、250 ms 回復。畫叉、按鈕可覆在背景上，連點不反覆抽低音樂。 |
+| 廣告接管／關閉 | 【APK】聲控原行 738–747 遇常駐 `BANNER` 直接返回；非橫幅廣告展示／關閉才加入／移除 `BgmPauseReason.AD`。[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[暫停](Meowdoku測試/analysis/text/assets/scripts/module/sound/bgm_pause_reason.gdc.txt)、[合併報告](Meowdoku測試/最終報告.md) | 全螢幕接管前以 80 ms 淡至靜音後暫停；被接管時直接停。關閉且回前景、音樂仍開、所有暫停原因都解除時，從原游標以 180 ms 淡回。常駐橫幅不反覆改音量。 |
+| 主線／每日挑戰失敗 | 【APK】暫停原因明列 `fail` 與 `daily_fail`，兩類失敗頁使用該機制；失敗曲 `level_fail` 長 5.28 s。【APK 量測】[暫停](Meowdoku測試/analysis/text/assets/scripts/module/sound/bgm_pause_reason.gdc.txt)、[失敗頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_fail_page.gdc.txt)、[日挑失敗](Meowdoku測試/analysis/text/assets/scripts/module/daily/view/daily_fail_page.gdc.txt)、[量表](audio-measure.md) | 各頁進場取得自己的暫停原因；失敗主音播一次，玩家停留讀字時保持安靜。重試或離頁只釋放自己的原因。 |
+| 勝利曲、演出音 | 【APK】聲控原行 454–463 列 17 種事件：普通及四種特殊展盤、LEVEL_WIN、PASS_ANIM_CAT_WIN_1～3、CHEER／WHISTLE／CHEER_ALT、CHEER 與 CHEER_ALT 各自的 WHISTLE／FESTIVE 實體變體、LANDMARK_BADGE_APPEAR。原行 615–617 依解析後的 actual_kind 掛 `sfx:` 鍵再播音；758–773 於 finished 釋放，其他原因仍有效。事件 WHISTLE 實際對應 drum 檔（原行 350）。[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[暫停](Meowdoku測試/analysis/text/assets/scripts/module/sound/bgm_pause_reason.gdc.txt)、[慶祝組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/pass_anim_cat_config.gdc.txt)、[勝利頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt) | 有完整勝利樂句時 100 ms 淡停 BGM，樂句結束或跳過時回收原因；短徽章可只壓 6 dB，回復 250 ms。不同勝利變體選一首主音。 |
+| Voice、短操作音 | 【APK】聲控分別檢查 `is_people_on`、`is_sound_on`。`play_people_voice` 原行 663–673 只檢查語音設定並播放，未見該路徑自動壓樂；原作淡入淡出值未確認。[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt) | 語音開始前或同幀用 50 ms 將 BGM 壓 4–6 dB，末音後留 100 ms、250 ms 回復。畫叉、按鈕可覆在背景上，連點不反覆抽低音樂。 |
 
 【建議】例：失敗卡先取得 fail，續命廣告再取得 ad。廣告關閉只釋放 ad；若未獲獎而仍停在失敗卡，BGM 保持暫停。續命成立並真正離開卡面後才釋放 fail；此時再次檢查音樂開關、前景狀態及其他暫停原因。
 
@@ -71,11 +71,11 @@
 
 ## 第三部分　音效庫與設計原則
 
-下列 12 個家族共 99 個不同檔名（含 6 首 BGM），以 APK 資源名省略 `.ogg`。**每列六個數值皆為【APK 量測】**。總長是播放器占用時間，有聲長是高於該檔峰值 −40 dB 的區間；半峰是從檔首到達半峰的時間，不能當作第一個可聽樣點。峰值、RMS 單位皆為 dBFS，RMS 含尾部安靜段。重心以 Hz 計，無法單獨辨認樂器或實際音高。用途取自各家族引用的 APK，僅取自檔名的部分特別標明。[量表](audio_measure.md)、[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
+下列 12 個家族共 99 個不同檔名（含 6 首 BGM），以 APK 資源名省略 `.ogg`。**每列六個數值皆為【APK 量測】**。總長是播放器占用時間，有聲長是高於該檔峰值 −40 dB 的區間；半峰是從檔首到達半峰的時間，不能當作第一個可聽樣點。峰值、RMS 單位皆為 dBFS，RMS 含尾部安靜段。重心以 Hz 計，無法單獨辨認樂器或實際音高。用途取自各家族引用的 APK，僅取自檔名的部分特別標明。[量表](audio-measure.md)、[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
 
 ### 操作與盤面表情（9 檔）
 
-【APK】短筆記、揭貓、錯誤、提示套用，以及半程表情或特殊標記。半程場景綁 halfway_emoji；genius_mark 由 play_people_voice 路徑觸發。格旁手勢有兩條實際路徑：原包 base_game_page.gdc 第 3817–3820 行依 LikeHandAnim 選 CLAP 或 BLOW_TRUMPET；sound_manager.gdc 第 294–295 行分別指向 tile_handlike_clip、tile_handlike_genius。天才標記由 genius_mark_feedback_view.gdc 第 29–30 行呼叫 VOICE_GENIUS_MARK。參見 A1、A2、B2。[棋盤手勢](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)【推估】重心最高的筆記可以是細亮筆觸；取消筆記半峰僅 2 ms 且重心更低，較像短促的收筆。同樣是操作，7 ms 的錯放攻音會比 155 ms 的特殊稱讚更早突出。[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[天才標記](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/genius_mark_feedback_view.gdc.txt)、[半程場景](../evidence/Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-2b586b97c6c1690884f6c98c887af36b-halfway_feedback.scn.txt)
+【APK】短筆記、揭貓、錯誤、提示套用，以及半程表情或特殊標記。半程場景綁 halfway_emoji；genius_mark 由 play_people_voice 路徑觸發。格旁手勢有兩條實際路徑：原包 base_game_page.gdc 第 3817–3820 行依 LikeHandAnim 選 CLAP 或 BLOW_TRUMPET；sound_manager.gdc 第 294–295 行分別指向 tile_handlike_clip、tile_handlike_genius。天才標記由 genius_mark_feedback_view.gdc 第 29–30 行呼叫 VOICE_GENIUS_MARK。參見 A1、A2、B2。[棋盤手勢](Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)【推定】重心最高的筆記可以是細亮筆觸；取消筆記半峰僅 2 ms 且重心更低，較像短促的收筆。同樣是操作，7 ms 的錯放攻音會比 155 ms 的特殊稱讚更早突出。[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[天才標記](Meowdoku測試/analysis/text/assets/scripts/module/game/view/genius_mark_feedback_view.gdc.txt)、[半程場景](Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-2b586b97c6c1690884f6c98c887af36b-halfway_feedback.scn.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -91,7 +91,7 @@
 
 ### 盤面進場（5 檔）
 
-【APK】普通、特殊、Hard、Super Hard、金魚各有音檔。game_start_se 含門檻 21 及普通／特殊統一／依型別處理分支。【推估】五檔半峰 6–28 ms，適合緊貼展盤第一拍。特殊與超難檔六項量測一致。【APK】逐位元核對原包，兩檔從第一個 Vorbis 封包至檔尾相同，容器內嵌資源 ID 有差異。[關音](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/game_start_se_config.gdc.txt)
+【APK】普通、特殊、Hard、Super Hard、金魚各有音檔。game_start_se 含門檻 21 及普通／特殊統一／依型別處理分支。【推定】五檔半峰 6–28 ms，適合緊貼展盤第一拍。特殊與超難檔六項量測一致。【APK】逐位元核對原包，兩檔從第一個 Vorbis 封包至檔尾相同，容器內嵌資源 ID 有差異。[關音](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/game_start_se_config.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -103,7 +103,7 @@
 
 ### 連擊語音（日文、英文 AI 貓聲）（20 檔）
 
-【APK】編號 03–12 每個位置各備日文與英文 AI 貓聲；語言家族、實驗分組與 combo_count 都參與選擇。【推估】高頻重心多落在 2–4 kHz；第 5 階日版 368 ms 才到半峰，英文版 15 ms。兩版宜對字卡起點，重音可各自標 cue。[詞庫](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/combo_voice_config.gdc.txt)
+【APK】編號 03–12 每個位置各備日文與英文 AI 貓聲；語言家族、實驗分組與 combo_count 都參與選擇。【推定】高頻重心多落在 2–4 kHz；第 5 階日版 368 ms 才到半峰，英文版 15 ms。兩版宜對字卡起點，重音可各自標 cue。[詞庫](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/combo_voice_config.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -130,7 +130,7 @@
 
 ### 連擊詞與舊版語音（26 檔）
 
-【APK】一般十詞、跨關特殊四詞、困難／特殊十詞與兩個舊檔。檔名後綴對應詞庫分組，音檔內容與錄音者未聽證。【推估】excellent 的重心 6,578 Hz、unreal 為 1,907 Hz，語氣明暗差異可能大；great 半峰 255 ms，dominating 僅 18 ms，字卡亮相不一定要對最大能量。[詞庫](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/combo_voice_config.gdc.txt)、[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
+【APK】一般十詞、跨關特殊四詞、困難／特殊十詞與兩個舊檔。檔名後綴對應詞庫分組，音檔內容與錄音者未聽證。【推定】excellent 的重心 6,578 Hz、unreal 為 1,907 Hz，語氣明暗差異可能大；great 半峰 255 ms，dominating 僅 18 ms，字卡亮相不一定要對最大能量。[詞庫](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/combo_voice_config.gdc.txt)、[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -163,7 +163,7 @@
 
 ### 過關、失敗與結算（4 檔）
 
-【APK】全盤完成、勝、敗與勝利頁結算。board_view.gdc 原行 998 於全盤貓重播時呼叫 ALL_CLEARED（A1），局部 Clear 見 A3。PASS_PAGE_SETTLE 在聲控有資產對應，未查到勝利頁的直接掛點；C4／F5 依結算卡收束幀選配【建議】。【推估】勝利半峰 666 ms、失敗 26 ms，前者較像先蓄再展開，後者可很快給出結果。全清 3.27 s 中有聲僅 1.07 s，應把尾段留給下一頁。[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[筆記盤](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/view/board_view.gdc.txt)、[勝利頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt)
+【APK】全盤完成、勝、敗與勝利頁結算。board_view.gdc 原行 998 於全盤貓重播時呼叫 ALL_CLEARED（A1），局部 Clear 見 A3。PASS_PAGE_SETTLE 在聲控有資產對應，未查到勝利頁的直接掛點；C4／F5 依結算卡收束幀選配【建議】。【推定】勝利半峰 666 ms、失敗 26 ms，前者較像先蓄再展開，後者可很快給出結果。全清 3.27 s 中有聲僅 1.07 s，應把尾段留給下一頁。[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[筆記盤](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/view/board_view.gdc.txt)、[勝利頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -174,7 +174,7 @@
 
 ### 慶祝貓（8 檔）
 
-【APK】G1 以剩命選勝音。pass_anim_cat_config.gdc 原行 88–92、107–111 將剩 1／2／3 命分別對到 win_1／2／3；其他分組可按動作、權重、輪次或 Hard 狀態選聲。【APK 量測】這三檔總長依序 2.89／3.87／5.21 秒，整段 RMS −24.8／−24.2／−23.0 dBFS、重心 1,903／1,937／2,536 Hz。[原包選聲對照](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/pass_anim_cat_config.gdc.txt)【推估】多數半峰約 0.1 s，但 alt_whistle 約 0.97 s；切同一套動畫時，兩個哨聲版本的第一重拍可能不同。[慶祝組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/pass_anim_cat_config.gdc.txt)、[勝利頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt)
+【APK】G1 以剩命選勝音。pass_anim_cat_config.gdc 原行 88–92、107–111 將剩 1／2／3 命分別對到 win_1／2／3；其他分組可按動作、權重、輪次或 Hard 狀態選聲。【APK 量測】這三檔總長依序 2.89／3.87／5.21 秒，整段 RMS −24.8／−24.2／−23.0 dBFS、重心 1,903／1,937／2,536 Hz。[原包選聲對照](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/pass_anim_cat_config.gdc.txt)【推定】多數半峰約 0.1 s，但 alt_whistle 約 0.97 s；切同一套動畫時，兩個哨聲版本的第一重拍可能不同。[慶祝組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/pass_anim_cat_config.gdc.txt)、[勝利頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -189,7 +189,7 @@
 
 ### 排行收魚、計數與名次（6 檔）
 
-【APK】D2 有兩段收魚。原包 game_page.gdc 第 1236–1241 行按盤面剩魚的起飛順序選 1／2／3；rank_activity_change_page_v2.gdc 第 586–594 行在倍率區飛向己方排行列時，再依起飛順序選同三檔。指標超過第三尾取第 3 檔。倍率確實升階時播 RANK_RISE_UP（原行 534–536）；排行魚數滾動另播 RANK_SCORE_COUNT（原行 2267–2268）。另見 [名次列](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_cell.gdc.txt) 原行 598–606、634–638 的抬升／落下兩音。【推估】三個收魚檔重心 5,046–6,318 Hz、半峰 344–370 ms，適合飛行途中變亮；計數音半峰 1,075 ms，可把中段留給數字爬升。[遊戲頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)、[名次頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt)
+【APK】D2 有兩段收魚。原包 game_page.gdc 第 1236–1241 行按盤面剩魚的起飛順序選 1／2／3；rank_activity_change_page_v2.gdc 第 586–594 行在倍率區飛向己方排行列時，再依起飛順序選同三檔。指標超過第三尾取第 3 檔。倍率確實升階時播 RANK_RISE_UP（原行 534–536）；排行魚數滾動另播 RANK_SCORE_COUNT（原行 2267–2268）。另見 [名次列](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_cell.gdc.txt) 原行 598–606、634–638 的抬升／落下兩音。【推定】三個收魚檔重心 5,046–6,318 Hz、半峰 344–370 ms，適合飛行途中變亮；計數音半峰 1,075 ms，可把中段留給數字爬升。[遊戲頁](Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)、[名次頁](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -202,7 +202,7 @@
 
 ### 段位與里程碑（4 檔）
 
-【APK】段位進度長短版、跨段與里程碑徽章。D4 取得 1–10 星用短版，超過 10 星用長版（rank_tier_settlement_page.gdc 原行 14、358–360）。【推估】進度長短版的重心 667／504 Hz，可能偏厚；徽章重心 7,740 Hz，可能以亮色上緣突出亮相。[段位結算](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_tier_settlement_page.gdc.txt)、[徽章](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/landmark_badge_page.gdc.txt)
+【APK】段位進度長短版、跨段與里程碑徽章。D4 取得 1–10 星用短版，超過 10 星用長版（rank_tier_settlement_page.gdc 原行 14、358–360）。【推定】進度長短版的重心 667／504 Hz，可能偏厚；徽章重心 7,740 Hz，可能以亮色上緣突出亮相。[段位結算](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_tier_settlement_page.gdc.txt)、[徽章](Meowdoku測試/analysis/text/assets/scripts/module/result/view/landmark_badge_page.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -213,7 +213,7 @@
 
 ### 排行寶箱（2 檔）
 
-【APK】排行寶箱出現與打開，D4 賽季禮箱出場後 +2,500 ms 播音、+2,880 ms 震動；玩家另按開箱才觸發開蓋，+883.4 ms 是通知回呼而非音檔長度（rank_gift_cell.gdc 原行 19、23、28、133、141、201）。【推估】出現音半峰 512 ms，較像慢揭幕；開箱 28 ms，較適合扣住掀蓋。[排行禮](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_gift_cell.gdc.txt)
+【APK】排行寶箱出現與打開，D4 賽季禮箱出場後 +2,500 ms 播音、+2,880 ms 震動；玩家另按開箱才觸發開蓋，+883.4 ms 是通知回呼而非音檔長度（rank_gift_cell.gdc 原行 19、23、28、133、141、201）。【推定】出現音半峰 512 ms，較像慢揭幕；開箱 28 ms，較適合扣住掀蓋。[排行禮](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_gift_cell.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -222,7 +222,7 @@
 
 ### 首頁伴貓（7 檔）
 
-【APK】E4 進場招手播 wave，主動點貓選 surprise 或笑聲 laugh。點飼料鈕才用 eat；normal idle／洗臉待機／剛進入 hungry idle 才分別用 idle／wash／hungry。wash 與 laugh 走場景綁的 AudioStream；其餘依動作走 Kind（home_companion_cat.gdc 原行 611–632）。【推估】待機重心 463 Hz、有聲 0.19 s；招手重心 3,605 Hz、半峰 816 ms，可能在手抵達高點時才最亮。[伴貓](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_companion_cat.gdc.txt)、[伴貓場景](../evidence/Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-630d245db268630421ded644a02eb4c2-home_companion_cat.scn.txt)
+【APK】E4 進場招手播 wave，主動點貓選 surprise 或笑聲 laugh。點飼料鈕才用 eat；normal idle／洗臉待機／剛進入 hungry idle 才分別用 idle／wash／hungry。wash 與 laugh 走場景綁的 AudioStream；其餘依動作走 Kind（home_companion_cat.gdc 原行 611–632）。【推定】待機重心 463 Hz、有聲 0.19 s；招手重心 3,605 Hz、半峰 816 ms，可能在手抵達高點時才最亮。[伴貓](Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_companion_cat.gdc.txt)、[伴貓場景](Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-630d245db268630421ded644a02eb4c2-home_companion_cat.scn.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -236,7 +236,7 @@
 
 ### 按鈕與彈窗（2 檔）
 
-【APK】通用觸鍵、面板開啟。未確認有獨立的全域關窗檔。逐位元核對原包，btn_click_2 與 combo_encourage 從第一個 Vorbis 封包至檔尾相同，容器內嵌資源 ID 有差異。【推估】觸鍵半峰 3 ms，像短促接觸；彈窗 23 ms 才到半峰，可在卡面已開始變大時發展。[視窗](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/base/ui_base_window.gdc.txt)、[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
+【APK】通用觸鍵、面板開啟。未確認有獨立的全域關窗檔。逐位元核對原包，btn_click_2 與 combo_encourage 從第一個 Vorbis 封包至檔尾相同，容器內嵌資源 ID 有差異。【推定】觸鍵半峰 3 ms，像短促接觸；彈窗 23 ms 才到半峰，可在卡面已開始變大時發展。[視窗](Meowdoku測試/analysis/text/assets/scripts/module/ui/base/ui_base_window.gdc.txt)、[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -245,7 +245,7 @@
 
 ### 背景音樂（6 檔）
 
-【APK】首頁與棋盤共用的曲庫，分組選擇與初始設定見第二部分。【推估】三個主旋律版本幾乎等長且半峰約 0.20 s；純雨聲 6.25 s 才到半峰，可能呈持續底噪而沒有清楚首拍。[音樂分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/bgm_test_config.gdc.txt)、[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
+【APK】首頁與棋盤共用的曲庫，分組選擇與初始設定見第二部分。【推定】三個主旋律版本幾乎等長且半峰約 0.20 s；純雨聲 6.25 s 才到半峰，可能呈持續底噪而沒有清楚首拍。[音樂分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/bgm_test_config.gdc.txt)、[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
 
 | 檔名 | 總長 s | 有聲 s | 峰值 dBFS | RMS dBFS | 半峰 ms | 重心 Hz | 用途 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -258,11 +258,11 @@
 
 ### 由數據決定觸發方法
 
-- **點下去要立即有感。**【APK 量測】一般觸鍵總長 0.28 s、有聲 0.12 s、半峰 3 ms；畫叉 0.20 s、有聲 0.13 s、半峰 30 ms。揭貓雖長 1.11 s，半峰仍只有 24 ms。【建議】輸入確認當幀起音，較長的裝飾尾韻可以讓位給下一手。[量表](audio_measure.md)
-- **事件的重要程度要比較同一指標。**【APK 量測】以觸鍵 RMS −34.2 為基準，錯放 −26.6（高 7.6 dB）、開箱 −23.9（高 10.3 dB）、勝利 −26.2（高 8.0 dB）；三者的峰值分別高出觸鍵 4.6、7.8、8.6 dB。排行上升的峰值 −19.5 反而低於觸鍵 −13.7。檔案電平差不等同真機感知音量。【APK】聲控列有 MARK_WRONG_LOW／LEVEL_FAIL_LOW，A/B 值 2、4、5 分別標示弱化錯誤、弱化失敗、綜合減量；原包聲音表只見標準錯誤與失敗音檔。低量事件實際接線及衰減值未確認。[錯放分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt)。【建議】柔和模式先以標準版本減 3–6 dB 試聽。混音時先用音區、時間與讓聲建立層次，再調推桿。[量表](audio_measure.md)
-- **序列與隨機各有用途。**【APK】聲控有 `resolve_variant_kind`、`randi`；收魚呼叫端可見 `fish_kinds`、`clampi` 以及順序參數。原包確認兩段魚群回呼均依起飛索引選第 1→2→3 檔，索引超過 2 仍取第 3 檔。【建議】三尾魚按第 1、2、3 尾各取一檔；跨批若需變化，可在同一階另備兩種音色並避開上一檔。大量收集只取首、中、末三個重點。[遊戲頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)、[名次頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt)、[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
-- **連擊優先更換已錄好的詞。**【APK】`s6` 六詞與 `s10` 四詞進一般池；`s14` 四詞依跨關連擊每 100 次循環的 25／50／75／100 對應 Spectacular／Phenomenal／Legendary／Godlike；`s15` 十詞進 Hard／特殊池。一般序列為 Nice、Great、Perfect、Excellent、Amazing、Unbelievable、Unreal、Insane、Epic、Breathtaking。另有 03–12 的日文及英文 AI 貓聲，依語言／實驗／連擊組態擇一套。後綴與實驗值有對應線索，原命名理由、每組觸發率未確認；不能用 6、10、14、15 當必達連擊數。可讀腳本沒有動態 `pitch_scale` 的證據。【建議】保持錄音原調；快速跨兩階只讀最新可見的一詞。[詞庫](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/combo_voice_config.gdc.txt)、[詞階](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/model/combo_type.gdc.txt)、[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
-- **保留長尾，但不中斷輸入。**【APK 量測】`pass_anim_cat_cheer_alt_whistle` 與一般 whistle 同為 6.11 s／有聲 4.55 s，半峰相差 856 ms。【建議】每個動作使用自己的重音標記；點「繼續」就淡退舊頁聲音，下一頁不必等整檔播完。[量表](audio_measure.md)
+- **點下去要立即有感。**【APK 量測】一般觸鍵總長 0.28 s、有聲 0.12 s、半峰 3 ms；畫叉 0.20 s、有聲 0.13 s、半峰 30 ms。揭貓雖長 1.11 s，半峰仍只有 24 ms。【建議】輸入確認當幀起音，較長的裝飾尾韻可以讓位給下一手。[量表](audio-measure.md)
+- **事件的重要程度要比較同一指標。**【APK 量測】以觸鍵 RMS −34.2 為基準，錯放 −26.6（高 7.6 dB）、開箱 −23.9（高 10.3 dB）、勝利 −26.2（高 8.0 dB）；三者的峰值分別高出觸鍵 4.6、7.8、8.6 dB。排行上升的峰值 −19.5 反而低於觸鍵 −13.7。檔案電平差不等同真機感知音量。【APK】聲控列有 MARK_WRONG_LOW／LEVEL_FAIL_LOW，A/B 值 2、4、5 分別標示弱化錯誤、弱化失敗、綜合減量；原包聲音表只見標準錯誤與失敗音檔。低量事件實際接線及衰減值未確認。[錯放分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt)。【建議】柔和模式先以標準版本減 3–6 dB 試聽。混音時先用音區、時間與讓聲建立層次，再調推桿。[量表](audio-measure.md)
+- **序列與隨機各有用途。**【APK】聲控有 `resolve_variant_kind`、`randi`；收魚呼叫端可見 `fish_kinds`、`clampi` 以及順序參數。原包確認兩段魚群回呼均依起飛索引選第 1→2→3 檔，索引超過 2 仍取第 3 檔。【建議】三尾魚按第 1、2、3 尾各取一檔；跨批若需變化，可在同一階另備兩種音色並避開上一檔。大量收集只取首、中、末三個重點。[遊戲頁](Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)、[名次頁](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt)、[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
+- **連擊優先更換已錄好的詞。**【APK】`s6` 六詞與 `s10` 四詞進一般池；`s14` 四詞依跨關連擊每 100 次循環的 25／50／75／100 對應 Spectacular／Phenomenal／Legendary／Godlike；`s15` 十詞進 Hard／特殊池。一般序列為 Nice、Great、Perfect、Excellent、Amazing、Unbelievable、Unreal、Insane、Epic、Breathtaking。另有 03–12 的日文及英文 AI 貓聲，依語言／實驗／連擊組態擇一套。後綴與實驗值有對應線索，原命名理由、每組觸發率未確認；不能用 6、10、14、15 當必達連擊數。可讀腳本沒有動態 `pitch_scale` 的證據。【建議】保持錄音原調；快速跨兩階只讀最新可見的一詞。[詞庫](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/combo_voice_config.gdc.txt)、[詞階](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/model/combo_type.gdc.txt)、[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
+- **保留長尾，但不中斷輸入。**【APK 量測】`pass_anim_cat_cheer_alt_whistle` 與一般 whistle 同為 6.11 s／有聲 4.55 s，半峰相差 856 ms。【建議】每個動作使用自己的重音標記；點「繼續」就淡退舊頁聲音，下一頁不必等整檔播完。[量表](audio-measure.md)
 
 | 總檔長分級【APK 量測】 | 檔數（含 BGM） | 典型用法與移植方式【建議】 |
 |---|---:|---|
@@ -275,7 +275,7 @@
 
 ## 第四部分　逐機制聲音時間軸
 
-每個編號與[分鏡](motion-fx-spec.md)對應。**0 ms 是該段觸發瞬間**；同一機制包含兩次玩家選擇時，以「按下後 0」「發獎後 0」重新起算。已錄到的片頭時間另寫在「對時依據」，方便動畫師在原片上定位。沒有錄到觸發幀時，以第一個可辨畫面作零點。表中時間是聲音發出播放指令的時間；列有半峰偏移時，另外標出想對齊的重音。每列的相對音量是完成響度整備後、相對該音軌預設 0 dB 的**播放增益【建議】**；「靜音」不占播放聲部。輕／中／強觸感按第五部分打樣。證據欄的「畫面」對應該節所引原片，「事件」對應該節與[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)的識別字；原作實際聲畫偏移、音量與震幅均未確認。
+每個編號與[分鏡](motion-fx-spec.md)對應。**0 ms 是該段觸發瞬間**；同一機制包含兩次玩家選擇時，以「按下後 0」「發獎後 0」重新起算。已錄到的片頭時間另寫在「對時依據」，方便動畫師在原片上定位。沒有錄到觸發幀時，以第一個可辨畫面作零點。表中時間是聲音發出播放指令的時間；列有半峰偏移時，另外標出想對齊的重音。每列的相對音量是完成響度整備後、相對該音軌預設 0 dB 的**播放增益【建議】**；「靜音」不占播放聲部。輕／中／強觸感按第五部分打樣。證據欄的「畫面」對應該節所引原片，「事件」對應該節與[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)的識別字；原作實際聲畫偏移、音量與震幅均未確認。
 
 #### A　操作回饋
 
@@ -283,7 +283,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　落子確認為 0。碎片與 +768 同見於 [run_gemini/videos/01_place_combo_L14.mp4](../evidence/Meowdoku測試/run_gemini/videos/01_place_combo_L14.mp4) 1.1 s，2.2 s 有飛星；另一局 5.5 s 放子、6.6 s 滾分、7.7 s 定格。【實測】[run_gemini/videos/04_prop_hint_L15.mp4](../evidence/Meowdoku測試/run_gemini/videos/04_prop_hint_L15.mp4)。5.5／6.6／7.7 s 相隔 1.1 秒，是抽格時距。原作排程以加分字出場為起點，等 800 ms 才起飛，飛行另計 570 ms。兩個起點分開標記。【APK】[飛星與分數彈跳](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/combo_feedback_view.gdc.txt)、[發射排程](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)、[滾數](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/extensions/rolling_number.gdc.txt)。放貓與筆觸事件見[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[筆記盤](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/view/board_view.gdc.txt)。
+**對時依據**　落子確認為 0。碎片與 +768 同見於 [run_gemini/videos/01_place_combo_L14.mp4](Meowdoku測試/run_gemini/videos/01_place_combo_L14.mp4) 1.1 s，2.2 s 有飛星；另一局 5.5 s 放子、6.6 s 滾分、7.7 s 定格。【實測】[run_gemini/videos/04_prop_hint_L15.mp4](Meowdoku測試/run_gemini/videos/04_prop_hint_L15.mp4)。5.5／6.6／7.7 s 相隔 1.1 秒，是抽格時距。原作排程以加分字出場為起點，等 800 ms 才起飛，飛行另計 570 ms。兩個起點分開標記。【APK】[飛星與分數彈跳](Meowdoku測試/analysis/text/assets/scripts/module/game/view/combo_feedback_view.gdc.txt)、[發射排程](Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)、[滾數](Meowdoku測試/analysis/text/assets/scripts/module/ui/extensions/rolling_number.gdc.txt)。放貓與筆觸事件見[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[筆記盤](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/view/board_view.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -304,7 +304,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　本次詞階成立為 0。Nice／Excellent／Amazing 見【實測】[run_gemini/videos/01_place_combo_L14.mp4](../evidence/Meowdoku測試/run_gemini/videos/01_place_combo_L14.mp4) 1.1、5.4、6.5 s。詞庫與畫面擁擠時的收字處理見【APK】[詞階](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/model/combo_type.gdc.txt)、[詞庫](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/combo_voice_config.gdc.txt)、[詞面](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/combo_feedback_view.gdc.txt)。另見【APK】[過半顯示與音效開關](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/halfway_feedback.gdc.txt)、[過半音軌](../evidence/Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-2b586b97c6c1690884f6c98c887af36b-halfway_feedback.scn.txt)。
+**對時依據**　本次詞階成立為 0。Nice／Excellent／Amazing 見【實測】[run_gemini/videos/01_place_combo_L14.mp4](Meowdoku測試/run_gemini/videos/01_place_combo_L14.mp4) 1.1、5.4、6.5 s。詞庫與畫面擁擠時的收字處理見【APK】[詞階](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/model/combo_type.gdc.txt)、[詞庫](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/combo_voice_config.gdc.txt)、[詞面](Meowdoku測試/analysis/text/assets/scripts/module/game/view/combo_feedback_view.gdc.txt)。另見【APK】[過半顯示與音效開關](Meowdoku測試/analysis/text/assets/scripts/module/game/view/halfway_feedback.gdc.txt)、[過半音軌](Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-2b586b97c6c1690884f6c98c887af36b-halfway_feedback.scn.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -323,7 +323,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　第一次完成列／欄／色區的有效操作為 0。【實測】[run_gemini/videos/04_prop_hint_L15.mp4](../evidence/Meowdoku測試/run_gemini/videos/04_prop_hint_L15.mp4) 5.5 s 出現 Clear；[run_gpt/videos/ClearCombo31.mp4](../evidence/Meowdoku測試/run_gpt/videos/ClearCombo31.mp4) 2.5 s 可見局部完成。【APK】局部完成與全盤演出有不同入口。[完整標記](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/core/full_mark_detector.gdc.txt)、[基底頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)、[筆記盤](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/view/board_view.gdc.txt)
+**對時依據**　第一次完成列／欄／色區的有效操作為 0。【實測】[run_gemini/videos/04_prop_hint_L15.mp4](Meowdoku測試/run_gemini/videos/04_prop_hint_L15.mp4) 5.5 s 出現 Clear；[run_gpt/videos/ClearCombo31.mp4](Meowdoku測試/run_gpt/videos/ClearCombo31.mp4) 2.5 s 可見局部完成。【APK】局部完成與全盤演出有不同入口。[完整標記](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/core/full_mark_detector.gdc.txt)、[基底頁](Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)、[筆記盤](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/view/board_view.gdc.txt)
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -340,7 +340,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　每格狀態改變為 0；取消筆記、錯放各自起算。【實測】[run_gemini/shots/L02_01_xmark.png](../evidence/Meowdoku測試/run_gemini/shots/L02_01_xmark.png)、[run_gemini/videos/06_wrong_place_L15.mp4](../evidence/Meowdoku測試/run_gemini/videos/06_wrong_place_L15.mp4) 1.3／1.9／2.5 s。三種檔可核對[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[量表](audio_measure.md)。
+**對時依據**　每格狀態改變為 0；取消筆記、錯放各自起算。【實測】[run_gemini/shots/L02_01_xmark.png](Meowdoku測試/run_gemini/shots/L02_01_xmark.png)、[run_gemini/videos/06_wrong_place_L15.mp4](Meowdoku測試/run_gemini/videos/06_wrong_place_L15.mp4) 1.3／1.9／2.5 s。三種檔可核對[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[量表](audio-measure.md)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -357,7 +357,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　每種表情以自身開始為 0。定位片 1.0 s 揭格、1.6 s 眨眼；錯放片 1.3 s 錯格、1.9 s 垂耳、4.5 s 回復。【實測】[run_gemini/videos/05_prop_locate_L15.mp4](../evidence/Meowdoku測試/run_gemini/videos/05_prop_locate_L15.mp4)、[run_gemini/videos/06_wrong_place_L15.mp4](../evidence/Meowdoku測試/run_gemini/videos/06_wrong_place_L15.mp4)。
+**對時依據**　每種表情以自身開始為 0。定位片 1.0 s 揭格、1.6 s 眨眼；錯放片 1.3 s 錯格、1.9 s 垂耳、4.5 s 回復。【實測】[run_gemini/videos/05_prop_locate_L15.mp4](Meowdoku測試/run_gemini/videos/05_prop_locate_L15.mp4)、[run_gemini/videos/06_wrong_place_L15.mp4](Meowdoku測試/run_gemini/videos/06_wrong_place_L15.mp4)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -374,7 +374,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　各列以首個可見狀態改變為 0。設定四開關見【實測】[run_gemini/shots/SETTINGS_02.png](../evidence/Meowdoku測試/run_gemini/shots/SETTINGS_02.png)；各事件與裝置分流見【APK】[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)、[觸感組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/vibrate_add_config.gdc.txt)、[連震組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/vibrate_combo_config.gdc.txt)、[弱化錯放／失敗分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt)。
+**對時依據**　各列以首個可見狀態改變為 0。設定四開關見【實測】[run_gemini/shots/SETTINGS_02.png](Meowdoku測試/run_gemini/shots/SETTINGS_02.png)；各事件與裝置分流見【APK】[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)、[觸感組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/vibrate_add_config.gdc.txt)、[連震組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/vibrate_combo_config.gdc.txt)、[弱化錯放／失敗分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -395,7 +395,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　錯格第一次亮色為 0。1.3 s 錯格及魚碎、1.9 s 心碎、2.5 s 常駐橘叉。【實測】[run_gemini/videos/06_wrong_place_L15.mp4](../evidence/Meowdoku測試/run_gemini/videos/06_wrong_place_L15.mp4)。生命與錯誤分組見【APK】[弱化錯放／失敗分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt)、[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。
+**對時依據**　錯格第一次亮色為 0。1.3 s 錯格及魚碎、1.9 s 心碎、2.5 s 常駐橘叉。【實測】[run_gemini/videos/06_wrong_place_L15.mp4](Meowdoku測試/run_gemini/videos/06_wrong_place_L15.mp4)。生命與錯誤分組見【APK】[弱化錯放／失敗分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt)、[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -412,7 +412,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　扣至一命和下一次正確／自行修正分別設 0。3.3 s 剩一魚、4.4 s 警告罩出現。【實測】[run_gemini/videos/07_out_of_fishes_L16.mp4](../evidence/Meowdoku測試/run_gemini/videos/07_out_of_fishes_L16.mp4)。Safe!／Good Eye! 只在【APK】找到，[反轉字](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/near_death_text.gdc.txt)、[好眼力](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/good_eye_text.gdc.txt)、[基底頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)；兩詞專用錄音未確認。Genius! 與吹號手勢另有各自的條件。[Genius! 人聲](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/genius_mark_feedback_view.gdc.txt)、[手勢分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/thumb_up_config.gdc.txt)。
+**對時依據**　扣至一命和下一次正確／自行修正分別設 0。3.3 s 剩一魚、4.4 s 警告罩出現。【實測】[run_gemini/videos/07_out_of_fishes_L16.mp4](Meowdoku測試/run_gemini/videos/07_out_of_fishes_L16.mp4)。Safe!／Good Eye! 只在【APK】找到，[反轉字](Meowdoku測試/analysis/text/assets/scripts/module/game/view/near_death_text.gdc.txt)、[好眼力](Meowdoku測試/analysis/text/assets/scripts/module/game/view/good_eye_text.gdc.txt)、[基底頁](Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)；兩詞專用錄音未確認。Genius! 與吹號手勢另有各自的條件。[Genius! 人聲](Meowdoku測試/analysis/text/assets/scripts/module/game/view/genius_mark_feedback_view.gdc.txt)、[手勢分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/thumb_up_config.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -431,7 +431,7 @@
 
 **倫理等級**　🟡 謹慎。
 
-**對時依據**　最後一錯、暗幕起為 0，原片 3.6 s；4.5 s 標題與廣告鈕、5.5 s 免費重試全顯，7.3–8.2 s 倍率再示範。【實測】[run_gemini/videos/07b_out_of_fishes_L16.mp4](../evidence/Meowdoku測試/run_gemini/videos/07b_out_of_fishes_L16.mp4)。弱化失敗與暫停原因見【APK】[弱化錯放／失敗分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt)、[失敗頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_fail_page.gdc.txt)、[暫停](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/bgm_pause_reason.gdc.txt)。
+**對時依據**　最後一錯、暗幕起為 0，原片 3.6 s；4.5 s 標題與廣告鈕、5.5 s 免費重試全顯，7.3–8.2 s 倍率再示範。【實測】[run_gemini/videos/07b_out_of_fishes_L16.mp4](Meowdoku測試/run_gemini/videos/07b_out_of_fishes_L16.mp4)。弱化失敗與暫停原因見【APK】[弱化錯放／失敗分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt)、[失敗頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_fail_page.gdc.txt)、[暫停](Meowdoku測試/analysis/text/assets/scripts/module/sound/bgm_pause_reason.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -449,7 +449,7 @@
 
 **倫理等級**　🟡 謹慎，限重試安撫框架。若用本機假數字聲稱其他玩家的通過率，該部分屬 D6 🔴。
 
-**對時依據**　重試換幕（原片 5.2 s）為 0，6.0 s 盤重建、6.8 s 短句。【實測】[run_gpt/videos/LastFish31.mp4](../evidence/Meowdoku測試/run_gpt/videos/LastFish31.mp4)。【APK】原作短句的數值有本機取樣，見[開場短句](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/start_toast_text_pool.gdc.txt)。
+**對時依據**　重試換幕（原片 5.2 s）為 0，6.0 s 盤重建、6.8 s 短句。【實測】[run_gpt/videos/LastFish31.mp4](Meowdoku測試/run_gpt/videos/LastFish31.mp4)。【APK】原作短句的數值有本機取樣，見[開場短句](Meowdoku測試/analysis/text/assets/scripts/module/game/view/start_toast_text_pool.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -466,7 +466,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　最後有效輸入、點燈泡、Apply 各自從 0 起算。閒置約 10 秒見[合併報告](../evidence/Meowdoku測試/最終報告.md)及【實測】[run_gemini/shots/L04_00_start.png](../evidence/Meowdoku測試/run_gemini/shots/L04_00_start.png)；[run_gemini/videos/04_prop_hint_L15.mp4](../evidence/Meowdoku測試/run_gemini/videos/04_prop_hint_L15.mp4) 2.2 s 出原因卡，5.5 s 套用。Locate 首次白光 1.0 s、貓頭過衝 1.2 s、1.6–1.8 s 眨眼就位。【實測】[run_gemini/videos/05_prop_locate_L15.mp4](../evidence/Meowdoku測試/run_gemini/videos/05_prop_locate_L15.mp4)。閒置選目標見[閒置提示](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/prop_highlight_config.gdc.txt)、[基底頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)。
+**對時依據**　最後有效輸入、點燈泡、Apply 各自從 0 起算。閒置約 10 秒見[合併報告](Meowdoku測試/最終報告.md)及【實測】[run_gemini/shots/L04_00_start.png](Meowdoku測試/run_gemini/shots/L04_00_start.png)；[run_gemini/videos/04_prop_hint_L15.mp4](Meowdoku測試/run_gemini/videos/04_prop_hint_L15.mp4) 2.2 s 出原因卡，5.5 s 套用。Locate 首次白光 1.0 s、貓頭過衝 1.2 s、1.6–1.8 s 眨眼就位。【實測】[run_gemini/videos/05_prop_locate_L15.mp4](Meowdoku測試/run_gemini/videos/05_prop_locate_L15.mp4)。閒置選目標見[閒置提示](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/prop_highlight_config.gdc.txt)、[基底頁](Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -488,7 +488,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　新盤第一批格出現為 0。普通第 32 關 2.0–2.6 s 成形；百關後第 101 關 2.50–3.41 s 展開 8×8。【實測】[run_gpt/videos/Streak32.mp4](../evidence/Meowdoku測試/run_gpt/videos/Streak32.mp4)、[run_gpt/videos/Board101.mp4](../evidence/Meowdoku測試/run_gpt/videos/Board101.mp4)。關型分流見[關音](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/game_start_se_config.gdc.txt)。
+**對時依據**　新盤第一批格出現為 0。普通第 32 關 2.0–2.6 s 成形；百關後第 101 關 2.50–3.41 s 展開 8×8。【實測】[run_gpt/videos/Streak32.mp4](Meowdoku測試/run_gpt/videos/Streak32.mp4)、[run_gpt/videos/Board101.mp4](Meowdoku測試/run_gpt/videos/Board101.mp4)。關型分流見[關音](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/game_start_se_config.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -505,7 +505,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　Hard 預告在點擊前；展盤對應片頭 1.8 s，定為 0。2.7 s 描金、3.6–4.5 s 爪印、5.5–8.2 s 橫幅進退。【實測】[run_gemini/videos/12_hard_intro_L30.mp4](../evidence/Meowdoku測試/run_gemini/videos/12_hard_intro_L30.mp4)、[run_gemini/shots/L29_winpage.png](../evidence/Meowdoku測試/run_gemini/shots/L29_winpage.png)。【APK】Lv.21 起依組選統一特殊音或依關型分流，開局呼叫與圖案掃光採不同事件。[關音](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/game_start_se_config.gdc.txt)、[進場掛點](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)、[圖形掃光](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/board_pattern_sweep_overlay.gdc.txt)。
+**對時依據**　Hard 預告在點擊前；展盤對應片頭 1.8 s，定為 0。2.7 s 描金、3.6–4.5 s 爪印、5.5–8.2 s 橫幅進退。【實測】[run_gemini/videos/12_hard_intro_L30.mp4](Meowdoku測試/run_gemini/videos/12_hard_intro_L30.mp4)、[run_gemini/shots/L29_winpage.png](Meowdoku測試/run_gemini/shots/L29_winpage.png)。【APK】Lv.21 起依組選統一特殊音或依關型分流，開局呼叫與圖案掃光採不同事件。[關音](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/game_start_se_config.gdc.txt)、[進場掛點](Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)、[圖形掃光](Meowdoku測試/analysis/text/assets/scripts/module/game/view/board_pattern_sweep_overlay.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -524,7 +524,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　徽章頁啟動為排程 0。影片 0.71 s 仍在排行，1.48 s 首見底章、2.21 s 見數字與皇冠、2.94 s 半亮、3.72 s Continue 全亮；頁面啟動的精確錄影片格未確認。【實測】[run_gpt/videos/Milestone100.mp4](../evidence/Meowdoku測試/run_gpt/videos/Milestone100.mp4)。【APK】出場方法與 LANDMARK_BADGE_APPEAR 同見[徽章](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/landmark_badge_page.gdc.txt)。另一條[寶箱介紹](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/award/view/landmark_chest_intro_cell.gdc.txt)僅有介紹與退場，不證明在此頁發獎。
+**對時依據**　徽章頁啟動為排程 0。影片 0.71 s 仍在排行，1.48 s 首見底章、2.21 s 見數字與皇冠、2.94 s 半亮、3.72 s Continue 全亮；頁面啟動的精確錄影片格未確認。【實測】[run_gpt/videos/Milestone100.mp4](Meowdoku測試/run_gpt/videos/Milestone100.mp4)。【APK】出場方法與 LANDMARK_BADGE_APPEAR 同見[徽章](Meowdoku測試/analysis/text/assets/scripts/module/result/view/landmark_badge_page.gdc.txt)。另一條[寶箱介紹](Meowdoku測試/analysis/text/assets/scripts/module/award/view/landmark_chest_intro_cell.gdc.txt)僅有介紹與退場，不證明在此頁發獎。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -544,7 +544,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　以慶祝角色首見 1.2 s 為 0；1.5 s 標題／星光、1.9 s 短句、2.2 s 主鈕全亮。第 14 關另片 1.5 s 蹲身，2.2 s 已伸直比讚。【實測】[run_gpt/videos/Victory31.mp4](../evidence/Meowdoku測試/run_gpt/videos/Victory31.mp4)。動作及聲音按權重、循環、困難或剩命分組選擇，見[慶祝組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/pass_anim_cat_config.gdc.txt)、[勝利頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt)。【實測】[第 14 關伸展](../evidence/Meowdoku測試/run_gemini/videos/03_win_celebration_L14.mp4)、[第 29 關速通卡](../evidence/Meowdoku測試/run_gemini/shots/L29_winpage.png)；【APK】[速通獎金卡計時](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/other/score_bonus_panel.gdc.txt)。
+**對時依據**　以慶祝角色首見 1.2 s 為 0；1.5 s 標題／星光、1.9 s 短句、2.2 s 主鈕全亮。第 14 關另片 1.5 s 蹲身，2.2 s 已伸直比讚。【實測】[run_gpt/videos/Victory31.mp4](Meowdoku測試/run_gpt/videos/Victory31.mp4)。動作及聲音按權重、循環、困難或剩命分組選擇，見[慶祝組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/pass_anim_cat_config.gdc.txt)、[勝利頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt)。【實測】[第 14 關伸展](Meowdoku測試/run_gemini/videos/03_win_celebration_L14.mp4)、[第 29 關速通卡](Meowdoku測試/run_gemini/shots/L29_winpage.png)；【APK】[速通獎金卡計時](Meowdoku測試/analysis/text/assets/scripts/module/result/view/other/score_bonus_panel.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -563,7 +563,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　以原片 2.1 s 新盤開始展開為對照 0；2.9 s 爪印已可見、3.5 s 仍在、4.2 s 暗幕退、4.8 s 短句。另以彈章呼叫為自己的 0，入場與可讀段分別計時。【實測】[run_gpt/videos/WinPaw33.mp4](../evidence/Meowdoku測試/run_gpt/videos/WinPaw33.mp4)。【APK】爪印頁見[爪印](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/streak_open_popup.gdc.txt)，專用爪印音未確認。
+**對時依據**　以原片 2.1 s 新盤開始展開為對照 0；2.9 s 爪印已可見、3.5 s 仍在、4.2 s 暗幕退、4.8 s 短句。另以彈章呼叫為自己的 0，入場與可讀段分別計時。【實測】[run_gpt/videos/WinPaw33.mp4](Meowdoku測試/run_gpt/videos/WinPaw33.mp4)。【APK】爪印頁見[爪印](Meowdoku測試/analysis/text/assets/scripts/module/game/view/streak_open_popup.gdc.txt)，專用爪印音未確認。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -581,7 +581,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　新教學及免費按下分別起算。21 關 1.8 s 第三槽開放，5.5 s 見 Free。另一片 1.4 s 發動、2.1 s 第二格、4.8 s 留下三個白叉且庫存仍為 2。【實測】[run_gemini/videos/10_mouse_unlock_L21.mp4](../evidence/Meowdoku測試/run_gemini/videos/10_mouse_unlock_L21.mp4)、[run_gemini/videos/11_prop_mouse_L21.mp4](../evidence/Meowdoku測試/run_gemini/videos/11_prop_mouse_L21.mp4)。第 31 關有免費 Undo 示範，見 [run_gpt/videos/UndoAndError31.mp4](../evidence/Meowdoku測試/run_gpt/videos/UndoAndError31.mp4) 3.4–5.9 s。分組與遮罩見[第四道具](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/heal_undo_prop_config.gdc.txt)、[鼠教學](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/mouse_tutorial_overlay.gdc.txt)。
+**對時依據**　新教學及免費按下分別起算。21 關 1.8 s 第三槽開放，5.5 s 見 Free。另一片 1.4 s 發動、2.1 s 第二格、4.8 s 留下三個白叉且庫存仍為 2。【實測】[run_gemini/videos/10_mouse_unlock_L21.mp4](Meowdoku測試/run_gemini/videos/10_mouse_unlock_L21.mp4)、[run_gemini/videos/11_prop_mouse_L21.mp4](Meowdoku測試/run_gemini/videos/11_prop_mouse_L21.mp4)。第 31 關有免費 Undo 示範，見 [run_gpt/videos/UndoAndError31.mp4](Meowdoku測試/run_gpt/videos/UndoAndError31.mp4) 3.4–5.9 s。分組與遮罩見[第四道具](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/heal_undo_prop_config.gdc.txt)、[鼠教學](Meowdoku測試/analysis/text/assets/scripts/module/game/view/mouse_tutorial_overlay.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -600,7 +600,7 @@
 
 **倫理等級**　🟡 謹慎。
 
-**對時依據**　邀請、金魚進場及金魚開裂分開起算。【實測】[run_gpt/videos/GoldenSkip59.mp4](../evidence/Meowdoku測試/run_gpt/videos/GoldenSkip59.mp4) 0–0.52 s 有兩途徑，2.77 s 主線；[run_gpt/videos/GoldenFish55.mp4](../evidence/Meowdoku測試/run_gpt/videos/GoldenFish55.mp4) 0–2.29 s 一命說明；[run_gpt/videos/GoldenExit55.mp4](../evidence/Meowdoku測試/run_gpt/videos/GoldenExit55.mp4) 3.40 s 金魚、4.16 s 分裂、5.16 s 計 5、7.66 s 入排行。【APK】見[關音](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/game_start_se_config.gdc.txt)、[遊戲頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)。
+**對時依據**　邀請、金魚進場及金魚開裂分開起算。【實測】[run_gpt/videos/GoldenSkip59.mp4](Meowdoku測試/run_gpt/videos/GoldenSkip59.mp4) 0–0.52 s 有兩途徑，2.77 s 主線；[run_gpt/videos/GoldenFish55.mp4](Meowdoku測試/run_gpt/videos/GoldenFish55.mp4) 0–2.29 s 一命說明；[run_gpt/videos/GoldenExit55.mp4](Meowdoku測試/run_gpt/videos/GoldenExit55.mp4) 3.40 s 金魚、4.16 s 分裂、5.16 s 計 5、7.66 s 入排行。【APK】見[關音](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/game_start_se_config.gdc.txt)、[遊戲頁](Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -620,7 +620,7 @@
 
 **倫理等級**　🔴 高風險。
 
-**對時依據**　開榜與按 Got it 分別設 0。L11 首見 24 小時賽季，後續進 Profile。【實測】[run_gemini/shots/L11_00_after_tap.png](../evidence/Meowdoku測試/run_gemini/shots/L11_00_after_tap.png)、[run_gemini/shots/L11_01_after_gotit.png](../evidence/Meowdoku測試/run_gemini/shots/L11_01_after_gotit.png)。【APK】49 名對手＋玩家共 50 名，對手由本機調整配速。[賽季](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/model/rank_activity_config.gdc.txt)、[追趕](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rival/core/rival_stalking.gdc.txt)
+**對時依據**　開榜與按 Got it 分別設 0。L11 首見 24 小時賽季，後續進 Profile。【實測】[run_gemini/shots/L11_00_after_tap.png](Meowdoku測試/run_gemini/shots/L11_00_after_tap.png)、[run_gemini/shots/L11_01_after_gotit.png](Meowdoku測試/run_gemini/shots/L11_01_after_gotit.png)。【APK】49 名對手＋玩家共 50 名，對手由本機調整配速。[賽季](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/model/rank_activity_config.gdc.txt)、[追趕](Meowdoku測試/analysis/text/assets/scripts/module/rival/core/rival_stalking.gdc.txt)
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -637,7 +637,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　影片以末貓 3.2 s 為 0。相對 +1100 已見剩餘生命魚朝側槽飛，+2100 見短評、+4300 見 ×4，+5400 見 +12 魚群、+7500 見 18→30。這些是畫面取樣；程式排程另以收魚流程啟動、排行動畫時鐘及數字動畫起點計算。【實測】[run_gemini/videos/02_rank_top1_L14.mp4](../evidence/Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4) 3.2–10.7 s。【APK】[盤面收魚](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)、[收集槽](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_collector_cell.gdc.txt)、[倍率魚群](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/other/rank_streak_fish_show.gdc.txt)、[名次頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt)。
+**對時依據**　影片以末貓 3.2 s 為 0。相對 +1100 已見剩餘生命魚朝側槽飛，+2100 見短評、+4300 見 ×4，+5400 見 +12 魚群、+7500 見 18→30。這些是畫面取樣；程式排程另以收魚流程啟動、排行動畫時鐘及數字動畫起點計算。【實測】[run_gemini/videos/02_rank_top1_L14.mp4](Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4) 3.2–10.7 s。【APK】[盤面收魚](Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)、[收集槽](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_collector_cell.gdc.txt)、[倍率魚群](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/other/rank_streak_fish_show.gdc.txt)、[名次頁](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -656,7 +656,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　舊榜與 ×4 就位（7.5 s）為 0，+3200 ms 魚數變更，+4300 ms 登頂。【實測】[run_gemini/videos/02_rank_top1_L14.mp4](../evidence/Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4) 7.5–11.8 s。升／降音及 RANK_CHANGE_DROP 見[名次頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt)、[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。
+**對時依據**　舊榜與 ×4 就位（7.5 s）為 0，+3200 ms 魚數變更，+4300 ms 登頂。【實測】[run_gemini/videos/02_rank_top1_L14.mp4](Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4) 7.5–11.8 s。升／降音及 RANK_CHANGE_DROP 見[名次頁](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt)、[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -671,9 +671,9 @@
 
 ### D4 段位聯賽與 3D 雕像
 
-**倫理等級**　🟡 謹慎。【APK】久未上線可能每日扣 1–20 星，原作有離線到期捨棄獎勵分支。參賽前揭露扣星規則，回歸用文字列出異動；移植時保存待領收據，同一獎只補一次，掉星與失聯均安靜處理。【建議】[段位規則](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/core/rank_tier_rules.gdc.txt)、[排行結算](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/rank_activity_manager.gdc.txt)。
+**倫理等級**　🟡 謹慎。【APK】久未上線可能每日扣 1–20 星，原作有離線到期捨棄獎勵分支。參賽前揭露扣星規則，回歸用文字列出異動；移植時保存待領收據，同一獎只補一次，掉星與失聯均安靜處理。【建議】[段位規則](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/core/rank_tier_rules.gdc.txt)、[排行結算](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/rank_activity_manager.gdc.txt)。
 
-**對時依據**　輪播吸附、獲星、箱子進場及按下領取各自設 0。前三名預覽紅／藍／綠箱及 +20／+15／+10 星。【實測】[run_gpt/shots/post30_prize.png](../evidence/Meowdoku測試/run_gpt/shots/post30_prize.png)、[run_gpt/videos/HomeLeague.mp4](../evidence/Meowdoku測試/run_gpt/videos/HomeLeague.mp4) 1.5–3.5 s；第 200 關結束仍在鐵牌，兩組未錄到賽末開箱或升段。[run_gpt/videos/FinalLeague200.mp4](../evidence/Meowdoku測試/run_gpt/videos/FinalLeague200.mp4) 2.41 s。【APK】[輪播](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/other/rank_tier_carousel.gdc.txt)、[段位結算](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_tier_settlement_page.gdc.txt)、[排行禮盒](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_gift_cell.gdc.txt)。
+**對時依據**　輪播吸附、獲星、箱子進場及按下領取各自設 0。前三名預覽紅／藍／綠箱及 +20／+15／+10 星。【實測】[run_gpt/shots/post30_prize.png](Meowdoku測試/run_gpt/shots/post30_prize.png)、[run_gpt/videos/HomeLeague.mp4](Meowdoku測試/run_gpt/videos/HomeLeague.mp4) 1.5–3.5 s；第 200 關結束仍在鐵牌，兩組未錄到賽末開箱或升段。[run_gpt/videos/FinalLeague200.mp4](Meowdoku測試/run_gpt/videos/FinalLeague200.mp4) 2.41 s。【APK】[輪播](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/other/rank_tier_carousel.gdc.txt)、[段位結算](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_tier_settlement_page.gdc.txt)、[排行禮盒](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_gift_cell.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -692,7 +692,7 @@
 
 **倫理等級**　🔴 高風險。
 
-**對時依據**　榜單顯示／虛擬按讚到達為 0。7.5–15.0 s 可見雙軌爪框；勝利片 2.9–5.1 s 也有關卡按讚字。【實測】[run_gemini/videos/02_rank_top1_L14.mp4](../evidence/Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4)、[run_gemini/videos/03_win_celebration_L14.mp4](../evidence/Meowdoku測試/run_gemini/videos/03_win_celebration_L14.mp4)。本機在線與按讚產生見[模擬在線](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rival/core/rival_online.gdc.txt)、[按讚](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/core/rank_like_logic.gdc.txt)。
+**對時依據**　榜單顯示／虛擬按讚到達為 0。7.5–15.0 s 可見雙軌爪框；勝利片 2.9–5.1 s 也有關卡按讚字。【實測】[run_gemini/videos/02_rank_top1_L14.mp4](Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4)、[run_gemini/videos/03_win_celebration_L14.mp4](Meowdoku測試/run_gemini/videos/03_win_celebration_L14.mp4)。本機在線與按讚產生見[模擬在線](Meowdoku測試/analysis/text/assets/scripts/module/rival/core/rival_online.gdc.txt)、[按讚](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/core/rank_like_logic.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -708,7 +708,7 @@
 
 **倫理等級**　🔴 高風險。
 
-**對時依據**　本機生成百分比或參與數字為 0。第 30 關 5.5–8.2 s 出現難度與百分比橫幅。【實測】[run_gemini/videos/12_hard_intro_L30.mp4](../evidence/Meowdoku測試/run_gemini/videos/12_hard_intro_L30.mp4)。抽值短句與每日人數見[開場短句](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/start_toast_text_pool.gdc.txt)、[每日人數](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/daily/model/dc_players_count.gdc.txt)。
+**對時依據**　本機生成百分比或參與數字為 0。第 30 關 5.5–8.2 s 出現難度與百分比橫幅。【實測】[run_gemini/videos/12_hard_intro_L30.mp4](Meowdoku測試/run_gemini/videos/12_hard_intro_L30.mp4)。抽值短句與每日人數見[開場短句](Meowdoku測試/analysis/text/assets/scripts/module/game/view/start_toast_text_pool.gdc.txt)、[每日人數](Meowdoku測試/analysis/text/assets/scripts/module/daily/model/dc_players_count.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -726,7 +726,7 @@
 
 **倫理等級**　🟡 謹慎。
 
-**對時依據**　點毛線球、禮盒領取、補簽確認分別設 0。打卡與禮盒位置見【實測】[run_gpt/shots/L01_streak_end.png](../evidence/Meowdoku測試/run_gpt/shots/L01_streak_end.png)、[run_gemini/videos/16_popups_settings_profile.mp4](../evidence/Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 7.0 s。未跨日實測補簽。【APK】有依動作節點觸發的 STREAK_SWING／CHECK_IN／DAY_LAND／GIFT。[打卡演出](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/daily_streak_success_page.gdc.txt)、[打卡禮](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/streak_gift_cell.gdc.txt)、[補簽](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/streak_revive_flow.gdc.txt)、[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) 【APK】[點球與離頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/streak_page.gdc.txt) 有 STREAK_FIRST_CLICK、STREAK_CONTINUE、STREAK_GO_PLAY；STREAK_LIGHT_UP 在觸覺管理器登錄，實際打卡分組是否呼叫未確認。
+**對時依據**　點毛線球、禮盒領取、補簽確認分別設 0。打卡與禮盒位置見【實測】[run_gpt/shots/L01_streak_end.png](Meowdoku測試/run_gpt/shots/L01_streak_end.png)、[run_gemini/videos/16_popups_settings_profile.mp4](Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 7.0 s。未跨日實測補簽。【APK】有依動作節點觸發的 STREAK_SWING／CHECK_IN／DAY_LAND／GIFT。[打卡演出](Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/daily_streak_success_page.gdc.txt)、[打卡禮](Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/streak_gift_cell.gdc.txt)、[補簽](Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/streak_revive_flow.gdc.txt)、[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) 【APK】[點球與離頁](Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/streak_page.gdc.txt) 有 STREAK_FIRST_CLICK、STREAK_CONTINUE、STREAK_GO_PLAY；STREAK_LIGHT_UP 在觸覺管理器登錄，實際打卡分組是否呼叫未確認。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -745,7 +745,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　入口提交與展盤各自設 0。原片 1.7 s 可見首頁入口，實際按下幀未確認；3.3 s 展盤與計時，4.1–5.8 s 橫幅。【實測】[run_gpt/videos/DailyEntry.mp4](../evidence/Meowdoku測試/run_gpt/videos/DailyEntry.mp4)。專用日挑開局錄音未確認；可查 DAILY_ENTRY_CLICK、DAILY_WIN／FAIL。[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)、[日挑失敗](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/daily/view/daily_fail_page.gdc.txt) 【APK】首頁有 DAILY_START_BTN，日挑勝利頁有 DAILY_NEXT_BTN，震動表另列 DAILY_WIN／DAILY_FAIL。[首頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_page.gdc.txt)、[日期盤勝利](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/daily/view/daily_win_page.gdc.txt)。
+**對時依據**　入口提交與展盤各自設 0。原片 1.7 s 可見首頁入口，實際按下幀未確認；3.3 s 展盤與計時，4.1–5.8 s 橫幅。【實測】[run_gpt/videos/DailyEntry.mp4](Meowdoku測試/run_gpt/videos/DailyEntry.mp4)。專用日挑開局錄音未確認；可查 DAILY_ENTRY_CLICK、DAILY_WIN／FAIL。[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)、[日挑失敗](Meowdoku測試/analysis/text/assets/scripts/module/daily/view/daily_fail_page.gdc.txt) 【APK】首頁有 DAILY_START_BTN，日挑勝利頁有 DAILY_NEXT_BTN，震動表另列 DAILY_WIN／DAILY_FAIL。[首頁](Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_page.gdc.txt)、[日期盤勝利](Meowdoku測試/analysis/text/assets/scripts/module/daily/view/daily_win_page.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -763,7 +763,7 @@
 
 **倫理等級**　🟡 謹慎。
 
-**對時依據**　以下以勝利頁派條可見（2.52 s）為 0；3.86 s 禮盒覆蓋，5.68 s 開蓋、6.31 s 顯 Collect。收穫祭專用音未確認。【實測】[run_gpt/videos/Harvest69.mp4](../evidence/Meowdoku測試/run_gpt/videos/Harvest69.mp4)；另片 [run_gpt/videos/Collect99.mp4](../evidence/Meowdoku測試/run_gpt/videos/Collect99.mp4) 0.87–1.81 s 回同張勝利頁。排行箱可作移植聲源，[排行禮](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_gift_cell.gdc.txt)。 首次活動說明在另一支影片 1.43 s 已顯示，這張卡有獨立進場零點。【實測】[run_gpt/videos/HarvestIntro51.mp4](../evidence/Meowdoku測試/run_gpt/videos/HarvestIntro51.mp4) 0.70–1.43 s。
+**對時依據**　以下以勝利頁派條可見（2.52 s）為 0；3.86 s 禮盒覆蓋，5.68 s 開蓋、6.31 s 顯 Collect。收穫祭專用音未確認。【實測】[run_gpt/videos/Harvest69.mp4](Meowdoku測試/run_gpt/videos/Harvest69.mp4)；另片 [run_gpt/videos/Collect99.mp4](Meowdoku測試/run_gpt/videos/Collect99.mp4) 0.87–1.81 s 回同張勝利頁。排行箱可作移植聲源，[排行禮](Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_gift_cell.gdc.txt)。 首次活動說明在另一支影片 1.43 s 已顯示，這張卡有獨立進場零點。【實測】[run_gpt/videos/HarvestIntro51.mp4](Meowdoku測試/run_gpt/videos/HarvestIntro51.mp4) 0.70–1.43 s。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -782,7 +782,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　伴貓首見（1.2 s）為 0；2.4–3.6 s 招手、5.5–6.6 s 主動點後反應。【實測】[run_gemini/videos/14b_home_idle_harvest.mp4](../evidence/Meowdoku測試/run_gemini/videos/14b_home_idle_harvest.mp4)。【APK】有角色聲音擁有者、餵食冷卻，洗臉／互動笑聲由場景綁軌。[伴貓](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_companion_cat.gdc.txt)、[伴貓場景](../evidence/Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-630d245db268630421ded644a02eb4c2-home_companion_cat.scn.txt)
+**對時依據**　伴貓首見（1.2 s）為 0；2.4–3.6 s 招手、5.5–6.6 s 主動點後反應。【實測】[run_gemini/videos/14b_home_idle_harvest.mp4](Meowdoku測試/run_gemini/videos/14b_home_idle_harvest.mp4)。【APK】有角色聲音擁有者、餵食冷卻，洗臉／互動笑聲由場景綁軌。[伴貓](Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_companion_cat.gdc.txt)、[伴貓場景](Meowdoku測試/analysis/text/assets/.godot/exported/133200997/export-630d245db268630421ded644a02eb4c2-home_companion_cat.scn.txt)
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -801,7 +801,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　回流資格成立與歡迎頁出現分別設 0。三天以上回流資格、選題與歡迎頁見【APK】[回流](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/comeback/core/comeback_gate.gdc.txt)、[回流選題](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game_state/returnee_level_policy.gdc.txt)、[回歸卡](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/comeback/view/comeback_welcome_page.gdc.txt)、[遊戲頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)。兩組未實測回流，歡迎／降難／贈魚各自受實際條件控制。
+**對時依據**　回流資格成立與歡迎頁出現分別設 0。三天以上回流資格、選題與歡迎頁見【APK】[回流](Meowdoku測試/analysis/text/assets/scripts/module/comeback/core/comeback_gate.gdc.txt)、[回流選題](Meowdoku測試/analysis/text/assets/scripts/module/game_state/returnee_level_policy.gdc.txt)、[回歸卡](Meowdoku測試/analysis/text/assets/scripts/module/comeback/view/comeback_welcome_page.gdc.txt)、[遊戲頁](Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)。兩組未實測回流，歡迎／降難／贈魚各自受實際條件控制。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -819,7 +819,7 @@
 
 **倫理等級**　🟡 謹慎。
 
-**對時依據**　通知授權、排程到點及由通知開啟分別設 0。只錄到拒絕權限 0.69 s、1.44 s 回載入頁，未等到實際送達。【實測】[run_gpt/videos/Notify41.mp4](../evidence/Meowdoku測試/run_gpt/videos/Notify41.mp4)。系統推播音分組及排程見【APK】[推播](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/push_streak/streak_push_scheduler.gdc.txt)、[推播聲](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/push_sounds_config.gdc.txt)。
+**對時依據**　通知授權、排程到點及由通知開啟分別設 0。只錄到拒絕權限 0.69 s、1.44 s 回載入頁，未等到實際送達。【實測】[run_gpt/videos/Notify41.mp4](Meowdoku測試/run_gpt/videos/Notify41.mp4)。系統推播音分組及排程見【APK】[推播](Meowdoku測試/analysis/text/assets/scripts/module/push_streak/streak_push_scheduler.gdc.txt)、[推播聲](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/push_sounds_config.gdc.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -839,7 +839,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　局間資格判定為 0；廣告交給 SDK 後另設 0。實測首 Session 無插頁，重開後第 42 關首見；片頭即廣告、1.91 s 關後淡白、2.62 s 展盤。【實測】[run_gpt/videos/Interstitial42.mp4](../evidence/Meowdoku測試/run_gpt/videos/Interstitial42.mp4) 0–2.62 s、`run_gpt/notes.md` 第 41–42 關。關卡、Session、冷卻、低階機分流見[基底頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)、[廣告裝置組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/inter_unlock_memory_config.gdc.txt)、[合併報告](../evidence/Meowdoku測試/最終報告.md)。
+**對時依據**　局間資格判定為 0；廣告交給 SDK 後另設 0。實測首 Session 無插頁，重開後第 42 關首見；片頭即廣告、1.91 s 關後淡白、2.62 s 展盤。【實測】[run_gpt/videos/Interstitial42.mp4](Meowdoku測試/run_gpt/videos/Interstitial42.mp4) 0–2.62 s、`run_gpt/notes.md` 第 41–42 關。關卡、Session、冷卻、低階機分流見[基底頁](Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)、[廣告裝置組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/inter_unlock_memory_config.gdc.txt)、[合併報告](Meowdoku測試/最終報告.md)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -857,7 +857,7 @@
 
 **倫理等級**　🟡 謹慎。
 
-**對時依據**　點 ▶AD、廣告結果、權益入帳及補發查核各自為 0。失敗卡只觀察到續命邀請；兩組都未點激勵廣告。【實測】[run_gemini/videos/07b_out_of_fishes_L16.mp4](../evidence/Meowdoku測試/run_gemini/videos/07b_out_of_fishes_L16.mp4) 4.5–5.5 s。【APK】有續命／補簽／漏獎頁。[失敗頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_fail_page.gdc.txt)、[補簽](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/streak_revive_flow.gdc.txt)、[漏獎](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/ad_reward_restored_page.gdc.txt) 【APK】關閉／獎勵回呼與 30 秒補發查核見[廣告管理](../evidence/Meowdoku測試/analysis/text/assets/scripts/common/unikit_manager.gdc.txt)，補發卡領取送出後以 show_id 及 settled_entries 驗證。
+**對時依據**　點 ▶AD、廣告結果、權益入帳及補發查核各自為 0。失敗卡只觀察到續命邀請；兩組都未點激勵廣告。【實測】[run_gemini/videos/07b_out_of_fishes_L16.mp4](Meowdoku測試/run_gemini/videos/07b_out_of_fishes_L16.mp4) 4.5–5.5 s。【APK】有續命／補簽／漏獎頁。[失敗頁](Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_fail_page.gdc.txt)、[補簽](Meowdoku測試/analysis/text/assets/scripts/module/daily_streak/view/streak_revive_flow.gdc.txt)、[漏獎](Meowdoku測試/analysis/text/assets/scripts/module/result/view/ad_reward_restored_page.gdc.txt) 【APK】關閉／獎勵回呼與 30 秒補發查核見[廣告管理](Meowdoku測試/analysis/text/assets/scripts/common/unikit_manager.gdc.txt)，補發卡領取送出後以 show_id 及 settled_entries 驗證。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -874,9 +874,9 @@
 
 ### F3 VIP 去廣告訂閱與首次 Session 隱藏
 
-**倫理等級**　🟡 謹慎。【APK】原包 ORIGINAL_PRICE_USD 的年項為 363.99、REAL_PRICE_USD_PRO 的年項為 69.99 美元；兩輪未目擊付費方案，也無從證實比較價曾實售。[訂閱定價](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/purchase/purchase_define.gdc.txt) 原行 30、35。【建議】刪除線價與折扣須能按同地區、同方案的實際販售紀錄核對，缺紀錄便只列當地商店現價。方案／插頁置換頁只用中性點音，禁止倒數滴答與成交前慶祝。
+**倫理等級**　🟡 謹慎。【APK】原包 ORIGINAL_PRICE_USD 的年項為 363.99、REAL_PRICE_USD_PRO 的年項為 69.99 美元；兩輪未目擊付費方案，也無從證實比較價曾實售。[訂閱定價](Meowdoku測試/analysis/text/assets/scripts/module/purchase/purchase_define.gdc.txt) 原行 30、35。【建議】刪除線價與折扣須能按同地區、同方案的實際販售紀錄核對，缺紀錄便只列當地商店現價。方案／插頁置換頁只用中性點音，禁止倒數滴答與成交前慶祝。
 
-**對時依據**　首次 Session、玩家打開方案、交易回呼各自起算。首頁設定未顯示 VIP 按鈕；未購買。【實測】[run_gemini/videos/16_popups_settings_profile.mp4](../evidence/Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 3.0 s。【APK】[訂閱組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/is_vip_config.gdc.txt)、[訂閱](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/purchase/view/purchase_page.gdc.txt)。 【APK】[VIP 每日禮](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/purchase/view/vip_daily_gift_flow.gdc.txt)、[首頁優先佇列](../evidence/Meowdoku測試/analysis/text/assets/assets/cfg/dialog_priority_strategy.json.txt)。
+**對時依據**　首次 Session、玩家打開方案、交易回呼各自起算。首頁設定未顯示 VIP 按鈕；未購買。【實測】[run_gemini/videos/16_popups_settings_profile.mp4](Meowdoku測試/run_gemini/videos/16_popups_settings_profile.mp4) 3.0 s。【APK】[訂閱組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/is_vip_config.gdc.txt)、[訂閱](Meowdoku測試/analysis/text/assets/scripts/module/purchase/view/purchase_page.gdc.txt)。 【APK】[VIP 每日禮](Meowdoku測試/analysis/text/assets/scripts/module/purchase/view/vip_daily_gift_flow.gdc.txt)、[首頁優先佇列](Meowdoku測試/analysis/text/assets/assets/cfg/dialog_priority_strategy.json.txt)。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -896,7 +896,7 @@
 
 **倫理等級**　🟡 謹慎。
 
-**對時依據**　評分卡取得顯示權為 0。第 8 關後的卡面已有五星、橘色按鈕與關閉叉。【實測】[run_gpt/shots/R08_after.png](../evidence/Meowdoku測試/run_gpt/shots/R08_after.png)、[run_gemini/shots/L08_01_winpage.png](../evidence/Meowdoku測試/run_gemini/shots/L08_01_winpage.png)。時機與版本見[評分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/rate_us_pop_config.gdc.txt)、[評分](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rate_us/view/rate_us_page_v2.gdc.txt)。 【APK】[原生評分入口](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/in_app_review_manager.gdc.txt) 原包有 request_review／request_store_review；實機只核對到遊戲內卡。
+**對時依據**　評分卡取得顯示權為 0。第 8 關後的卡面已有五星、橘色按鈕與關閉叉。【實測】[run_gpt/shots/R08_after.png](Meowdoku測試/run_gpt/shots/R08_after.png)、[run_gemini/shots/L08_01_winpage.png](Meowdoku測試/run_gemini/shots/L08_01_winpage.png)。時機與版本見[評分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/rate_us_pop_config.gdc.txt)、[評分](Meowdoku測試/analysis/text/assets/scripts/module/rate_us/view/rate_us_page_v2.gdc.txt)。 【APK】[原生評分入口](Meowdoku測試/analysis/text/assets/scripts/module/common/in_app_review_manager.gdc.txt) 原包有 request_review／request_store_review；實機只核對到遊戲內卡。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -913,7 +913,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　過關流以末貓（原片 3.2 s）為 0；回首頁等候佇列另以取得焦點為 0。末貓、排行的順序見【實測】[run_gemini/videos/02_rank_top1_L14.mp4](../evidence/Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4) 3.2–10.7 s；另場 [run_gpt/videos/Milestone50.mp4](../evidence/Meowdoku測試/run_gpt/videos/Milestone50.mp4) 0.73–3.25 s、[run_gpt/videos/Harvest69.mp4](../evidence/Meowdoku測試/run_gpt/videos/Harvest69.mp4) 2.52–6.31 s。首頁優先值見[佇列](../evidence/Meowdoku測試/analysis/text/assets/assets/cfg/dialog_priority_strategy.json.txt)、[首頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_page.gdc.txt)。 首關首勝打卡頁見【實測】[run_gpt/shots/L01_streak_end.png](../evidence/Meowdoku測試/run_gpt/shots/L01_streak_end.png)、[合併報告 §6.1](../evidence/Meowdoku測試/最終報告.md)。按 Collect 回同張勝利卡見 [run_gpt/videos/Collect139.mp4](../evidence/Meowdoku測試/run_gpt/videos/Collect139.mp4) 0.89–2.70 s。
+**對時依據**　過關流以末貓（原片 3.2 s）為 0；回首頁等候佇列另以取得焦點為 0。末貓、排行的順序見【實測】[run_gemini/videos/02_rank_top1_L14.mp4](Meowdoku測試/run_gemini/videos/02_rank_top1_L14.mp4) 3.2–10.7 s；另場 [run_gpt/videos/Milestone50.mp4](Meowdoku測試/run_gpt/videos/Milestone50.mp4) 0.73–3.25 s、[run_gpt/videos/Harvest69.mp4](Meowdoku測試/run_gpt/videos/Harvest69.mp4) 2.52–6.31 s。首頁優先值見[佇列](Meowdoku測試/analysis/text/assets/assets/cfg/dialog_priority_strategy.json.txt)、[首頁](Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_page.gdc.txt)。 首關首勝打卡頁見【實測】[run_gpt/shots/L01_streak_end.png](Meowdoku測試/run_gpt/shots/L01_streak_end.png)、[合併報告 §6.1](Meowdoku測試/最終報告.md)。按 Collect 回同張勝利卡見 [run_gpt/videos/Collect139.mp4](Meowdoku測試/run_gpt/videos/Collect139.mp4) 0.89–2.70 s。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -936,7 +936,7 @@
 
 **倫理等級**　🟢 一般。
 
-**對時依據**　首頁佇列輪到換組通知為 0。後台換組本身沒有專屬聲音證據。換組補償與優先序見【APK】[換組設定](../evidence/Meowdoku測試/analysis/text/assets/assets/cfg/ab_switch_popup_strategy.json.txt)、[換組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ab_switch_popup/view/ab_switch_popup.gdc.txt)、[佇列](../evidence/Meowdoku測試/analysis/text/assets/assets/cfg/dialog_priority_strategy.json.txt)；兩組未錄到實際補償頁。
+**對時依據**　首頁佇列輪到換組通知為 0。後台換組本身沒有專屬聲音證據。換組補償與優先序見【APK】[換組設定](Meowdoku測試/analysis/text/assets/assets/cfg/ab_switch_popup_strategy.json.txt)、[換組](Meowdoku測試/analysis/text/assets/scripts/module/ab_switch_popup/view/ab_switch_popup.gdc.txt)、[佇列](Meowdoku測試/analysis/text/assets/assets/cfg/dialog_priority_strategy.json.txt)；兩組未錄到實際補償頁。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -953,7 +953,7 @@
 
 **倫理等級**　🟡 謹慎。
 
-**對時依據**　選出下一題為 0。後台依連勝、通關時間中位數、重試／道具、ELO 或每日首局調整的路徑見【APK】[時間中位數](../evidence/Meowdoku測試/analysis/text/assets/assets/cfg/level_pass_time_median.json.txt)、[難度](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/core/elo_v2_performance.gdc.txt)、[首局](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/selector/context/daily_first_easy_modifier.gdc.txt)；各次選題原因未確認。101 關真的展開 8×8 盤見【實測】[run_gpt/videos/Board101.mp4](../evidence/Meowdoku測試/run_gpt/videos/Board101.mp4) 2.50–3.41 s。
+**對時依據**　選出下一題為 0。後台依連勝、通關時間中位數、重試／道具、ELO 或每日首局調整的路徑見【APK】[時間中位數](Meowdoku測試/analysis/text/assets/assets/cfg/level_pass_time_median.json.txt)、[難度](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/core/elo_v2_performance.gdc.txt)、[首局](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/selector/context/daily_first_easy_modifier.gdc.txt)；各次選題原因未確認。101 關真的展開 8×8 盤見【實測】[run_gpt/videos/Board101.mp4](Meowdoku測試/run_gpt/videos/Board101.mp4) 2.50–3.41 s。
 
 | 時間 (ms) | 聲音 | 檔案或類型 | 相對音量 | 震動 | 備註（音高、輪替、可略過） | 來源 |
 |---|---|---|---|---|---|---|
@@ -974,12 +974,12 @@ X1–X6 使用主持人統一編號，對應[最新版畫面分鏡](./motion-fx-
 
 | 機制、倫理 | 聲音與觸覺時間軸【建議】 | 連續觸發、靜音替代與證據 |
 |---|---|---|
-| **X1 防誤觸手勢保護** 🟢 | 手指初觸 0 ms 僅亮格框。雙擊經判定有效的那一幀才觸發 A1 正確音或 B1 錯放音及其觸感。轉成滑動時取消候播，已成立的筆記走 A4。 | 同一指勢只交給一種操作；即使靜音，待判定框、已確認頭像與拖曳標記仍可區辨。【APK】有雙擊視窗與滑動軸向保護分組。[雙擊保護](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/doubletap_protect_config.gdc.txt)、[滑動軸向](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/core/swipe_axis_guard.gdc.txt) |
-| **X2 花紋無障礙** 🟢 | Pattern Mode 值真正改變時只播共用點音一次（−6 dB），啟用震動者可用 BLIND_MOD_BTN 一個輕點；盤面重繪全段靜音。 | 共用開關與其整列只收一個手勢。OFF／ON 文字與區域紋路可獨立讀懂。原截圖只證開關存在且當時為 OFF。【實測】[局內設定](../evidence/Meowdoku測試/run_gemini/shots/SETTINGS_02.png)。【APK】[花紋分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/core/colorblind_pattern_variants.gdc.txt)、[觸覺事件](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) |
-| **X3 單關微評價** 🟢 | 在讚或倒讚提交成功的 0 ms，用同一短點音（−6 dB），預設無震。略過時保持安靜。 | 同一關只為最後一次有效變更確認；原選擇保留高亮，下一關鈕可用。此回饋僅供關卡設計統計。商店評分走 F4 獨立流程。【實測】[第二關的讚／倒讚列](../evidence/Meowdoku測試/run_gemini/shots/L02_03_feedback_like.png) |
-| **X4 錯後救場與復原道具（Undo／Heal）** 🟢 | Undo 確認後 0–120 ms 標出原格；120–340 ms 錯叉退、生命槽填回，**狀態提交成功時只播一次柔和回復音**（−5 dB，可輕觸）。Heal 以實際補回的生命槽亮起為 0 ms，沿用回復音；掛件閒置、逾時或放棄都靜音。 | 每次撤銷／補回以狀態異動去重，錯放音只屬原錯誤事件。靜音時用原格與生命末值交代結果。Undo 免費教學後庫存仍為 2、三魚恢復。Heal 的 60 秒掛件和免費／廣告分支可由腳本查得，實際畫面待驗。【實測】[第 31 關 Undo](../evidence/Meowdoku測試/run_gpt/videos/UndoAndError31.mp4) 3.4–5.9 s。【APK】[控制器](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/panel/heal_undo_controller.gdc.txt)、[掛件](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/heal_undo_panel.gdc.txt) |
-| **X5 無金幣直給經濟** 🟢 | 領到道具／外觀的收據生效時給一個輕短入帳音（−5 dB）；若已由箱蓋承擔主拍，獎品飛行只留畫面。Collect 回到原勝利頁時靜音。 | 一箱多個相同道具只報一次數量。第 139 關直接給老鼠 ×2，按 Collect 回到同張 Exact 勝利卡；保留圖示、數量與真實庫存，不模擬金幣瀑布。【實測】[開箱](../evidence/Meowdoku測試/run_gpt/videos/Harvest139.mp4) 5.73–6.54 s、[領取後](../evidence/Meowdoku測試/run_gpt/videos/Collect139.mp4) 0.89–1.82 s |
-| **X6 目標槽重排** 🟢 | 目標完成的 0–120 ms 由 A1／B5 的操作音負責；120–360 ms 頭像移位、其餘槽補位，全程無新增音或震動。分數抵達聲仍只歸 A1。 | 按穩定目標 ID 合併同批重排；減少動態時直接亮框，讀屏只報完成目標。原片可見貓跨過剪影往左移，時間窗是移植建議。【實測】[定位與重排](../evidence/Meowdoku測試/run_gemini/videos/05_prop_locate_L15.mp4) 1.2–1.8 s、[進度槽與剪影](../evidence/Meowdoku測試/run_gemini/shots/L05_01_combo6.png) |
+| **X1 防誤觸手勢保護** 🟢 | 手指初觸 0 ms 僅亮格框。雙擊經判定有效的那一幀才觸發 A1 正確音或 B1 錯放音及其觸感。轉成滑動時取消候播，已成立的筆記走 A4。 | 同一指勢只交給一種操作；即使靜音，待判定框、已確認頭像與拖曳標記仍可區辨。【APK】有雙擊視窗與滑動軸向保護分組。[雙擊保護](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/doubletap_protect_config.gdc.txt)、[滑動軸向](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/core/swipe_axis_guard.gdc.txt) |
+| **X2 花紋無障礙** 🟢 | Pattern Mode 值真正改變時只播共用點音一次（−6 dB），啟用震動者可用 BLIND_MOD_BTN 一個輕點；盤面重繪全段靜音。 | 共用開關與其整列只收一個手勢。OFF／ON 文字與區域紋路可獨立讀懂。原截圖只證開關存在且當時為 OFF。【實測】[局內設定](Meowdoku測試/run_gemini/shots/SETTINGS_02.png)。【APK】[花紋分組](Meowdoku測試/analysis/text/assets/scripts/module/gameplay/core/colorblind_pattern_variants.gdc.txt)、[觸覺事件](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) |
+| **X3 單關微評價** 🟢 | 在讚或倒讚提交成功的 0 ms，用同一短點音（−6 dB），預設無震。略過時保持安靜。 | 同一關只為最後一次有效變更確認；原選擇保留高亮，下一關鈕可用。此回饋僅供關卡設計統計。商店評分走 F4 獨立流程。【實測】[第二關的讚／倒讚列](Meowdoku測試/run_gemini/shots/L02_03_feedback_like.png) |
+| **X4 錯後救場與復原道具（Undo／Heal）** 🟢 | Undo 確認後 0–120 ms 標出原格；120–340 ms 錯叉退、生命槽填回，**狀態提交成功時只播一次柔和回復音**（−5 dB，可輕觸）。Heal 以實際補回的生命槽亮起為 0 ms，沿用回復音；掛件閒置、逾時或放棄都靜音。 | 每次撤銷／補回以狀態異動去重，錯放音只屬原錯誤事件。靜音時用原格與生命末值交代結果。Undo 免費教學後庫存仍為 2、三魚恢復。Heal 的 60 秒掛件和免費／廣告分支可由腳本查得，實際畫面待驗。【實測】[第 31 關 Undo](Meowdoku測試/run_gpt/videos/UndoAndError31.mp4) 3.4–5.9 s。【APK】[控制器](Meowdoku測試/analysis/text/assets/scripts/module/game/panel/heal_undo_controller.gdc.txt)、[掛件](Meowdoku測試/analysis/text/assets/scripts/module/game/view/heal_undo_panel.gdc.txt) |
+| **X5 無金幣直給經濟** 🟢 | 領到道具／外觀的收據生效時給一個輕短入帳音（−5 dB）；若已由箱蓋承擔主拍，獎品飛行只留畫面。Collect 回到原勝利頁時靜音。 | 一箱多個相同道具只報一次數量。第 139 關直接給老鼠 ×2，按 Collect 回到同張 Exact 勝利卡；保留圖示、數量與真實庫存，不模擬金幣瀑布。【實測】[開箱](Meowdoku測試/run_gpt/videos/Harvest139.mp4) 5.73–6.54 s、[領取後](Meowdoku測試/run_gpt/videos/Collect139.mp4) 0.89–1.82 s |
+| **X6 目標槽重排** 🟢 | 目標完成的 0–120 ms 由 A1／B5 的操作音負責；120–360 ms 頭像移位、其餘槽補位，全程無新增音或震動。分數抵達聲仍只歸 A1。 | 按穩定目標 ID 合併同批重排；減少動態時直接亮框，讀屏只報完成目標。原片可見貓跨過剪影往左移，時間窗是移植建議。【實測】[定位與重排](Meowdoku測試/run_gemini/videos/05_prop_locate_L15.mp4) 1.2–1.8 s、[進度槽與剪影](Meowdoku測試/run_gemini/shots/L05_01_combo6.png) |
 
 <a id="mix-haptics"></a>
 
@@ -987,7 +987,7 @@ X1–X6 使用主持人統一編號，對應[最新版畫面分鏡](./motion-fx-
 
 ### 音軌、優先順序及同時發聲數
 
-【APK】SoundManager 為各事件建立播放器，上限寫在原行 363–382、517、537。畫叉、擦叉與觸鍵各 4 聲；揭貓 3 聲；錯放、拍手、吹號各 2 聲。常規事件查表缺值時取 1 聲，舊版 COMBO／COMBO_VOICE 的獨立設定各為 2 聲。六種事件預先載入（按鍵、開窗、畫叉、擦叉、放貓、錯放），其中實際以 −80 dB 預熱的只有 MARK_X、MARK_CAT（原行 385–413、633–638）。原包尚不能給出一個可套用所有玩法的 Master 聲部上限。下表是新作路由預算。[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
+【APK】SoundManager 為各事件建立播放器，上限寫在原行 363–382、517、537。畫叉、擦叉與觸鍵各 4 聲；揭貓 3 聲；錯放、拍手、吹號各 2 聲。常規事件查表缺值時取 1 聲，舊版 COMBO／COMBO_VOICE 的獨立設定各為 2 聲。六種事件預先載入（按鍵、開窗、畫叉、擦叉、放貓、錯放），其中實際以 −80 dB 預熱的只有 MARK_X、MARK_CAT（原行 385–413、633–638）。原包尚不能給出一個可套用所有玩法的 Master 聲部上限。下表是新作路由預算。[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)
 
 | 建議路由 | 控制與初值【實測／建議】 | 聲部預算、最短間隔與讓位【建議】 |
 |---|---|---|
@@ -995,7 +995,7 @@ X1–X6 使用主持人統一編號，對應[最新版畫面分鏡](./motion-fx-
 | SFX（含局內與結果） | 研究組預設開。收魚、揭貓、工具與曲調較長的結果音仍屬效果；場景主曲另入 BGM。 | 低頻玩法起步 4 聲、高頻玩法起步 12 聲，按下表分配；箱或徽章依交易 ID 去重。 |
 | Voice | 研究組人聲預設開。跨語系詞與 genius_mark 經語音邏輯；新作讓 Voice 能獨立開關。 | 1 聲；詞與詞最少 550 ms，當前詞較長時等完整字尾或放棄較低階待播。玩家略過頁面可淡退 60–100 ms。 |
 | UI | 新作以 SFX 開關管 UI 子軌；四個設定仍為「音樂／音效／人聲／震動」。 | 最多 2 聲，普通點音最少 80 ms。點鈕又開卡時，若兩起音間距短於 60 ms，只保留與已提交狀態最相關的一聲。 |
-| Master | 出廠真峰值上限建議 −1 dBTP；保留玩家／系統音量控制。原作設定開關畫面見【實測】[run_gemini/shots/SETTINGS_02.png](../evidence/Meowdoku測試/run_gemini/shots/SETTINGS_02.png)。 | 慢節奏起步 8 軌、高頻場景起步 16 軌，按下表測試。BGM 交疊時借用一個裝飾聲部。外部 SDK、系統通知由平台持有，不計入遊戲混音。 |
+| Master | 出廠真峰值上限建議 −1 dBTP；保留玩家／系統音量控制。原作設定開關畫面見【實測】[run_gemini/shots/SETTINGS_02.png](Meowdoku測試/run_gemini/shots/SETTINGS_02.png)。 | 慢節奏起步 8 軌、高頻場景起步 16 軌，按下表測試。BGM 交疊時借用一個裝飾聲部。外部 SDK、系統通知由平台持有，不計入遊戲混音。 |
 
 【建議】同時發生多件事，先讓出給系統音訊焦點，再依「有效的錯誤或勝敗 → 玩家正在聽的操作說明／有效連擊詞 → 主動操作 → 資源飛行與角色待機」安排。每次有效操作都先更新畫面；被省略的聲音不回補。語音與結果同時出現時，先完成已開始的重要說明或延至下一個安全節拍；結算後過時的連擊直接丟棄。切到背景凍結或釋放本頁聲音，回來時只保留仍有效的狀態。玩家關閉開關即取消相應的待播音與觸感。
 
@@ -1021,18 +1021,18 @@ X1–X6 使用主持人統一編號，對應[最新版畫面分鏡](./motion-fx-
 | 長時主旋律／環境底 | 思考益智可預設關，開啟後主曲 −29～−23 LUFS-I；街機捕魚／派對 H5／休閒動作可預設開，主曲 −22～−18 LUFS-I，語音或警示期間再壓 4–6 dB。純環境底 −38～−30 LUFS-I | 主旋律 −12.5／−27.9；純雨 −16.3／−43.5。 |
 | UI／筆記筆觸 | −33～−25 LUFS-M（400 ms）；連畫 10 次仍能辨別一次錯誤 | 按鈕 −13.7／−34.2；畫叉 −21.7／−37.2；擦叉 −10.3／−29.0。 |
 | 揭示／錯誤／道具 | −28～−20 LUFS-M；同時有語音時，裝飾尾端再退 3 dB | 揭貓 −17.2／−38.7；錯放 −9.1／−26.6；提示 −11.3／−29.3。 |
-| 柔和錯誤／失敗 | 【建議】相對同一標準音降低 3–6 dB，語意與時序維持；真機核聽能否分辨扣命與失敗。 | 【APK】有 MARK_WRONG_LOW、LEVEL_FAIL_LOW 及兩個減音量分組；99 檔未多列兩個 low 素材檔。原作實際增益未由量表量得。[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[錯誤回饋分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt) |
+| 柔和錯誤／失敗 | 【建議】相對同一標準音降低 3–6 dB，語意與時序維持；真機核聽能否分辨扣命與失敗。 | 【APK】有 MARK_WRONG_LOW、LEVEL_FAIL_LOW 及兩個減音量分組；99 檔未多列兩個 low 素材檔。原作實際增益未由量表量得。[聲控](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[錯誤回饋分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt) |
 | 連擊人聲 | −23～−18 LUFS-M，兩語系相同測法與距離；少數特別強的舊檔先修增益 | 日文 05 −4.9／−22.4；英文 AI 貓 05 −9.8／−25.2；舊 combo_voice −1.0／−17.8。 |
 | 結算樂句／慶祝 | −25～−19 LUFS-I，最響 400 ms 控在 −21～−16 LUFS-M | 勝利 −5.1／−26.2；失敗 −10.0／−25.2；慶祝鼓 −4.1／−21.9。 |
 | 收集／排行／開箱 | −29～−21 LUFS-M；開箱可居範圍上側 | 收魚 1 −15.5／−34.5；計數 −12.2／−30.1；開箱 −5.9／−23.9。 |
 
 ### 觸覺與可關閉性
 
-【APK】管理器列 LEVEL1–7、LEVEL10，計 8 種強度及 52 個 Pos 事件位置。Android 會查是否有震動器、振幅控制、總記憶體，3800 MB 為高低記憶體對照門檻；支援單段時長／振幅及多段波形。iOS 路徑含 selectionChanged、feedbackMedium、feedbackHeavy、longVibrate、notificationSuccess。52 個位置並非每個波形的採樣點。按鈕與排行等回饋另有 A/B 條件，連擊有對照、強、更強、弱至強（WEAK_TO_STRONG）、更弱至強（WEAKER_TO_STRONG）五組。_charge、vibratePattern 與兩張 Android 表可核對；索引混列 10 到 300 的多種常數，需查各欄位區分時長與振幅。真機體感仍待驗。[觸覺](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)、[觸感組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/vibrate_add_config.gdc.txt)、[連震組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/vibrate_combo_config.gdc.txt)
+【APK】管理器列 LEVEL1–7、LEVEL10，計 8 種強度及 52 個 Pos 事件位置。Android 會查是否有震動器、振幅控制、總記憶體，3800 MB 為高低記憶體對照門檻；支援單段時長／振幅及多段波形。iOS 路徑含 selectionChanged、feedbackMedium、feedbackHeavy、longVibrate、notificationSuccess。52 個位置並非每個波形的採樣點。按鈕與排行等回饋另有 A/B 條件，連擊有對照、強、更強、弱至強（WEAK_TO_STRONG）、更弱至強（WEAKER_TO_STRONG）五組。_charge、vibratePattern 與兩張 Android 表可核對；索引混列 10 到 300 的多種常數，需查各欄位區分時長與振幅。真機體感仍待驗。[觸覺](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)、[觸感組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/vibrate_add_config.gdc.txt)、[連震組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/vibrate_combo_config.gdc.txt)
 
-【APK】原行 293–295 的 CELL_MARK 是 LEVEL2，CELL_PLACE_CAT、CELL_ERROR 均為 LEVEL3。三者設為 ALWAYS，仍受全域震動開關與裝置能力控制。Android 總 RAM ≥3800 MB 採高表：LEVEL2／3 都是 20 ms，振幅分別 80／150；低表兩者都是 40 ms，振幅 80／200。iOS 分別送 feedbackMedium／feedbackHeavy。這是派給平台的參數，不能當成玩家在特定手機上感到的強弱。【APK】原行 371–372、395–431、474–512。[觸覺管理器](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)
+【APK】原行 293–295 的 CELL_MARK 是 LEVEL2，CELL_PLACE_CAT、CELL_ERROR 均為 LEVEL3。三者設為 ALWAYS，仍受全域震動開關與裝置能力控制。Android 總 RAM ≥3800 MB 採高表：LEVEL2／3 都是 20 ms，振幅分別 80／150；低表兩者都是 40 ms，振幅 80／200。iOS 分別送 feedbackMedium／feedbackHeavy。這是派給平台的參數，不能當成玩家在特定手機上感到的強弱。【APK】原行 371–372、395–431、474–512。[觸覺管理器](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)
 
-【APK】原行 388–393 建立區域波形 `_charge`：20 段，每段 50 ms，振幅從 10 線性取整到 150，總長 **1,000 ms**。Android 播放器有 `vibratePattern` 分支，但原行 395–415 的高／低表都只掛單段時長與振幅，未將這組波形掛到任何一級。因此下表的開箱、蓄力和 150–300 ms 是移植設計；原作開箱的音震掛點另見 D4。[波形、級別與派發](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)
+【APK】原行 388–393 建立區域波形 `_charge`：20 段，每段 50 ms，振幅從 10 線性取整到 150，總長 **1,000 ms**。Android 播放器有 `vibratePattern` 分支，但原行 395–415 的高／低表都只掛單段時長與振幅，未將這組波形掛到任何一級。因此下表的開箱、蓄力和 150–300 ms 是移植設計；原作開箱的音震掛點另見 D4。[波形、級別與派發](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)
 
 | 新作觸感級別【建議】 | 配聲及動作點 | 裝置與設定處理 |
 |---|---|---|
@@ -1043,7 +1043,7 @@ X1–X6 使用主持人統一編號，對應[最新版畫面分鏡](./motion-fx-
 | 多段漸強，整組 150–300 ms | 開箱、抽卡或捕魚蓄力可排弱→中→強三段，只在發動或蓄滿時擇一處使用。連擊分組可改用預製的逐階強度。 | 有振幅控制才使用漸強波形，取消操作立即停；只支援開關的馬達退成末端單拍。這是新作的整組建議時長。 |
 | 強，45–60 ms | 重大里程碑或終局，可依玩家偏好降成中。 | 以成功／重觸語意映射，每段演出最多一次；一命警告及廣告邀請保持安靜。 |
 
-【建議】同一馬達 120 ms 內只留優先級較高的脈衝。長按連射或高頻動作只取首發、暴擊、大目標擊倒或蓄滿；同一秒預設最多 2 拍，較強裝置也以 3 拍封頂。持續按住時普通命中靜震，滿額時以高優先事件取代尚未啟動的低優先拍；一串蓄力波形視為一組並占用馬達到結束。無震動器時直接略過。切換震動 ON 可即時示範一次，切 OFF 即刻取消尚未完成的震動；聲音或人聲關閉時仍可按獨立的觸覺設定回應。BGM、SFX、Voice、Vibration 的實測初值依序為關、開、開、開，BGM 會受分組影響。【實測】[run_gemini/shots/SETTINGS_02.png](../evidence/Meowdoku測試/run_gemini/shots/SETTINGS_02.png)【APK】[音樂分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/bgm_test_config.gdc.txt)。
+【建議】同一馬達 120 ms 內只留優先級較高的脈衝。長按連射或高頻動作只取首發、暴擊、大目標擊倒或蓄滿；同一秒預設最多 2 拍，較強裝置也以 3 拍封頂。持續按住時普通命中靜震，滿額時以高優先事件取代尚未啟動的低優先拍；一串蓄力波形視為一組並占用馬達到結束。無震動器時直接略過。切換震動 ON 可即時示範一次，切 OFF 即刻取消尚未完成的震動；聲音或人聲關閉時仍可按獨立的觸覺設定回應。BGM、SFX、Voice、Vibration 的實測初值依序為關、開、開、開，BGM 會受分組影響。【實測】[run_gemini/shots/SETTINGS_02.png](Meowdoku測試/run_gemini/shots/SETTINGS_02.png)【APK】[音樂分組](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/bgm_test_config.gdc.txt)。
 
 <a id="delivery"></a>
 
@@ -1051,11 +1051,11 @@ X1–X6 使用主持人統一編號，對應[最新版畫面分鏡](./motion-fx-
 
 ### 檔案與時間標記
 
-【APK】原作資源索引以 `.ogg.import` 映射至 Godot `AudioStreamOggVorbis` 的 `.oggvorbisstr`；主持人已解碼量測。原始母帶、每檔實際取樣率、位深、聲道、壓縮品質與 LUFS 未載於量表。通知用系統音另見 E6。[量表](audio_measure.md)、[推播聲](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/push_sounds_config.gdc.txt)
+【APK】原作資源索引以 `.ogg.import` 映射至 Godot `AudioStreamOggVorbis` 的 `.oggvorbisstr`；主持人已解碼量測。原始母帶、每檔實際取樣率、位深、聲道、壓縮品質與 LUFS 未載於量表。通知用系統音另見 E6。[量表](audio-measure.md)、[推播聲](Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/push_sounds_config.gdc.txt)
 
 【建議】音效師交 48 kHz／24-bit PCM WAV 母帶與對應引擎成品；常規 SFX、旁白與 UI 優先單聲道，BGM 與確有空間移動的長演出可立體聲。手機喇叭以單聲道加總檢查相位與重音。短按鍵可交 PCM 預載、語音及長樂句可交 Ogg Vorbis、BGM 串流；以目標引擎實際解碼版本驗收。BGM 各分軌共用取樣率、起點、整數小節長與 loop-in/out（樣本索引採從 0 起算、尾點不含）；附完整混音及只開環境層的版本。
 
-【建議】檔名採小寫英文與底線，例如 `ui_button_confirm_v01.wav`、`sfx_rank_fish_collect_02_v01.wav`、`voice_combo_03_ja_v01.wav`、`bgm_home_rain_loop_v01.ogg`。事件名稱固定，版本、語言、動作變體用獨立欄位綁檔。每檔交起音、想對齊的重音、可淡退點／最短可播段，長音另交循環範圍。保留自然尾韻，接點做短淡化；靜音前導若為刻意同步須註明。例：收魚檔半峰約在啟動後 0.35 s，若希望半峰對準抵達幀，從抵達時刻扣除該檔的半峰偏移來排音。若要對準最大峰值或聽感重音，另查波形並在真機核聽；快轉時改用短版。【APK 量測】[量表](audio_measure.md)。
+【建議】檔名採小寫英文與底線，例如 `ui_button_confirm_v01.wav`、`sfx_rank_fish_collect_02_v01.wav`、`voice_combo_03_ja_v01.wav`、`bgm_home_rain_loop_v01.ogg`。事件名稱固定，版本、語言、動作變體用獨立欄位綁檔。每檔交起音、想對齊的重音、可淡退點／最短可播段，長音另交循環範圍。保留自然尾韻，接點做短淡化；靜音前導若為刻意同步須註明。例：收魚檔半峰約在啟動後 0.35 s，若希望半峰對準抵達幀，從抵達時刻扣除該檔的半峰偏移來排音。若要對準最大峰值或聽感重音，另查波形並在真機核聽；快轉時改用短版。【APK 量測】[量表](audio-measure.md)。
 
 ### H5／小遊戲交付分流
 
@@ -1107,52 +1107,92 @@ X1–X6 使用主持人統一編號，對應[最新版畫面分鏡](./motion-fx-
 
 <a id="audio-review-log"></a>
 
+<a id="ss-audio"></a>
+## 第七部分　Sort Streak 的音效清冊、事件對應與觸覺分級
+
+**來源**　Sort Streak 1.0.11（Godot 4）。音檔 112 個（mp3 97、ogg 10、wav 4、背景音樂 3 首）；mp3 由主持人從匯入資源解出量測（`SortStreak檢測/static/audio_len.tsv`，工具 `SortStreak檢測/tools/audio_len.py`）【APK 量測】。事件對應與觸覺參數出自還原腳本（`SortStreak檢測/host/apk_fx_params.md`）【APK】。模擬器沒有遊戲音軌，所以「播放時點」只能引程式，不能聽實錄。分鏡對照 `motion-fx-spec.md` 第六部分 SS1～SS21。
+
+**量法**　有聲長度＝第一個到最後一個超過 −50 dBFS 的取樣；峰值是整檔最大振幅。`juice_pick`、`button`、`btn_click_2` 三檔的長度與峰值完全相同（0.131 秒、−5.6 dBFS），【推定】是同一段聲音：拾起花朵和按按鈕共用一個「點」。
+
+### 7-1 局內操作：越常發生越輕
+
+| 事件 | 音檔 | 有聲長度 | 峰值 | 播放規則 | 觸覺（預設組） | 分鏡 |
+|---|---|---|---|---|---|---|
+| 拾起 | `juice_pick` | 0.081 秒 | −5.6 dBFS | 音量 1.2；拿起那一格 | `PICK_UP` 25 ms／振幅 100 | SS1 |
+| 放下成功 | `juice_move` | 0.154 秒 | −12.7 dBFS | 音高 (500＋(序號 mod 8)×44)/500，8 階 1.000～1.616 循環 | `MOVE_OK` 25 ms／100 | SS2 |
+| 同色相連（A/B） | `juice_merge_set1`／`set2` | 0.26～0.27 秒 | −7.7／−9.3 dBFS | AB `same_color_flower_merge_sfx`，預設用 `juice_move` | 預設無；新震動組 150/120/150/120 ms | SS2 |
+| 放錯 | `merge_reject` | 0.410 秒 | −16.4 dBFS | 同時 1 個、冷卻 80 ms；取消（放回原處）不出聲 | `MOVE_REJECTED` 120 ms／120 | SS3 |
+| 冰凍擋住 | `frozen_drag_blocked` | 0.387 秒 | −11.6 dBFS | 拿到含冰塊的段落 | — | — |
+| 補位滑動 | `juice_whoosh` | 0.420 秒 | −15.1 dBFS | 同時最多 2 個；盤面入場 0.31 秒也用它 | — | SS7 |
+| 一盆完成 | `juice_burst` | 1.617 秒 | −7.1 dBFS | 音量 1.2，同時 3 個 | `CUP_DONE` 120 ms／120（SLAM 結束時） | SS4 |
+| 盆飛向托盤 | `juice_quota` | 1.000 秒 | −9.9 dBFS | 盆開始飛時；AB set1 改 8 級連擊音、提前到落點前 90 ms | — | SS6 |
+| 連擊詞 | `combo_nice`～`combo_legendary` | 0.53～1.18 秒 | −3.6～−7.0 dBFS | 每個詞出現時；排隊 | Android 三級、iOS 七級（Nice 100/80/100 ms 振幅 20/0/10 → Legendary 225/100/225 ms 振幅 225/0/175） | SS8 |
+| 首次讚語 | `first_link_*`（4 個 wav） | 未解碼 | — | 讚語出現時 | — | SS9 |
+| 清空繩 | `empty_rope_light` → `empty_rope_applaud` | 0.565 → 1.372 秒 | −9.1 → −3.6 dBFS | 金線開始時 → 爬到一半拍手出現時 | 無 | SS10 |
+| 長考後放下（A/B） | `PuzzleLinkEmoji2/3/5` 三選一 | 0.83～1.21 秒 | −7.1～−8.3 dBFS | 距上次放下 ≥10 秒；AB `long_link` 預設關 | 無 | — |
+| 死局 | `juice_dead` | 2.348 秒 | −3.3 dBFS | 剛按復原造成的死局不出聲 | — | — |
+| 木門 | `wood_unlock` → `wood_break` | 0.432 → 1.283 秒 | −1.9 → −4.4 dBFS | 掉鎖 → 碎門 | — | SS16 |
+| 問號花（冰材質） | `ice_shatter` | 0.791 秒 | −1.6 dBFS | 部分材質分支 | — | SS16 |
+
+**觀察**　最常發生的三個聲音（放下 −12.7、補位 −15.1、放錯 −16.4 dBFS）都壓得很小；完成類（一盆 −7.1、連擊 −3.6～−7.0）大一截；放錯比放下還小聲，只靠 0.41 秒的長度和 120 ms 的震動讓玩家察覺。這是「越常發生越輕、錯誤不刺耳」的實例。
+
+### 7-2 結算與局外
+
+| 事件 | 音檔 | 有聲長度 | 峰值 | 規則 | 觸覺 | 分鏡 |
+|---|---|---|---|---|---|---|
+| 金幣一枚落地 | `coin_fly` | 0.572 秒 | −14.0 dBFS | 每枚抵達一次（1～5 枚、間隔 0.1 秒） | 新震動組：等 950 ms 後 50 ms×5 | SS12 |
+| 完局 | `game_completed`／`level_complete_simple`／`level_complete_rich` | 3.07～4.00 秒 | −8.4～−9.1 dBFS | 開始飛金幣時補播；AB `complete_sfx_style` 三選一 | `LEVEL_WIN` 150 ms／200 | SS12 |
+| 花車進場 | `finish_cart_appear`（或 `_iterated`） | 6.281（3.178）秒 | −2.8（−3.1）dBFS | 結算對話框 0 ms | 新震動組：等 1690 ms 後 50/60 ms 交替 ×7 | SS13 |
+| 花車退場 | `finish_cart_exit` | 1.217 秒 | −3.4 dBFS | 按 Next | — | SS13 |
+| 資料卡落章 | `finish_data_time`／`steps`／`streak`（ogg） | 未解碼 | — | 章壓下那一格，音量 1.25 | 新震動組 `IQ_SCORE_POP` | SS13 |
+| 連勝橫幅 | `streak_celebration`＝`finish_data_streak.ogg`（和連勝資料卡落章同一個聲音） | 未解碼 | — | 360 ms | — | SS14 |
+| 困難關橫幅 | `hard_banner_open`／`hard_theme_intro` | 1.71～1.76 秒 | −12.7／−11.7 dBFS | AB `hard_level_intro_sfx`，預設無聲 | — | SS17 |
+| IQ 天才 | `iq_genius_feedback`（ogg） | 未解碼 | — | 演出開始 | 新震動組 `IQ_SCORE_POP` | SS18 |
+| 每日首勝印章 | `daily_first_win_stamp` | 1.578 秒 | −3.8 dBFS | AB；取代完局音與 `LEVEL_WIN` | 0/400/100/200 ms，振幅 0/30/0/200 | — |
+| 拼圖揭片 | `outerloop_pieces_unlock` | 0.356 秒 | −3.7 dBFS | 首頁揭一片 | — | SS19 |
+| 道具入庫 | `prop_reward_arrive` | 0.146 秒 | −16.0 dBFS | 廣告獎勵道具抵達 | — | SS13 |
+| 開局花瓣（A/B） | `start_petals` | 1.165 秒 | −10.8 dBFS | AB `start_petals` 預設關 | 進場震動 50/50/50 ms（AB 預設關） | — |
+| 排行點數 +1 | `rank_collect` | 0.053 秒 | −13.1 dBFS | 收集物每到一顆播一次；結算頁分數每加一次也用它 | 無 | SS20、SS21 |
+| 自己那列開始上升 | `rankfinish_rise_begin`（ogg）＋`rank_item_exp1_shrink` | 未解碼／0.194 秒 | —／−11.9 dBFS | 兩聲同時；衝進前三、前三換位起飛也用 begin | `BUTTON` | SS21 |
+| 越過一列 | `rank_over_item_level_1`～`10` | 各 0.40～0.63 秒 | −6.4～−11.2 dBFS | 每越過一列換下一號（音高逐級升），第 10 列起固定 10 號 | 無 | SS21 |
+| 著地 | `rank_rise_touch_target_rank` | 0.942 秒 | −4.4 dBFS | 一般列落定；第 1 名皇冠重飛也用 | `BUTTON` | SS21 |
+| 名次沒變 | `rankfinish_rise_down`（ogg） | 未解碼 | — | 放大回彈後 | `BUTTON` ×2 | SS21 |
+| 頒獎台著地 | `rank_level_up` | 1.786 秒 | −9.2 dBFS | 衝進前三、前三名次不變；和賽季升階共用 | `BUTTON` | SS21 |
+
+同時最多 1 個、優先度都是 100：越過聲會把上一聲切掉，所以爬升時聽到的是一串短促上行音，不會疊成一團。【APK】`audio_manager.gd.txt:42–61、153–178`；長度取自 `static/audio_len.tsv`
+
+### 7-3 背景音樂
+
+`bgm1`～`bgm3` 三首（主持人未量長度）。設定頁有 Sound、Vibration 兩個開關。【實測】`SortStreak檢測/run_gpt/shots/HomeSettings.png`
+
+### 7-4 觸覺分級（預設組）與優先度
+
+| 優先度 | 事件 | Android | 說明 |
+|---|---|---|---|
+| 5 | 拾起 | 25 ms／100 | 最輕 |
+| 8 | 放下成功 | 25 ms／100 | 同色相連預設不震 |
+| 10 | 進場 | 50/50/50 ms，100/0/100 | AB 預設關 |
+| 25 | 放錯 | 120 ms／120 | 中 |
+| 30 | 收盆 | 120 ms／120 | 中 |
+| 40 | 連擊 | 三段波形，2～4／5～7／≥8 連 | 中～重 |
+| 50 | 過關 | 150 ms／200 | 最重 |
+
+正在播的震動不會被優先度較低的打斷。另有一組新手感 `shake_v2`（style1／style2），會替換拾起、放下、合併、收盆、連擊、過關、IQ、金幣、花車 9 類事件；其中金幣、花車、IQ 只在新組才震，預設組不震。【APK】`haptic_profiles`、`haptic_manager:241–248`
+
+### 7-5 移植建議（ASMR 風格）
+
+- **拾起**：指尖輕擦花瓣的沙聲，≤120 ms，峰值比按鈕低 3～6 dB；和按鈕共用一個聲音也可以，但拖曳類遊戲建議分開，讓「拿起花」有質感。
+- **放下**：柔軟的木頭輕敲＋極短的布料摩擦，≤200 ms；保留 8 階音高循環。同色相連多一個清脆的小鈴尾音（玻璃或鋼片，−6 dB 以內）。
+- **放錯**：低一點、悶一點的軟木輕碰或布料悶響，≤400 ms，比放下音更輕；不要用警報、嗡嗡聲或降調的「錯誤」音。
+- **一盆完成**：花瓣散開的輕柔沙沙聲接一聲小鐘琴，約 1～1.5 秒，越後面越輕。
+- **盆飛向托盤**：輕柔的氣音掠過，落點一聲柔和的「啵」。
+- **連擊詞**：每級一個玻璃風鈴或鐘琴音，一級高一度；不要歡呼人聲疊播。
+- **金幣**：清脆的小金屬碰擊（硬幣輕碰瓷盤的質感），每枚音高略升，最後一枚加一點長尾；不要厚重的收銀機聲。
+- **結算**：轉暗時一個柔和的下沉氣音；花車進場用木輪輕滾＋鈴鐺；資料卡落章是清脆的木章輕壓聲。
+- **排行點數入帳**：比金幣更輕的小水晶輕點（指尖敲玻璃珠），≤80 ms，峰值 −14～−16 dBFS；每顆音高不變，只靠節奏堆出「一顆一顆進來」，避免和金幣的上行音高搶戲。
+- **名次上升**：起步一聲輕柔吸氣般的上揚氣音；每越過一列一個鐘琴短音，逐列升半音到全音，第 10 列後停在最高音；著地是一聲柔和的木琴＋細鈴長尾。衝進前三換成音樂盒式的三音小琶音，不要號角或人聲歡呼。
+- **混音**：常發生的操作音峰值落在 −12～−16 dBFS；完成與連擊 −4～−8 dBFS；過關主聲 −3～−9 dBFS。同一手只觸發一次震動，取最高級。
+
 ## 修訂紀錄
 
-依[Gemini 音效審查](./review_audio_by_gemini.md)的 32 個編號各計一次。**採納 30 條、不採納 2 條**。第 1、5 條指出的時間問題成立，但按原案將聲音綁在指定毫秒會排錯，因此列為「不採納原排程」，並在正文給出實際回呼。其餘條目採納主要修訂；個別引證或推測需要更正的地方寫在同一列。表後四項是另外列出的待確認事項，不計入 32 條。主持人的編號、倫理與 F5 層序依[修訂任務](./task_fix_audio.md)及[新版分鏡](./motion-fx-spec.md)統一。
-
-【APK】核對使用 Meowdoku 1.27.0 的同版 XAPK／assetPackInstallTime.apk。正文的「原行」指原包 GDSC 符記的腳本行號；連結指向工作區可讀索引。影片秒數來自兩組既有錄影描述，截圖用於核對畫面。
-
-| 審查編號 | 決定 | 修訂位置 | 核對結果與理由 |
-|---:|---|---|---|
-| 1 | 不採納原排程，已核正 | A1、UI 計數器 | 抽格不能拿來排音。原案少算加分字出場後 800 ms 的等待。以加分字為零，約 +1370 ms 抵達、+1720 ms 滾定；只有以起飛為零才是 +570／+920 ms。 [飛星](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/combo_feedback_view.gdc.txt)、[起飛排程](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt) |
-| 2 | 採納 | D2、排行音檔 | 盤面與榜內都用收魚 1→2→3，超出三尾沿用第三檔；標出首段收集觸感、倍率實際升檔音及榜內群飛／滾數的各自掛點。 [收魚](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/game_page.gdc.txt)、[倍率與起飛](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt) |
-| 3 | 採納 | E4、伴貓家族 | 分為點貓、點餵食與自動待機三路；洗臉屬待機，吃食屬餵食。節慶錄影只用來定位可見動作。 [伴貓](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/home/view/home_companion_cat.gdc.txt) |
-| 4 | 採納 | C4、慶祝貓家族 | G1 依剩 1／2／3 命選勝音；長度 2.89／3.87／5.21 s，RMS 與重心也逐檔上升。其他分組另按所選動作配聲。 [勝音分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/pass_anim_cat_config.gdc.txt) |
-| 5 | 不採納原排程，已核正 | F5、D2 | 兩節共用末貓 3.2 s 的影片基準。+4300 ms 是原片首見倍率，+5400 ms 是首見榜內魚群；原案把後者當計數音啟動點。實作跟第二段起飛回呼與 Count2 分別派音。 [榜內動畫與計數](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_activity_change_page_v2.gdc.txt) |
-| 6 | 採納 | 第一部分 | 共用 UIHelper 與寬膠囊移植曲線分列。勝利頁原行 377–378 綁的是 BankBtn 與 replay_btn；NextBtn 的 GenericButton 動畫不據此宣稱使用該 helper。 [勝利頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt)、[標籤鈕](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/widget/btn_with_tag.gdc.txt)、[按壓曲線](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/ui_helper.gdc.txt) |
-| 7 | 採納 | A1、A6、第五部分 | 把放貓的中等脆震和筆記、錯放拆開，15–30 ms 是新作可調值。原作事件級別與實際體感分列。 [盤面](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/gameplay/view/board_view.gdc.txt)、[震動表](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) |
-| 8 | 採納 | A2、A6 | 和落子重合時預留瞬態，建議詞卡語音延後 80–150 ms；原作 mark_cat 的量測半峰 24 ms。 [詞卡](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/combo_feedback_view.gdc.txt) |
-| 9 | 採納 | B4 | 同題重試只給一次確認；安撫字出現時保持安靜。 [開場短句](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/start_toast_text_pool.gdc.txt) |
-| 10 | 採納 | B5、UI 道具 | 原因卡有輕開窗音，Apply 的排除步用 use_hint，實際落貓步優先用 mark_cat，兩者互斥。 [提示畫面](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/hint_overlay.gdc.txt) |
-| 11 | 採納 | C1、G2 | 一般展盤及背景選題的新作預設無震。原作 BOARD_INTRO 的配置與移植預設分開。 [裝置與事件條件](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) |
-| 12 | 採納 | C2 | 關型分組從 21 級起選開場主音；獨立描金有自己的完成回呼，短掃音及末筆輕震是移植選項。 [關音分組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/game_start_se_config.gdc.txt) |
-| 13 | 採納 | C3、C4、C6、C7 | 徽章出場音與數字就位觸感分拍；勝利取伸展／所選動作重音；首鼠探頭短音、末叉輕震；金魚匯齊中震一次。量測半峰不能代替演出接觸幀。 [徽章](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/landmark_badge_page.gdc.txt)、[勝利頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/game_win_page.gdc.txt) |
-| 14 | 採納 | C5、D4、E1、E2、E4 | 補爪印全段預設 1700 ms、吸附刻度、點球撥弦、補簽成功與放棄的分流；日挑計時安靜，伴貓落地可用摩擦音、點貓無震。長連勝可替換預製章音。 [爪印](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/streak_open_popup.gdc.txt)、[輪播](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/other/rank_tier_carousel.gdc.txt) |
-| 15 | 採納 | E5 | 歡迎影片從首幀前就遵守靜音；純靜態卡片才配開窗音。是否有可聽的影片原音保留待驗。 [影片頁](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/comeback/view/comeback_welcome_page.gdc.txt) |
-| 16 | 採納 | F5、E3 | 第 1 關首勝先打卡再進勝利頁。活動達標時，禮盒覆蓋已顯示的勝利頁，Collect 回原頁；第 69／99／139 關可核對。 [第 69 關開箱](../evidence/Meowdoku測試/run_gpt/videos/Harvest69.mp4)、[第 99 關領取](../evidence/Meowdoku測試/run_gpt/videos/Collect99.mp4) |
-| 17 | 採納 | B4、D4、F2 | 依主持人口徑，安撫框架 B4 🟡、本機假數字 D6 🔴、段位獎勵 D4 🟡、激勵廣告 F2 🟡。D4 補入扣星告知與回線核發。 [段位規則](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/core/rank_tier_rules.gdc.txt) |
-| 18 | 採納 | D4 | 有箱進場 +2500 ms 發音、+2880 ms 震動；按 Collect 即播開箱音，+883.4 ms 通知，+950 ms 開箱觸感。單段加星 ≤10 用短版，超過用長版。 [排行寶箱](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_gift_cell.gdc.txt)、[段位結算](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/rank_activity/view/rank_tier_settlement_page.gdc.txt) |
-| 19 | 採納 | A1、A2、A3、B2、C4、F5 | 補六檔與 s14／s15 的適用分支。普通拍手／吹號由手勢決定；Genius! 另走人聲；全盤重播才播 all_cleared。pass_page_settle 只證明已登錄，將收束掛點標為建議。 [聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[手勢](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/base_game_page.gdc.txt)、[特殊稱讚](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/genius_mark_feedback_view.gdc.txt) |
-| 20 | 採納 | A6、B1、B3、第五部分 | 列 MARK_WRONG_LOW／LEVEL_FAIL_LOW 及減壓分組。沒有據此增加兩個量測檔，降低 3–6 dB 是新作混音值。 [減壓組](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/wrong_cat_effect_config.gdc.txt)、[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt) |
-| 21 | 採納 | 第五部分 | 補五種連擊震動分組、原包多段波形與新作 150–300 ms 蓄力範例；單段脈寬、振幅與總波形時間分開。 [蓄力波形](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt)、[連擊震動](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/abtest/config/vibrate_combo_config.gdc.txt) |
-| 22 | 採納 | 第一部分、A1 | Score 抵達時放大至 1.2 倍用 100 ms、回復用 200 ms，預設滾數 350 ms；1.06 倍可作減少動態選項。 [飛分](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/game/view/combo_feedback_view.gdc.txt)、[滾數](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/ui/extensions/rolling_number.gdc.txt) |
-| 23 | 採納 | E1、E2、E3、F2、F3 | 補打卡首擊／亮格／繼續、日挑勝敗及按鈕、活動首見介紹、補發查核與 Collect、VIP 每日禮及插頁置換。30 秒是後台查核基準；STREAK_LIGHT_UP 僅登錄的部分另標。 [補發卡](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/ad_reward_restored_page.gdc.txt)、[每日禮](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/purchase/view/vip_daily_gift_flow.gdc.txt)、[活動首見](../evidence/Meowdoku測試/run_gpt/videos/HarvestIntro51.mp4) |
-| 24 | 採納 | B5、X1–X6 | Locate 直接白光揭貓；Undo／Heal 只為實際恢復的狀態給一次確認。花紋、微評價、手勢保護、道具直給及目標槽重排採主持人編號。 [定位](../evidence/Meowdoku測試/run_gemini/videos/05_prop_locate_L15.mp4)、[復原](../evidence/Meowdoku測試/run_gpt/videos/UndoAndError31.mp4) |
-| 25 | 採納 | C3、C4 | 徽章頁 Continue 延遲 1867 ms 後淡入 333 ms；速通卡約 +630 ms 顯示，+1900 ms 起滾數 700 ms。第 29 關截圖證實卡面內容；里程碑寶箱借聲保留為建議。 [徽章](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/landmark_badge_page.gdc.txt)、[獎金卡](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/result/view/other/score_bonus_panel.gdc.txt)、[卡面](../evidence/Meowdoku測試/run_gemini/shots/L29_winpage.png) |
-| 26 | 採納 | 第五部分 | 按玩法分低頻與高頻聲部預算及同類限頻；同波合批保留首擊、末筆入帳及危險聲。新作可對無語義短音輕微變調，人聲階梯沿用預製版本。 [共通任務](brief_common.md) |
-| 27 | 採納 | 第六部分 | 補 AAC／MP3 備援、首個有效手勢開聲、核心短音首包與按需載入。WebKit 已支援部分新版平台的 Ogg Vorbis，依播放及解碼能力選檔。 [WebKit 格式](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/#media) |
-| 28 | 採納 | 第二、五、六部分 | 思考型可從關閉或較安靜主曲開始；高頻遊戲可從開啟及 −22～−18 LUFS-I 開始，重要警告或語音暫降 4–6 dB。回訪讀取玩家偏好。 [研究組設定](../evidence/Meowdoku測試/run_gemini/shots/SETTINGS_02.png) |
-| 29 | 採納 | B2 | 即時玩法首次進入殘血時播 1–2 拍、400–600 ms 的警戒音，配一輪外框亮光；回合益智仍可靜音讀字。 [一命警告畫面](../evidence/Meowdoku測試/run_gemini/videos/07_out_of_fishes_L16.mp4) |
-| 30 | 採納 | 第五、六部分 | 持續連射選首發、暴擊、重點擊殺或蓄滿；預設每秒最多 2 拍、上限 3 拍，並納入 10 秒真機壓力測試。 [觸覺實作](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) |
-| 31 | 採納 | F3 | 原包列年項比較價 363.99 美元與方案價 69.99 美元，只證配置，未證曾按原價販售。推介用中性開窗聲，只有確認權益才發成功音。 [價格配置](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/purchase/purchase_define.gdc.txt) |
-| 32 | 採納 | F4、X3 | 商店評分直接交給原生 API。遊戲內單關意見獨立處理；審查所提的自製前置卡不接在商店評分前，空星也不作分流。 [原生評分管理器](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/in_app_review_manager.gdc.txt)、[Google Play 說明](https://developer.android.com/guide/playcore/in-app-review#when-to-request)、[Apple 5.6.1](https://developer.apple.com/app-store/review/guidelines/#app-store-reviews) |
-
-### 審查另列的四項待確認
-
-| 項目 | 本次能確認的部分 | 仍需如何驗證 |
-|---|---|---|
-| 1　六首 BGM 的循環與實聽 | 【APK】六個主資源均未寫入非零 loop_offset 或非零 beat_count；聲控原行 821–822 開啟 loop。依引擎預設，播至串流結尾後從 0 秒循環。量表列出的總長精度為 0.01 秒。[聲控](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt)、[Godot 循環屬性](https://docs.godotengine.org/en/stable/classes/class_audiostreamoggvorbis.html)、[音檔量測](./audio_measure.md) | 兩組模擬器無可核聽的遊戲輸出。三圈銜接、環境與鋼琴的實際聽感、成品 LUFS、耳機與單喇叭低音量辨識度，依第六部分在真機核聽、另量。 |
-| 2　52 個觸覺位置與 Android／iOS 體感 | 【APK】52 是事件位置數，8 是強度級數；第五部分列了 RAM 門檻含等號、三個核心事件的實際映射及 _charge 的建立與使用狀態。[觸覺表](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) | 需在支援與不支援振幅控制的 Android、具原生觸覺的 iPhone 上驗證手感與系統靜音行為。程式送出的振幅值無法取代此項。 |
-| 3　複音、預熱與 BGM 暫停清單 | 【APK】已從同版原包還原：逐事件複音見第五部分，預熱只含 MARK_X、MARK_CAT；17 個事件的 BGM 白名單、非橫幅廣告與逐原因恢復見第二部分。聲控 GDSC 的 SHA-256 為 `d6800fb29242b6be6cb0b994e6005fcf86f12af3b2e663ee1fba85f7289580d2`。[聲控索引](../evidence/Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt) | 原包逐事件參數已確認；新作全局聲部上限與語音壓樂值仍依裝置實測決定。 |
-| 4　兩對六項量測相同的素材 | 【APK】直接比對同版 assetPackInstallTime.apk 中四個 .oggvorbisstr 的解壓位元組。兩對均僅兩個 local:// 內嵌資源識別碼不同；從位移 474 的首個 Vorbis 識別封包至檔尾，組內逐位元相同。board_enter_special／board_enter_super_hard 該區段的 SHA-256 為 `933807d79a002c00b951fb8e5cd1ed5ae13139c399456ff1000fce4ea3062132`，btn_click_2／combo_encourage 為 `6b5360f23d20dfe871874ba10e8dee36f3e79ffabe9e6a0688e861338ccc9a18`。[APK 索引](../evidence/Meowdoku測試/analysis/index.txt)、[量測](./audio_measure.md) | 封裝完整檔雜湊各不相同，組內的音訊封包內容已核實相同。執行時實際增益、路由及觸發時機仍以事件為準。 |
+歷次審查與修訂的逐條紀錄、當時另列的待確認項目，見 [changelog.md](changelog.md)。

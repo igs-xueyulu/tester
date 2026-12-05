@@ -42,7 +42,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-PORT = int(os.environ.get("WEB_PORT", "9444"))
+if not os.environ.get("WEB_PORT"):
+    sys.exit("WEB_PORT 沒有設定：請設成你自己的控制行程埠（不要連主持人的埠）")
+PORT = int(os.environ["WEB_PORT"])
 HERE = os.path.dirname(os.path.abspath(__file__))
 DSF = float(os.environ.get("WEB_DSF", "2"))
 

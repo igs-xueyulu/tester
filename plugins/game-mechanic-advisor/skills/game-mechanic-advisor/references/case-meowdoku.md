@@ -3,7 +3,7 @@
 Meowdoku: Brain Puzzle Games（`com.oakever.meowdoku`，Godot 4）。玩法是在色塊盤面上放貓，每色、每行、每列各一隻，貓不能相鄰。2026-12 由 GPT 6.2 Astra Ultra 實玩 200 關、Gemini 4 Neon xhigh 實玩 30 關，並拆解 APK。
 
 完整資料：
-- 合併報告：`evidence/Meowdoku測試/最終報告.md`
+- 合併報告：`Meowdoku測試\最終報告.md`
 - 網頁版（含 24 段影片）：https://claude.ai/artifact/GfgcdPzfDMbkCoVVrHp5VR
 - 原始影片與截圖：`Meowdoku測試\run_gpt\`、`Meowdoku測試\run_gemini\`
 - APK 文字化：`Meowdoku測試\analysis\`

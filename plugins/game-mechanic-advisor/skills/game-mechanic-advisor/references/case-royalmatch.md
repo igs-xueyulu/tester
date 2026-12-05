@@ -3,13 +3,13 @@
 Royal Match（`com.dreamgames.royalmatch`，版本 40700，Unity）。玩法是步數制三消，關外用過關得到的星星裝修城堡。2026-12-02～03 由 GPT 6.2 Astra 在 Android 模擬器（540 × 1200）實玩主線第 1～30 關（共 33 局主線、另 3 場國王夢魘支線），並由 GPT 與 Neon 兩份靜態清單比對 APK 識別字。
 
 完整資料：
-- 實測報告：`evidence/RoyalMatch檢測/run_gpt/report.md`（第六～十一節是局外系統、節奏、APK 驗證與未驗證事項）
-- 逐關筆記：`evidence/RoyalMatch檢測/run_gpt/notes.md`
-- 特效逐項規格：`evidence/RoyalMatch檢測/run_gpt/fx_spec.md`
-- 影片（165 段）：`evidence/RoyalMatch檢測/run_gpt/videos/`，目錄 `videos.md`
-- 截圖：`evidence/RoyalMatch檢測/run_gpt/shots/`
-- Gemini 4 Neon 對照實玩（第 1～11 關、第一場夢魘、第一、二區裝修）：`evidence/RoyalMatch檢測/run_gemini/fx_spec.md`、`run_gemini\notes.md`、`run_gemini\videos\`；兩邊數字不一致處的抽格核對圖在 `skill_draft\verify\`，定案寫在 motion-fx-spec.md 第三部分
-- 靜態分析：`evidence/RoyalMatch檢測/static/gpt_static.md`、`static\neon_static.md`；APK 字串 `static\metadata_strings.txt`；識別字查證 `run_gpt\logs\static_checklist.md`
+- 實測報告：`RoyalMatch檢測\run_gpt\report.md`（第六～十一節是局外系統、節奏、APK 驗證與未驗證事項）
+- 逐關筆記：`RoyalMatch檢測\run_gpt\notes.md`
+- 特效逐項規格：`RoyalMatch檢測\run_gpt\fx_spec.md`
+- 影片（165 段）：`RoyalMatch檢測\run_gpt\videos\`，目錄 `videos.md`
+- 截圖：`RoyalMatch檢測\run_gpt\shots\`
+- Gemini 4 Neon 對照實玩（第 1～11 關、第一場夢魘、第一、二區裝修）：`RoyalMatch檢測\run_gemini\fx_spec.md`、`run_gemini\notes.md`、`run_gemini\videos\`；兩邊數字不一致處的抽格核對圖在 `skill_draft\verify\`，定案寫在 motion-fx-spec.md 第三部分
+- 靜態分析：`RoyalMatch檢測\static\gpt_static.md`、`static\neon_static.md`；APK 字串 `static\metadata_strings.txt`；識別字查證 `run_gpt\logs\static_checklist.md`
 
 標記：【實測】＝畫面或錢包前後值可直接核對；【APK】＝只證明程式內有這個名稱，數值與觸發條件不能由名稱讀出。
 
@@ -143,7 +143,7 @@ Royal Match（`com.dreamgames.royalmatch`，版本 40700，Unity）。玩法是�
 
 ## 公會（Teams）補充實測（第 31 關帳號）
 
-同一帳號通過第 30 關後，GPT 加入一支公開隊伍（Open、門檻 0）、幫兩位成員各一次、從隊伍活動入口通關第 31 關一次，再退出並確認。原始報告是 [team_ui.md](../evidence/RoyalMatch檢測/run_gpt_team/team_ui.md)；成員與隊伍一律代稱。對應卡：catalog X13～X15，分鏡 motion-fx-spec RM18、RM19。表中【APK 常數】是 GPT 用腳本讀 global-metadata 取得的欄位預設值（伺服器可能覆寫），和上方只有識別字的【APK】不同。
+同一帳號通過第 30 關後，GPT 加入一支公開隊伍（Open、門檻 0）、幫兩位成員各一次、從隊伍活動入口通關第 31 關一次，再退出並確認。原始報告是 [team_ui.md](RoyalMatch檢測/run_gpt_team/team_ui.md)；成員與隊伍一律代稱。對應卡：catalog X13～X15，分鏡 motion-fx-spec RM18、RM19。表中【APK 常數】是 GPT 用腳本讀 global-metadata 取得的欄位預設值（伺服器可能覆寫），和上方只有識別字的【APK】不同。
 
 | 項目 | 數字 | 來源 |
 |---|---|---|
@@ -176,96 +176,96 @@ Royal Match（`com.dreamgames.royalmatch`，版本 40700，Unity）。玩法是�
 - 道具都是「勝後送 3 件 → 下一關免費試一次 → 庫存仍是 3」，新功能平均每 2～4 勝出現一個；第 20 勝之後新增的多半是活動與競賽。
 - 第 20 勝後，彈窗開始排在主線入帳之前（寶藏之書、Lightning Rush），F5 的「入帳先於活動」在這裡被打破。
 
-[notes.md]: <../evidence/RoyalMatch檢測/run_gpt/notes.md>
-[Agree.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/Agree.mp4>
-[DenyNotifications.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/DenyNotifications.mp4>
-[L01Boxes.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L01Boxes.mp4>
-[L01Finish.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L01Finish.mp4>
-[L01Home.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L01Home.mp4>
-[BuildCastle.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/BuildCastle.mp4>
-[L03LayeredBoxes.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L03LayeredBoxes.mp4>
-[L04EndRun.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L04EndRun.mp4>
-[L05EndRun.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L05EndRun.mp4>
-[L07PreBoost.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L07PreBoost.mp4>
-[HammerClaim.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/HammerClaim.mp4>
-[HammerHit.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/HammerHit.mp4>
-[InvalidSwap.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/InvalidSwap.mp4>
-[NightmareEntry.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/NightmareEntry.mp4>
-[NightmareReward.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/NightmareReward.mp4>
-[ProfileHint.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/ProfileHint.mp4>
-[L10LowMoves.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L10LowMoves.mp4>
-[L10OutOfMoves.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L10OutOfMoves.mp4>
-[L10Decline.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L10Decline.mp4>
-[L10FailedHome.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L10FailedHome.mp4>
-[AreaOneChest.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/AreaOneChest.mp4>
-[AreaOneRewards.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/AreaOneRewards.mp4>
-[ThroneRoom.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/ThroneRoom.mp4>
-[L11Enter.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L11Enter.mp4>
-[L12BoardPlay.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L12BoardPlay.mp4>
-[ThroneSeat.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/ThroneSeat.mp4>
-[ArrowClaim.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/ArrowClaim.mp4>
-[ArrowStrike.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/ArrowStrike.mp4>
-[L14HomeFlow.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L14HomeFlow.mp4>
-[ReviewDismiss.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/ReviewDismiss.mp4>
-[NightmareTwoStart.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/NightmareTwoStart.mp4>
-[NightmareTwoPlay.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/NightmareTwoPlay.mp4>
-[NightmareTwoReward.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/NightmareTwoReward.mp4>
-[CannonClaim.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/CannonClaim.mp4>
-[L17RetryLoadout.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L17RetryLoadout.mp4>
-[JesterUse.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/JesterUse.mp4>
-[RankingsFirstVisit.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/RankingsFirstVisit.mp4>
-[LifeRecovery.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/LifeRecovery.mp4>
-[LifeOffer.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/LifeOffer.mp4>
-[FreeLivesInfo.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/FreeLivesInfo.mp4>
-[BonusLevelStart.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/BonusLevelStart.mp4>
-[BonusTntCoins.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/BonusTntCoins.mp4>
-[L20BonusEnd.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L20BonusEnd.mp4>
-[L20HomeFlow.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L20HomeFlow.mp4>
-[DailyInfo.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/DailyInfo.mp4>
-[DailyClaim.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/DailyClaim.mp4>
-[TeamGuide.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/TeamGuide.mp4>
-[ThroneChest.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/ThroneChest.mp4>
-[L21BoardPlay.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L21BoardPlay.mp4>
-[L22BoardPlay.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L22BoardPlay.mp4>
-[ArrowStockUse.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/ArrowStockUse.mp4>
-[L24HomeFlow.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L24HomeFlow.mp4>
-[CupFirstLook.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/CupFirstLook.mp4>
-[L25BoardPlay.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L25BoardPlay.mp4>
-[L26BoardPlay.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L26BoardPlay.mp4>
-[L27HomeFlow.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L27HomeFlow.mp4>
-[TreasureBookStart.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/TreasureBookStart.mp4>
-[L28HomeFlow.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L28HomeFlow.mp4>
-[L29EventDecline.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L29EventDecline.mp4>
-[NightmareThreeEntry.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/NightmareThreeEntry.mp4>
-[NightmareThreeResult.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/NightmareThreeResult.mp4>
-[L30FinalMoves.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L30FinalMoves.mp4>
-[L30HomeFlow.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L30HomeFlow.mp4>
-[LightningRushRules.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/LightningRushRules.mp4>
-[LightningRushPayout.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/LightningRushPayout.mp4>
-[L30Wallet.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/L30Wallet.mp4>
-[CollectionAreas.mp4]: <../evidence/RoyalMatch檢測/run_gpt/videos/CollectionAreas.mp4>
-[play07/0017.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/play07/0017.png>
-[rMoves.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/rMoves.png>
-[L02balance.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L02balance.png>
-[L06taskAfter.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L06taskAfter.png>
-[L10Life.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L10Life.png>
-[L10ChestRewards.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L10ChestRewards.png>
-[L13ThronePlaced.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L13ThronePlaced.png>
-[L17NaturalOffer.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L17NaturalOffer.png>
-[L18balance.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L18balance.png>
-[L19PlayerRanks.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L19PlayerRanks.png>
-[L24CupFirstPrizes.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L24CupFirstPrizes.png>
-[L25CupScore.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L25CupScore.png>
-[L29EventOffer.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L29EventOffer.png>
-[uiBookLoseWarn.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/uiBookLoseWarn.png>
-[L29LostConfirmed.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L29LostConfirmed.png>
-[L29TaskBefore.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L29TaskBefore.png>
-[L30NextTaskCost.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L30NextTaskCost.png>
-[L30CupFinal.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L30CupFinal.png>
-[L30RushRanking.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L30RushRanking.png>
-[L30Cards.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L30Cards.png>
-[L30WalletFinal.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/L30WalletFinal.png>
-[NightmareThreeRule.png]: <../evidence/RoyalMatch檢測/run_gpt/shots/NightmareThreeRule.png>
-[Neon L01_match_and_idle.mp4]: <../evidence/RoyalMatch檢測/run_gemini/videos/L01_match_and_idle.mp4>
-[Neon L11_low_moves_4_to_3.mp4]: <../evidence/RoyalMatch檢測/run_gemini/videos/L11_low_moves_4_to_3.mp4>
-[Neon L02_win_skip_test.mp4]: <../evidence/RoyalMatch檢測/run_gemini/videos/L02_win_skip_test.mp4>
+[notes.md]: <RoyalMatch檢測/run_gpt/notes.md>
+[Agree.mp4]: <RoyalMatch檢測/run_gpt/videos/Agree.mp4>
+[DenyNotifications.mp4]: <RoyalMatch檢測/run_gpt/videos/DenyNotifications.mp4>
+[L01Boxes.mp4]: <RoyalMatch檢測/run_gpt/videos/L01Boxes.mp4>
+[L01Finish.mp4]: <RoyalMatch檢測/run_gpt/videos/L01Finish.mp4>
+[L01Home.mp4]: <RoyalMatch檢測/run_gpt/videos/L01Home.mp4>
+[BuildCastle.mp4]: <RoyalMatch檢測/run_gpt/videos/BuildCastle.mp4>
+[L03LayeredBoxes.mp4]: <RoyalMatch檢測/run_gpt/videos/L03LayeredBoxes.mp4>
+[L04EndRun.mp4]: <RoyalMatch檢測/run_gpt/videos/L04EndRun.mp4>
+[L05EndRun.mp4]: <RoyalMatch檢測/run_gpt/videos/L05EndRun.mp4>
+[L07PreBoost.mp4]: <RoyalMatch檢測/run_gpt/videos/L07PreBoost.mp4>
+[HammerClaim.mp4]: <RoyalMatch檢測/run_gpt/videos/HammerClaim.mp4>
+[HammerHit.mp4]: <RoyalMatch檢測/run_gpt/videos/HammerHit.mp4>
+[InvalidSwap.mp4]: <RoyalMatch檢測/run_gpt/videos/InvalidSwap.mp4>
+[NightmareEntry.mp4]: <RoyalMatch檢測/run_gpt/videos/NightmareEntry.mp4>
+[NightmareReward.mp4]: <RoyalMatch檢測/run_gpt/videos/NightmareReward.mp4>
+[ProfileHint.mp4]: <RoyalMatch檢測/run_gpt/videos/ProfileHint.mp4>
+[L10LowMoves.mp4]: <RoyalMatch檢測/run_gpt/videos/L10LowMoves.mp4>
+[L10OutOfMoves.mp4]: <RoyalMatch檢測/run_gpt/videos/L10OutOfMoves.mp4>
+[L10Decline.mp4]: <RoyalMatch檢測/run_gpt/videos/L10Decline.mp4>
+[L10FailedHome.mp4]: <RoyalMatch檢測/run_gpt/videos/L10FailedHome.mp4>
+[AreaOneChest.mp4]: <RoyalMatch檢測/run_gpt/videos/AreaOneChest.mp4>
+[AreaOneRewards.mp4]: <RoyalMatch檢測/run_gpt/videos/AreaOneRewards.mp4>
+[ThroneRoom.mp4]: <RoyalMatch檢測/run_gpt/videos/ThroneRoom.mp4>
+[L11Enter.mp4]: <RoyalMatch檢測/run_gpt/videos/L11Enter.mp4>
+[L12BoardPlay.mp4]: <RoyalMatch檢測/run_gpt/videos/L12BoardPlay.mp4>
+[ThroneSeat.mp4]: <RoyalMatch檢測/run_gpt/videos/ThroneSeat.mp4>
+[ArrowClaim.mp4]: <RoyalMatch檢測/run_gpt/videos/ArrowClaim.mp4>
+[ArrowStrike.mp4]: <RoyalMatch檢測/run_gpt/videos/ArrowStrike.mp4>
+[L14HomeFlow.mp4]: <RoyalMatch檢測/run_gpt/videos/L14HomeFlow.mp4>
+[ReviewDismiss.mp4]: <RoyalMatch檢測/run_gpt/videos/ReviewDismiss.mp4>
+[NightmareTwoStart.mp4]: <RoyalMatch檢測/run_gpt/videos/NightmareTwoStart.mp4>
+[NightmareTwoPlay.mp4]: <RoyalMatch檢測/run_gpt/videos/NightmareTwoPlay.mp4>
+[NightmareTwoReward.mp4]: <RoyalMatch檢測/run_gpt/videos/NightmareTwoReward.mp4>
+[CannonClaim.mp4]: <RoyalMatch檢測/run_gpt/videos/CannonClaim.mp4>
+[L17RetryLoadout.mp4]: <RoyalMatch檢測/run_gpt/videos/L17RetryLoadout.mp4>
+[JesterUse.mp4]: <RoyalMatch檢測/run_gpt/videos/JesterUse.mp4>
+[RankingsFirstVisit.mp4]: <RoyalMatch檢測/run_gpt/videos/RankingsFirstVisit.mp4>
+[LifeRecovery.mp4]: <RoyalMatch檢測/run_gpt/videos/LifeRecovery.mp4>
+[LifeOffer.mp4]: <RoyalMatch檢測/run_gpt/videos/LifeOffer.mp4>
+[FreeLivesInfo.mp4]: <RoyalMatch檢測/run_gpt/videos/FreeLivesInfo.mp4>
+[BonusLevelStart.mp4]: <RoyalMatch檢測/run_gpt/videos/BonusLevelStart.mp4>
+[BonusTntCoins.mp4]: <RoyalMatch檢測/run_gpt/videos/BonusTntCoins.mp4>
+[L20BonusEnd.mp4]: <RoyalMatch檢測/run_gpt/videos/L20BonusEnd.mp4>
+[L20HomeFlow.mp4]: <RoyalMatch檢測/run_gpt/videos/L20HomeFlow.mp4>
+[DailyInfo.mp4]: <RoyalMatch檢測/run_gpt/videos/DailyInfo.mp4>
+[DailyClaim.mp4]: <RoyalMatch檢測/run_gpt/videos/DailyClaim.mp4>
+[TeamGuide.mp4]: <RoyalMatch檢測/run_gpt/videos/TeamGuide.mp4>
+[ThroneChest.mp4]: <RoyalMatch檢測/run_gpt/videos/ThroneChest.mp4>
+[L21BoardPlay.mp4]: <RoyalMatch檢測/run_gpt/videos/L21BoardPlay.mp4>
+[L22BoardPlay.mp4]: <RoyalMatch檢測/run_gpt/videos/L22BoardPlay.mp4>
+[ArrowStockUse.mp4]: <RoyalMatch檢測/run_gpt/videos/ArrowStockUse.mp4>
+[L24HomeFlow.mp4]: <RoyalMatch檢測/run_gpt/videos/L24HomeFlow.mp4>
+[CupFirstLook.mp4]: <RoyalMatch檢測/run_gpt/videos/CupFirstLook.mp4>
+[L25BoardPlay.mp4]: <RoyalMatch檢測/run_gpt/videos/L25BoardPlay.mp4>
+[L26BoardPlay.mp4]: <RoyalMatch檢測/run_gpt/videos/L26BoardPlay.mp4>
+[L27HomeFlow.mp4]: <RoyalMatch檢測/run_gpt/videos/L27HomeFlow.mp4>
+[TreasureBookStart.mp4]: <RoyalMatch檢測/run_gpt/videos/TreasureBookStart.mp4>
+[L28HomeFlow.mp4]: <RoyalMatch檢測/run_gpt/videos/L28HomeFlow.mp4>
+[L29EventDecline.mp4]: <RoyalMatch檢測/run_gpt/videos/L29EventDecline.mp4>
+[NightmareThreeEntry.mp4]: <RoyalMatch檢測/run_gpt/videos/NightmareThreeEntry.mp4>
+[NightmareThreeResult.mp4]: <RoyalMatch檢測/run_gpt/videos/NightmareThreeResult.mp4>
+[L30FinalMoves.mp4]: <RoyalMatch檢測/run_gpt/videos/L30FinalMoves.mp4>
+[L30HomeFlow.mp4]: <RoyalMatch檢測/run_gpt/videos/L30HomeFlow.mp4>
+[LightningRushRules.mp4]: <RoyalMatch檢測/run_gpt/videos/LightningRushRules.mp4>
+[LightningRushPayout.mp4]: <RoyalMatch檢測/run_gpt/videos/LightningRushPayout.mp4>
+[L30Wallet.mp4]: <RoyalMatch檢測/run_gpt/videos/L30Wallet.mp4>
+[CollectionAreas.mp4]: <RoyalMatch檢測/run_gpt/videos/CollectionAreas.mp4>
+[play07/0017.png]: <RoyalMatch檢測/run_gpt/shots/play07/0017.png>
+[rMoves.png]: <RoyalMatch檢測/run_gpt/shots/rMoves.png>
+[L02balance.png]: <RoyalMatch檢測/run_gpt/shots/L02balance.png>
+[L06taskAfter.png]: <RoyalMatch檢測/run_gpt/shots/L06taskAfter.png>
+[L10Life.png]: <RoyalMatch檢測/run_gpt/shots/L10Life.png>
+[L10ChestRewards.png]: <RoyalMatch檢測/run_gpt/shots/L10ChestRewards.png>
+[L13ThronePlaced.png]: <RoyalMatch檢測/run_gpt/shots/L13ThronePlaced.png>
+[L17NaturalOffer.png]: <RoyalMatch檢測/run_gpt/shots/L17NaturalOffer.png>
+[L18balance.png]: <RoyalMatch檢測/run_gpt/shots/L18balance.png>
+[L19PlayerRanks.png]: <RoyalMatch檢測/run_gpt/shots/L19PlayerRanks.png>
+[L24CupFirstPrizes.png]: <RoyalMatch檢測/run_gpt/shots/L24CupFirstPrizes.png>
+[L25CupScore.png]: <RoyalMatch檢測/run_gpt/shots/L25CupScore.png>
+[L29EventOffer.png]: <RoyalMatch檢測/run_gpt/shots/L29EventOffer.png>
+[uiBookLoseWarn.png]: <RoyalMatch檢測/run_gpt/shots/uiBookLoseWarn.png>
+[L29LostConfirmed.png]: <RoyalMatch檢測/run_gpt/shots/L29LostConfirmed.png>
+[L29TaskBefore.png]: <RoyalMatch檢測/run_gpt/shots/L29TaskBefore.png>
+[L30NextTaskCost.png]: <RoyalMatch檢測/run_gpt/shots/L30NextTaskCost.png>
+[L30CupFinal.png]: <RoyalMatch檢測/run_gpt/shots/L30CupFinal.png>
+[L30RushRanking.png]: <RoyalMatch檢測/run_gpt/shots/L30RushRanking.png>
+[L30Cards.png]: <RoyalMatch檢測/run_gpt/shots/L30Cards.png>
+[L30WalletFinal.png]: <RoyalMatch檢測/run_gpt/shots/L30WalletFinal.png>
+[NightmareThreeRule.png]: <RoyalMatch檢測/run_gpt/shots/NightmareThreeRule.png>
+[Neon L01_match_and_idle.mp4]: <RoyalMatch檢測/run_gemini/videos/L01_match_and_idle.mp4>
+[Neon L11_low_moves_4_to_3.mp4]: <RoyalMatch檢測/run_gemini/videos/L11_low_moves_4_to_3.mp4>
+[Neon L02_win_skip_test.mp4]: <RoyalMatch檢測/run_gemini/videos/L02_win_skip_test.mp4>
