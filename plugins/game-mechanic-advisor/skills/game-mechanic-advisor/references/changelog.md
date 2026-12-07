@@ -222,3 +222,9 @@
 | 2　52 個觸覺位置與 Android／iOS 體感 | 【APK】52 是事件位置數，8 是強度級數；第五部分列了 RAM 門檻含等號、三個核心事件的實際映射及 _charge 的建立與使用狀態。[觸覺表](Meowdoku測試/analysis/text/assets/scripts/module/common/vibrate_manager.gdc.txt) | 需在支援與不支援振幅控制的 Android、具原生觸覺的 iPhone 上驗證手感與系統靜音行為。程式送出的振幅值無法取代此項。 |
 | 3　複音、預熱與 BGM 暫停清單 | 【APK】已從同版原包還原：逐事件複音見第五部分，預熱只含 MARK_X、MARK_CAT；17 個事件的 BGM 白名單、非橫幅廣告與逐原因恢復見第二部分。聲控 GDSC 的 SHA-256 為 `d6800fb29242b6be6cb0b994e6005fcf86f12af3b2e663ee1fba85f7289580d2`。[聲控索引](Meowdoku測試/analysis/text/assets/scripts/module/sound/sound_manager.gdc.txt) | 原包逐事件參數已確認；新作全局聲部上限與語音壓樂值仍依裝置實測決定。 |
 | 4　兩對六項量測相同的素材 | 【APK】直接比對同版 assetPackInstallTime.apk 中四個 .oggvorbisstr 的解壓位元組。兩對均僅兩個 local:// 內嵌資源識別碼不同；從位移 474 的首個 Vorbis 識別封包至檔尾，組內逐位元相同。board_enter_special／board_enter_super_hard 該區段的 SHA-256 為 `933807d79a002c00b951fb8e5cd1ed5ae13139c399456ff1000fce4ea3062132`，btn_click_2／combo_encourage 為 `6b5360f23d20dfe871874ba10e8dee36f3e79ffabe9e6a0688e861338ccc9a18`。[APK 索引](Meowdoku測試/analysis/index.txt)、[量測](./audio-measure.md) | 封裝完整檔雜湊各不相同，組內的音訊封包內容已核實相同。執行時實際增益、路由及觸發時機仍以事件為準。 |
+
+## 2026-12-07 Sort Streak 第二輪（全新安裝、Gemini 第 1～28 關）
+
+- `case-sortstreak.md`：新增「第二輪：全新安裝落在另一組」一節（道具解鎖、第 6 關機關、特別挑戰首見、花塔、常駐橫幅、死局重開、局內加強特效，七項都對到 APK 分組或伺服器值）；分歧表補第一支插頁逐格、GPT「沒按 Next 也播插頁」不成立、Pangle 輪播約 5～7 秒才出 »；未驗證清單改寫看廣告保連勝的原因。
+- `playtest-workflow.md`：主持人核對加「兩邊矛盾先查分組」；踩坑表加快照蓋掉進度、WMI CPU 誤報、事後抓的 log 沒有遊戲紀錄、兩代理分到不同組四列。
+- 核對依據：研究資料夾 `host/host_notes.md` H16、`host/compare_g30_gpt.md`。
