@@ -14,7 +14,7 @@ description: 檢測一款遊戲，從 59 個已驗證的表現與留存機制（
 | Meowdoku 1.27.0 | 標竿（放貓推理） | 200 關實玩＋APK 拆解 | A1～G2、X1～X6 | motion 第二部分（同編號） | `case-meowdoku.md` |
 | Royal Match 40700 | 標竿（三消＋裝修、公會） | 前 30 關＋公會實玩 | X7～X15 | RM1～RM19 | `case-royalmatch.md` |
 | Amaze Go 1.1.3 | 標竿（點箭滑出） | 30 關＋每日挑戰＋Rush 雙代理 | X16～X19 | AG1～AG11 | `case-amazego.md` |
-| Sort Streak 1.0.11 | 標竿（拖花排序） | 主線雙代理＋APK 全量還原 | X20～X22 | SS1～SS21 | `case-sortstreak.md` |
+| Sort Streak 1.0.11 | 標竿（拖花排序） | 主線雙代理＋APK 全量還原 | X20～X22 | SS1～SS22 | `case-sortstreak.md` |
 
 **評鑑標準只來自上面四款標竿遊戲。** 《拆毛線》是受測的內部產品，不是來源：`case-yarn.md`（檢測摘要）與 `case-yarn-fx.md`（現況分鏡 YN1～YN16）只是那一次檢測的紀錄，用來看「報告與證據要寫到多細」；不可以當評鑑標準、參數來源、參考案例或參考答案，也不拿它判定別款遊戲。檢測任何產品（包含《拆毛線》自己）時，都只對照標竿遊戲的機制卡、分鏡與必做回饋。
 
@@ -32,7 +32,7 @@ description: 檢測一款遊戲，從 59 個已驗證的表現與留存機制（
 | `references/motion-fx-spec.md` | 分鏡時間軸、特效素材、文字樣式、讓位與降級；第三、四、六部分是 RM、AG、SS（第五部分已移出） | 寫 UI/UX 呈現時，只讀被選中的段落 |
 | `references/ui-audio-spec.md` | 按鈕狀態與按壓、背景音樂、音效庫、逐機制聲音時間軸、混音觸覺；第七部分是 Sort Streak 音效清冊 | 建議涉及按鈕、轉場、音樂、音效、震動時 |
 | `references/audio-measure.md` | Meowdoku 99 個音效的量測表 | 要給音效師具體數值時 |
-| `references/case-*.md` | 四款標竿遊戲的實測摘要（流程、關鍵數字、開放時點、兩代理分歧） | 引用實例、說服團隊時 |
+| `references/case-*.md` | 四款標竿遊戲的實測摘要（流程、關鍵數字、開放時點、兩代理分歧）；Meowdoku 與 Sort Streak 另有「局內版面」分區表（各區位置與開局／放對／放錯的變化） | 引用實例、說服團隊時 |
 | `references/case-yarn.md`、`case-yarn-fx.md` | 《拆毛線》（受測的內部產品）的檢測紀錄，**不是標準** | 只在想看報告與證據的寫法時 |
 | `references/playtest-workflow.md` | Android 雙代理實玩流程、主持人核對、補進 skill 的步驟；第 9 節是 H5 版 | 要實際玩一款遊戲時 |
 | `references/changelog.md` | 三份大檔的歷次審查與修訂紀錄 | 想知道某條規格為什麼這樣改時 |
