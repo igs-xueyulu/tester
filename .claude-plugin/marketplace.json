@@ -7,7 +7,7 @@
       "name": "game-mechanic-advisor",
       "source": "./plugins/game-mechanic-advisor",
       "description": "遊戲機制檢測（59 個已驗證機制、10 條必做回饋、動態與音效規格）＋雙代理 Android／H5 網頁實玩量測流程與工具",
-      "version": "1.2.1"
+      "version": "1.3.0"
     }
   ]
 }
